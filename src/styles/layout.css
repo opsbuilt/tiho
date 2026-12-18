@@ -174,3 +174,15 @@ main {
   gap: var(--space-4);
   justify-items: start;
 }
+
+/* Parts that need scripts: hidden when scripts are off (html.js is set by theme-init.js). */
+html:not(.js) .js-only {
+  display: none;
+}
+
+/* Tool pages: the side box and footer appear once the tool is in place (tool-page.js adds
+   .is-ready), so they never jump down while the page loads. */
+html.js body[data-tool]:not(.is-ready) .tool-aside,
+html.js body[data-tool]:not(.is-ready) .site-footer {
+  display: none;
+}

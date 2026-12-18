@@ -77,7 +77,7 @@ if (dropRoot) {
     onError: (message) => setStatus(status, 'error', message),
     onFiles: show,
   });
-  dropRoot.append(zone, status, results);
+  dropRoot.replaceChildren(zone, status, results); // swaps the same-sized placeholder from the HTML
 }
 
 // ---------- Favourites and recently used

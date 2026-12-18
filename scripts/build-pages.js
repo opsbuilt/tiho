@@ -57,6 +57,8 @@ function head({ title, description, entry, path, jsonLd, noindex = false }) {
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <script src="/theme-init.js"></script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-700-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2" />
     <link rel="stylesheet" href="/src/styles/main.css" />
     <script type="module" src="${entry}"></script>${ld}
   </head>`;
@@ -146,7 +148,9 @@ function homePage() {
           <h1>${esc(t('site.tagline'))}</h1>
           <p class="hero__lead">${esc(t('site.lead'))}</p>
         </div>
-        <div id="home-drop" class="home-drop"></div>
+        <div id="home-drop" class="home-drop js-only">
+          <div class="dropzone"><p class="dropzone__title">${esc(t('home.dropTitle'))}</p><button type="button" class="btn btn--primary">${esc(t('files.choose'))}</button><p class="dropzone__hint">${esc(t('home.dropHint'))}</p></div>
+        </div>
         <div id="home-personal" class="category-grid personal" hidden></div>
         <h2 class="visually-hidden">${esc(t('home.categoriesHeading'))}</h2>
         <div class="category-grid">
@@ -205,6 +209,7 @@ function toolPage(tool) {
             <p class="privacy-pill">${icon(ICONS.house)}${esc(t('tool.privacyPill'))}</p>
             <h1>${esc(heading)}</h1>
             <p class="tool-intro__desc">${esc(t(`tools.${tool.id}.description`))}</p>
+            <button type="button" class="fav-toggle js-only" aria-pressed="false">${icon(['M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'])}<span>${esc(t('tool.favOff'))}</span></button>
           </div>
           <div id="tool-root">
             <noscript><p class="status status--error">${esc(t('site.noscript'))}</p></noscript>

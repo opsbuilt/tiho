@@ -68,3 +68,6 @@ One line per decision: date · decision · why.
 64. 2026-12-18 · Privacy page states no Cloudflare analytics · Web Analytics must stay off in the Cloudflare dashboard (Phase 7).
 65. 2026-12-18 · Open-source notices generated from the real build (pages + workers); build fails on an unlisted package · the notices cannot fall behind the code.
 66. 2026-12-18 · Legal texts are plain-language drafts, not lawyer-reviewed · owner may have them reviewed before or after launch.
+67. 2026-12-18 · Launch on the free Cloudflare Pages address first; custom domain later after cost approval.
+68. 2026-12-18 · Contact email and site address are Cloudflare build variables (TIHO_CONTACT_EMAIL, TIHO_SITE_URL), not in the repo; release builds stop without them · the email stays out of Git history; no placeholder can go live.
+69. 2026-12-18 · Deploy via Cloudflare's GitHub connection: each push to main publishes · matches commit-and-push workflow. HTTPS-only is automatic on *.pages.dev (.dev is HSTS-preloaded); set HSTS when a custom domain is added.

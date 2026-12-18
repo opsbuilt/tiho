@@ -8,10 +8,18 @@ import { tools, categories, getTool, toolUrl } from '../src/core/registry.js';
 import { t, tRaw, languages } from '../src/core/i18n.js';
 import { symbol } from '../src/brand/symbol.js';
 import { headersFile } from '../config/security-headers.js';
-import { SITE_URL, OPERATOR, CONTACT_EMAIL, LEGAL_UPDATED } from '../config/site.js';
+import { SITE_URL, OPERATOR, CONTACT_EMAIL, LEGAL_UPDATED, IS_RELEASE, releaseProblems } from '../config/site.js';
 import { THIRD_PARTY } from '../config/third-party.js';
 
 const root = resolve(import.meta.dirname, '..');
+
+if (IS_RELEASE) {
+  const problems = releaseProblems();
+  if (problems.length) {
+    console.error('Release build stopped:\n  ' + problems.join('\n  ') + '\nSet these as environment variables in Cloudflare Pages (Settings, Variables).');
+    process.exit(1);
+  }
+}
 
 const SITE = SITE_URL; // config/site.js
 const BUILT = new Date().toISOString().slice(0, 10);

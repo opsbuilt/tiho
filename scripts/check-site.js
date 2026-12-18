@@ -1,4 +1,5 @@
 // Privacy and safety check of the built site: `npm run check` (builds first).
+// Live site: `node scripts/check-site.js --url https://tiho.pages.dev` (pages taken from its sitemap).
 // Serves dist/ with the real security headers, opens every page in headless Microsoft Edge and fails if:
 //   - any request goes to another website (the privacy promise),
 //   - the security policy blocks anything, or a page logs an error or a failed request,
@@ -15,7 +16,9 @@ import { HEADERS } from '../config/security-headers.js';
 const root = resolve(import.meta.dirname, '..');
 const PORT = 4179;
 const DEBUG_PORT = 9339;
-const BASE = `http://localhost:${PORT}`;
+const urlArg = process.argv.indexOf('--url');
+const LIVE = urlArg > 0 ? new URL(process.argv[urlArg + 1]).origin : null;
+const BASE = LIVE ?? `http://localhost:${PORT}`;
 const browserPath =
   process.env.EDGE_PATH ?? process.env.CHROME_PATH ?? 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
 if (!existsSync(browserPath)) {
@@ -24,7 +27,7 @@ if (!existsSync(browserPath)) {
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const server = await preview({ root, preview: { port: PORT, strictPort: true, open: false }, logLevel: 'silent' });
+const server = LIVE ? { close: async () => {} } : await preview({ root, preview: { port: PORT, strictPort: true, open: false }, logLevel: 'silent' });
 const profile = mkdtempSync(join(tmpdir(), 'tiho-check-'));
 const browser = spawn(browserPath, ['--headless=new', `--remote-debugging-port=${DEBUG_PORT}`, `--user-data-dir=${profile}`, '--no-first-run', 'about:blank'], { stdio: 'ignore' });
 
@@ -62,7 +65,9 @@ try {
     source: `document.addEventListener('securitypolicyviolation', e => console.error('Blocked by security policy: ' + e.violatedDirective + ' ' + e.blockedURI));`,
   });
 
-  const paths = ['/', '/404.html', '/privacy/', '/terms/', '/licenses/', ...readdirSync(join(root, 'dist', 'tools')).map((d) => `/tools/${d}/`)];
+  const paths = LIVE
+    ? [...(await (await fetch(`${LIVE}/sitemap.xml`)).text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname).concat('/404.html')
+    : ['/', '/404.html', '/privacy/', '/terms/', '/licenses/', ...readdirSync(join(root, 'dist', 'tools')).map((d) => `/tools/${d}/`)];
   const problems = [];
   const outside = new Set();
   let requests = 0;

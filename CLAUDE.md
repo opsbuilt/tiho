@@ -127,4 +127,13 @@ Phase 6:
 - [ ] Before publishing: set CONTACT_EMAIL in config/site.js (owner creates the mailbox); optional lawyer review
 **Phase 6 COMPLETE (2026-12-18).**
 
+Phase 7 (free *.pages.dev address first, approved 2026-12-18):
+- [x] Release guard: Cloudflare builds (CF_PAGES=1) or TIHO_RELEASE=1 stop without TIHO_CONTACT_EMAIL + TIHO_SITE_URL; .node-version = 26
+- [x] Live check: `node scripts/check-site.js --url https://<project>.pages.dev`
+- [ ] User: Cloudflare account, contact mailbox, connect GitHub (grant access to opsbuilt/tiho only)
+- [ ] Pages project: build `npm run build`, output `dist`, variables TIHO_SITE_URL + TIHO_CONTACT_EMAIL; Web Analytics off
+- [ ] First deploy, live check, user phone check (install + offline)
+- [ ] Later (cost approval): domain; then HSTS, TIHO_SITE_URL change, noindex on pages.dev
+- [ ] Repo public? (owner decision) then secret scanning + push protection
+
 Maintenance: VAT rates must be re-checked at least twice a year (January and July: most changes start then). Holidays: re-check every January (Slovakia 8 May + 15 Sep are suspended for 2026 only; Hungary/Bulgaria bridge days are not included).

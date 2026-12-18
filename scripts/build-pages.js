@@ -10,6 +10,10 @@ import { symbol } from '../src/brand/symbol.js';
 
 const root = resolve(import.meta.dirname, '..');
 
+// The public address. Change at launch (Phase 7) or set TIHO_SITE_URL. No trailing slash.
+const SITE = (process.env.TIHO_SITE_URL ?? 'https://tiho.tools').replace(/\/$/, '');
+const BUILT = new Date().toISOString().slice(0, 10);
+
 const esc = (value) =>
   String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -25,7 +29,10 @@ const ICONS = {
   house: ['M4 11 L12 4 L20 11 V19 a1.5 1.5 0 0 1 -1.5 1.5 H5.5 A1.5 1.5 0 0 1 4 19 Z', 'M10 20.5 V15 h4 v5.5'],
 };
 
-function head({ title, description, entry }) {
+function head({ title, description, entry, path, jsonLd, noindex = false }) {
+  const url = SITE + path;
+  const ld = jsonLd ? `
+    <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : '';
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -33,6 +40,17 @@ function head({ title, description, entry }) {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}" />
+    ${noindex ? '<meta name="robots" content="noindex" />' : `<link rel="canonical" href="${url}" />`}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="tiho" />
+    <meta property="og:title" content="${esc(title)}" />
+    <meta property="og:description" content="${esc(description)}" />
+    <meta property="og:url" content="${url}" />
+    <meta property="og:image" content="${SITE}/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${esc(t('site.tagline'))}" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#F7F3EE" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1F2A36" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -40,7 +58,7 @@ function head({ title, description, entry }) {
     <link rel="manifest" href="/manifest.webmanifest" />
     <script src="/theme-init.js"></script>
     <link rel="stylesheet" href="/src/styles/main.css" />
-    <script type="module" src="${entry}"></script>
+    <script type="module" src="${entry}"></script>${ld}
   </head>`;
 }
 
@@ -112,7 +130,15 @@ function homePage() {
     })
     .join('\n          ');
 
-  return `${head({ title: t('site.homeTitle'), description: t('site.homeDescription'), entry: '/src/home.js' })}
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'tiho',
+    url: SITE + '/',
+    description: t('site.homeDescription'),
+    inLanguage: 'en',
+  };
+  return `${head({ title: t('site.homeTitle'), description: t('site.homeDescription'), entry: '/src/home.js', path: '/', jsonLd })}
   <body>${header()}
     <main id="main" tabindex="-1">
       <div class="container">
@@ -147,14 +173,29 @@ function toolPage(tool) {
         : `<li><span class="is-planned">${esc(t(`tools.${r.id}.name`))} <span class="soon">${esc(t('home.comingSoon'))}</span></span></li>`,
     )
     .join('');
+  const description = metaDescription.startsWith('tools.') ? t(`tools.${tool.id}.description`) : metaDescription;
   const steps = tRaw('tool.verifySteps')
     .map((s) => `<li>${esc(s)}</li>`)
     .join('');
 
   return `${head({
     title: `${heading} | ${t('site.toolTitleSuffix')}`,
-    description: metaDescription.startsWith('tools.') ? t(`tools.${tool.id}.description`) : metaDescription,
+    description,
     entry: '/src/tool-page.js',
+    path: toolUrl(tool.id),
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: heading,
+      url: SITE + toolUrl(tool.id),
+      description,
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Any (runs in the browser)',
+      browserRequirements: 'Requires JavaScript',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+      inLanguage: 'en',
+    },
   })}
   <body data-tool="${esc(tool.id)}">${header()}
     <main id="main" tabindex="-1">
@@ -199,4 +240,33 @@ for (const tool of tools.filter((x) => x.ready)) {
   writeFileSync(join(dir, 'index.html'), toolPage(tool));
   count++;
 }
-console.log(`Pages written: home + ${count} tool page(s).`);
+// 404 page (Cloudflare Pages serves 404.html for unknown addresses)
+writeFileSync(
+  join(root, '404.html'),
+  `${head({ title: `${t('notFound.title')} | tiho`, description: t('notFound.text'), entry: '/src/home.js', path: '/404', noindex: true })}
+  <body>${header()}
+    <main id="main" tabindex="-1">
+      <div class="container not-found">
+        <h1>${esc(t('notFound.title'))}</h1>
+        <p class="hero__lead">${esc(t('notFound.text'))}</p>
+        <p><a class="btn btn--primary" href="/">${esc(t('notFound.home'))}</a></p>
+      </div>
+    </main>${footer()}
+  </body>
+</html>
+`,
+);
+
+// Sitemap and robots.txt (generated into public/, not committed)
+const urls = ['/', ...tools.filter((x) => x.ready).map((x) => toolUrl(x.id))];
+writeFileSync(
+  join(root, 'public', 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${BUILT}</lastmod></url>`).join('\n')}
+</urlset>
+`,
+);
+writeFileSync(join(root, 'public', 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+
+console.log(`Pages written: home + ${count} tool page(s), 404, sitemap (${SITE}).`);

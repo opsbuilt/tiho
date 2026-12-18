@@ -97,5 +97,26 @@ for (const [name, src, size] of pngs) {
   ], { stdio: 'ignore' });
   console.log('wrote', name);
 }
+// Share image for links (Open Graph), 1200 × 630
+const inter = readFileSync(join(root, 'node_modules', '@fontsource', 'inter', 'files', 'inter-latin-500-normal.woff2')).toString('base64');
+const og = join(tmp, 'og.html');
+writeFileSync(
+  og,
+  `<!doctype html><html><head><style>
+  @font-face{font-family:B;font-weight:700;src:url(data:font/woff2;base64,${fontData}) format('woff2')}
+  @font-face{font-family:I;font-weight:500;src:url(data:font/woff2;base64,${inter}) format('woff2')}
+  body{margin:0;width:1200px;height:630px;background:${C.linen};font-family:I;color:${C.night};display:flex;flex-direction:column;justify-content:center;padding:0 96px;box-sizing:border-box}
+  .logo{display:flex;align-items:center;gap:22px;font-family:B;font-size:96px;letter-spacing:-3px;margin-bottom:40px}
+  h1{font-family:B;font-size:72px;line-height:1.05;letter-spacing:-2px;margin:0 0 36px;max-width:960px}
+  .pill{display:inline-flex;align-self:flex-start;align-items:center;gap:12px;background:#EEF6F0;color:#2E7D4F;border-radius:999px;padding:14px 26px;font-size:30px}
+  </style></head><body>
+  <div class=logo><svg viewBox='0 0 64 64' width=110 height=110>${symbol(C.hearthLight)}</svg>tiho</div>
+  <h1>Quiet tools. Your files stay with you.</h1>
+  <div class=pill>Stays on your device · 20 free tools · No uploads</div>
+  </body></html>`,
+);
+execFileSync(edge, ['--headless', '--disable-gpu', '--hide-scrollbars', '--window-size=1200,630', `--screenshot=${join(root, 'public', 'og-image.png')}`, pathToFileURL(og).href], { stdio: 'ignore' });
+console.log('wrote og-image.png');
+
 rmSync(tmp, { recursive: true, force: true });
 console.log('Done.');

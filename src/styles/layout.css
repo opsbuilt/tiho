@@ -167,3 +167,10 @@ main {
   gap: var(--space-4);
   min-width: 0;
 }
+
+.not-found {
+  padding-block: var(--space-8, 4rem);
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}

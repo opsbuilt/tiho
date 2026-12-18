@@ -733,5 +733,10 @@
       "invalid": "\"{part}\" is not a page or range. Use numbers like 2 or 4-6.",
       "outOfRange": "\"{part}\" is outside this PDF. It has {total} pages."
     }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page does not exist, or it moved. Search for a tool above, or go to the start page.",
+    "home": "Go to all tools"
   }
 }

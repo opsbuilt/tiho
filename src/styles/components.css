@@ -1042,3 +1042,121 @@
   gap: var(--space-3);
   justify-items: start;
 }
+
+/* PDF page grid (Split, Rotate) */
+.page-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: var(--space-3);
+  max-height: 34rem;
+  overflow-y: auto;
+  padding: var(--space-1);
+}
+
+.page-tile {
+  display: grid;
+  gap: var(--space-1);
+  justify-items: center;
+}
+
+.page-tile__label {
+  font-size: var(--text-small);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.page-thumb {
+  width: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: var(--space-2);
+  border-radius: var(--radius-inner);
+  background: var(--color-surface-sunken);
+  overflow: hidden;
+}
+
+.page-thumb__canvas {
+  max-width: 100%;
+  max-height: 100%;
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease;
+}
+
+.page-thumb__number {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.page-pick {
+  width: 100%;
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: calc(var(--radius-inner) + 3px);
+  background: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.page-pick[aria-pressed="true"] {
+  border-color: var(--color-primary);
+}
+
+.page-pick[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--color-primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 70% no-repeat;
+}
+
+.page-pick:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.page-tile__buttons {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.pdf-info {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.toolbar {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.page-tile__inner {
+  width: 100%;
+  display: grid;
+  gap: var(--space-2);
+  justify-items: center;
+}
+
+.page-thumb--turnable .page-thumb__canvas,
+.page-thumb--turnable .page-thumb__number {
+  transform: rotate(var(--turn, 0deg));
+  transition: transform 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-thumb__canvas,
+  .page-thumb--turnable .page-thumb__number {
+    transition: none;
+  }
+}

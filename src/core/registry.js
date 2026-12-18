@@ -29,9 +29,23 @@ export const tools = [
     load: () => import('../tools/merge-pdf/index.js'),
   },
   { id: 'compress-pdf', category: 'pdf', accepts: ['.pdf'], ready: false, related: ['merge-pdf', 'compress-image'] },
-  { id: 'split-pdf', category: 'pdf', accepts: ['.pdf'], ready: false, related: ['merge-pdf', 'rotate-pdf'] },
+  {
+    id: 'split-pdf',
+    category: 'pdf',
+    accepts: ['.pdf'],
+    ready: true,
+    related: ['merge-pdf', 'rotate-pdf'],
+    load: () => import('../tools/split-pdf/index.js'),
+  },
   { id: 'pdf-to-jpg', category: 'pdf', accepts: ['.pdf'], ready: false, related: ['jpg-to-pdf', 'compress-image'] },
-  { id: 'rotate-pdf', category: 'pdf', accepts: ['.pdf'], ready: false, related: ['split-pdf', 'merge-pdf'] },
+  {
+    id: 'rotate-pdf',
+    category: 'pdf',
+    accepts: ['.pdf'],
+    ready: true,
+    related: ['split-pdf', 'merge-pdf'],
+    load: () => import('../tools/rotate-pdf/index.js'),
+  },
   { id: 'sign-pdf', category: 'pdf', accepts: ['.pdf'], ready: false, related: ['merge-pdf', 'compress-pdf'] },
 
   // Images

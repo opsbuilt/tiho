@@ -42,12 +42,14 @@ To be written in Phase 2 (3-step process).
 - Tools: Git 2.56.1, Node.js v26.14.0, npm 11.21.3, VS Code 1.149.0, GitHub CLI 2.108.0 (installed via winget).
 
 ## Phases
-0 Setup ← **current** · 1 Plan · 2 Skeleton + brand + Word counter · 3 Tools in batches · 4 Platform (drop routing, favourites, PWA, SEO) · 5 Security & privacy · 6 Legal (EU) · 7 Publish · 8 v2 backlog
+0 Setup ✅ · 1 Plan ← **current** · 2 Skeleton + brand + Word counter · 3 Tools in batches · 4 Platform (drop routing, favourites, PWA, SEO) · 5 Security & privacy · 6 Legal (EU) · 7 Publish · 8 v2 backlog
 
 ## Status
 Phase 0:
 - [x] Git, Node, VS Code present; gh installed
-- [ ] gh auth login (user)
+- [x] gh auth login (user), account `opsbuilt`
 - [x] Folder + starter files
-- [ ] First commit, private repo `tiho`, push
-- [ ] Secret scanning, push protection, Dependabot alerts (needs approval)
+- [x] First commit `2c5e62b`, private repo https://github.com/opsbuilt/tiho, pushed
+- [x] Dependabot alerts + security updates on (2026-12-18)
+- [ ] Carried to Phase 7: secret scanning + push protection on the repo (free once public)
+**Phase 0 COMPLETE (2026-12-18).** Next: Phase 1 (Plan) checklist for approval.

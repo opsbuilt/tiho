@@ -1,0 +1,38 @@
+{
+  "checked": "2026-12-04",
+  "note": "Standard rate plus every reduced, super-reduced and parking rate, highest first. National rates only: no regional rates (Azores, Madeira, Canary Islands etc.) and no temporary zero rates. Update when a country changes its rates, and change 'checked'.",
+  "sources": [
+    "https://eurocompta.eu/be/en/guides/eu-vat-rates/ (updated 2026-12-04)",
+    "https://www.eurofiscalis.com/en/vat-rates-in-ue/ (updated 2026-11-02)",
+    "Official: European Commission TEDB, https://ec.europa.eu/taxation_customs/tedb/"
+  ],
+  "countries": {
+    "AT": { "standard": 20, "reduced": [13, 10, 4.9] },
+    "BE": { "standard": 21, "reduced": [12, 6] },
+    "BG": { "standard": 20, "reduced": [9] },
+    "HR": { "standard": 25, "reduced": [13, 5] },
+    "CY": { "standard": 19, "reduced": [9, 5, 3] },
+    "CZ": { "standard": 21, "reduced": [12] },
+    "DK": { "standard": 25, "reduced": [] },
+    "EE": { "standard": 24, "reduced": [13, 9] },
+    "FI": { "standard": 25.5, "reduced": [13.5, 10] },
+    "FR": { "standard": 20, "reduced": [10, 5.5, 2.1] },
+    "DE": { "standard": 19, "reduced": [7] },
+    "GR": { "standard": 24, "reduced": [13, 6, 4] },
+    "HU": { "standard": 27, "reduced": [18, 5] },
+    "IE": { "standard": 23, "reduced": [13.5, 9, 4.8] },
+    "IT": { "standard": 22, "reduced": [10, 5, 4] },
+    "LV": { "standard": 21, "reduced": [12, 5] },
+    "LT": { "standard": 21, "reduced": [12, 5] },
+    "LU": { "standard": 17, "reduced": [14, 8, 3] },
+    "MT": { "standard": 18, "reduced": [12, 7, 5] },
+    "NL": { "standard": 21, "reduced": [9] },
+    "PL": { "standard": 23, "reduced": [8, 5] },
+    "PT": { "standard": 23, "reduced": [13, 6] },
+    "RO": { "standard": 21, "reduced": [11] },
+    "SK": { "standard": 23, "reduced": [19, 5] },
+    "SI": { "standard": 22, "reduced": [9.5, 5] },
+    "ES": { "standard": 21, "reduced": [10, 4] },
+    "SE": { "standard": 25, "reduced": [12, 6] }
+  }
+}

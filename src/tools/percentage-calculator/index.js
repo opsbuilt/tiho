@@ -35,7 +35,7 @@ export function mount(root, { tool, t }) {
   const safe = (n, render) => (Number.isFinite(n) ? render(n) : k('undefined'));
 
   // 1. What is p% of y?
-  const a1 = numberField(k('percent'), { suffix: '%', placeholder: '15' });
+  const a1 = numberField(k('percent'), { suffix: '%' });
   const a2 = numberField(k('of'), { placeholder: '80' });
   const aOut = resultLine(k('result'));
   wire([a1.input, a2.input], [aOut.value], (p, y) => [[aOut.value, fmt(percentOf(p, y))]]);
@@ -61,7 +61,7 @@ export function mount(root, { tool, t }) {
 
   // 4. Add or subtract p%
   const d1 = numberField(k('amount'), { placeholder: '200' });
-  const d2 = numberField(k('percent'), { suffix: '%', placeholder: '10' });
+  const d2 = numberField(k('percent'), { suffix: '%' });
   const dPlus = resultLine(k('plus'));
   const dMinus = resultLine(k('minus'));
   wire([d1.input, d2.input], [dPlus.value, dMinus.value], (y, p) => [

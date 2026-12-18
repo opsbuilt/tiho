@@ -790,3 +790,19 @@
 .input[aria-invalid="true"] {
   border-color: var(--color-error);
 }
+
+/* VAT calculator */
+.input--large {
+  font-size: 1.5rem;
+  min-height: 3.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.vat-results {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.vat-results .result:last-child {
+  background: var(--color-dropzone-bg);
+}

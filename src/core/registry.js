@@ -64,7 +64,14 @@ export const tools = [
 
   // European
   { id: 'vat-calculator', category: 'european', accepts: [], ready: false, related: ['percentage-calculator', 'iban-validator'] },
-  { id: 'iban-validator', category: 'european', accepts: [], ready: false, related: ['vat-calculator', 'working-days'] },
+  {
+    id: 'iban-validator',
+    category: 'european',
+    accepts: [],
+    ready: true,
+    related: ['vat-calculator', 'working-days'],
+    load: () => import('../tools/iban-validator/index.js'),
+  },
   { id: 'working-days', category: 'european', accepts: [], ready: false, related: ['vat-calculator', 'iban-validator'] },
 ];
 

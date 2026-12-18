@@ -231,9 +231,8 @@
         "noCountry": "An IBAN starts with a two-letter country code, like SI or DE.",
         "unknownCountry": "{code} is not a country that uses IBAN. Check the first two letters.",
         "badChars": "An IBAN has only letters and numbers. Remove: {chars}",
-        "tooShort": "Too short. {country} IBANs have {expected} characters; this one has {actual}.",
-        "tooLong": "Too long. {country} IBANs have {expected} characters; this one has {actual}.",
-        "badFormat": "The characters after the country code don't fit the IBAN pattern. Check for letters where numbers belong.",
+        "tooShort": "Too short. IBANs from {country} have {expected} characters; this one has {actual}.",
+        "tooLong": "Too long. IBANs from {country} have {expected} characters; this one has {actual}.",
         "checksum": "The check digits don't match. Look for a typo or two swapped characters.",
         "note": "A valid IBAN means the number is well-formed. It does not prove the account exists."
       }

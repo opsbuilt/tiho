@@ -557,7 +557,26 @@
         "size",
         "pdf",
         "shrink"
-      ]
+      ],
+      "title": "Compress PDF",
+      "metaDescription": "Free PDF compressor. Make scanned and photo-heavy PDFs smaller while text stays sharp and selectable. Runs on your device: nothing is uploaded.",
+      "ui": {
+        "choose": "Choose a PDF to compress",
+        "another": "Choose another PDF",
+        "action": "Compress PDF",
+        "working": "Compressing… Large files can take a minute.",
+        "level": "How much smaller?",
+        "level_light": "A little",
+        "level_light_hint": "Best quality. Good for printing.",
+        "level_recommended": "Recommended",
+        "level_recommended_hint": "Good balance for email and uploads.",
+        "level_strong": "As small as possible",
+        "level_strong_hint": "Photos look softer. Fine for reading on screen.",
+        "howItWorks": "Photos and scans inside the PDF are saved smaller. Text, fonts and drawings stay exactly as they are, so text stays sharp and selectable.",
+        "done": "Done. {before} → {after} ({percent}% smaller). {n} image(s) made smaller.",
+        "noGainImages": "This PDF is already compact: its images are already small. No smaller version was made.",
+        "noGainText": "This PDF has no photos to shrink. It is mostly text and graphics, which are already compact. No smaller version was made."
+      }
     },
     "pdf-to-jpg": {
       "name": "PDF to JPG",

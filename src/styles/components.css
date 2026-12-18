@@ -1324,3 +1324,12 @@
   margin: 0;
   font-size: 1.25rem;
 }
+
+.check--stacked {
+  align-items: flex-start;
+}
+
+.check--stacked > span {
+  display: grid;
+  gap: 0.1rem;
+}

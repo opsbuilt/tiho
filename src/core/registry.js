@@ -28,7 +28,14 @@ export const tools = [
     related: ['split-pdf', 'compress-pdf'],
     load: () => import('../tools/merge-pdf/index.js'),
   },
-  { id: 'compress-pdf', category: 'pdf', accepts: ['.pdf'], ready: false, related: ['merge-pdf', 'compress-image'] },
+  {
+    id: 'compress-pdf',
+    category: 'pdf',
+    accepts: ['.pdf'],
+    ready: true,
+    related: ['merge-pdf', 'compress-image'],
+    load: () => import('../tools/compress-pdf/index.js'),
+  },
   {
     id: 'split-pdf',
     category: 'pdf',

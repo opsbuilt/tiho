@@ -142,7 +142,14 @@ export const tools = [
     related: ['vat-calculator', 'working-days'],
     load: () => import('../tools/iban-validator/index.js'),
   },
-  { id: 'working-days', category: 'european', accepts: [], ready: false, related: ['vat-calculator', 'iban-validator'] },
+  {
+    id: 'working-days',
+    category: 'european',
+    accepts: [],
+    ready: true,
+    related: ['vat-calculator', 'iban-validator'],
+    load: () => import('../tools/working-days/index.js'),
+  },
 ];
 
 export function getTool(id) {

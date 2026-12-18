@@ -281,7 +281,31 @@
         "public holidays",
         "dates",
         "deadline"
-      ]
+      ],
+      "title": "Working days calculator",
+      "metaDescription": "Free working days calculator for all 27 EU countries. Count business days between two dates or add working days to a date, with national public holidays.",
+      "ui": {
+        "country": "Country",
+        "mode": "What do you need?",
+        "modeBetween": "Count days between two dates",
+        "modeAdd": "Add working days to a date",
+        "start": "Start date",
+        "end": "End date",
+        "amount": "Working days to add",
+        "working": "Working days",
+        "resultDate": "Date",
+        "breakdown": "{calendar} calendar days: {weekend} weekend days and {holidays} public holiday(s) on weekdays. Start and end date both count.",
+        "addNote": "{n} working days after the start date. The start date itself does not count.",
+        "subtractNote": "{n} working days before the start date.",
+        "zeroNote": "The start date, or the next working day if it is not one.",
+        "holidaysInRange": "Public holidays on weekdays",
+        "holidaysSkipped": "Public holidays skipped",
+        "inLieu": "{name} (day off in lieu)",
+        "countPartial": "Also count {names} as days off (not everyone gets them)",
+        "badDate": "Enter a date between {min} and {max}.",
+        "badAmount": "Enter a whole number, for example 10 or -5.",
+        "scope": "Saturdays and Sundays are weekend days. National public holidays only: regional holidays (for example in Germany, Spain or Austria) and company days off are not included. Holiday data checked {date}."
+      }
     },
     "compress-image": {
       "name": "Compress image",

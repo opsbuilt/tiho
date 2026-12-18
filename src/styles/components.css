@@ -701,6 +701,7 @@
   margin: 0;
   padding: 0;
   display: grid;
+  min-inline-size: 0; /* fieldsets refuse to shrink by default */
 }
 
 .fieldset legend {
@@ -914,8 +915,9 @@
 }
 
 .fieldset--row {
-  grid-auto-flow: column;
-  justify-content: start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 0 var(--space-5);
 }
 
@@ -1158,5 +1160,50 @@
   .page-thumb__canvas,
   .page-thumb--turnable .page-thumb__number {
     transition: none;
+  }
+}
+
+/* Working days */
+.date-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: var(--space-3);
+}
+
+.date-row .field--inline {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.holiday-block {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.holiday-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-1);
+}
+
+.holiday-list li {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.holiday-list__date {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 30rem) {
+  .holiday-list li {
+    grid-template-columns: 1fr;
+    gap: 0;
   }
 }

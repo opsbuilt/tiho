@@ -34,7 +34,7 @@ Brand: see `BRAND.md`. Decisions log: see `DECISIONS.md`.
 - Fonts self-hosted (Bricolage Grotesque, Inter).
 
 ## Code layout
-- `src/core/`: registry.js (tool list), i18n.js (`t()`), search.js (fuzzy, pure), dom.js (`el()`, no innerHTML), files.js (file checks, pure), dropzone.js, header.js (search dialog, theme toggle), theme.js, numbers.js (parseDecimal: 12,5 / 1.234,56 / 1,234.56, pure), calc-ui.js (numberField, resultLine, calcCard), clipboard.js (copyText), download.js (downloadBlob), image-math.js (sizes, names, crop maths, pure), image-worker.js + image-client.js (OffscreenCanvas re-encode in a Web Worker, one job at a time), image-batch.js (shared multi-file image page), image-options.js, zip.js (fflate)
+- `src/core/`: registry.js (tool list), i18n.js (`t()`), search.js (fuzzy, pure), dom.js (`el()`, no innerHTML), files.js (file checks, pure), dropzone.js, header.js (search dialog, theme toggle), theme.js, numbers.js (parseDecimal: 12,5 / 1.234,56 / 1,234.56, pure), calc-ui.js (numberField, resultLine, calcCard), clipboard.js (copyText), download.js (downloadBlob), image-math.js (sizes, names, crop maths, pure), image-worker.js + image-client.js (OffscreenCanvas re-encode in a Web Worker, one job at a time), image-batch.js (shared multi-file image page), image-options.js, zip.js (fflate), pdf-ops.js (pdf-lib: merge, extract, split, rotate, images→PDF; runs in Node for tests), pdf-worker.js + pdf-client.js (`runPdf(op, args)`), pdf-preview.js (pdf.js thumbnails, print intent, no eval), page-grid.js (lazy thumbnails), pdf-single.js (shared one-PDF start), ordered-files.js (reorderable list), page-ranges.js ("1-3, 7" parser, pure)
 - `src/tools/<id>/`: logic.js (pure rules, unit-tested) + index.js (`mount(root, { tool, t })`)
 - `src/i18n/en.json`: every UI string. `src/styles/`: tokens.css (design tokens) → base → layout → components
 - `src/data/`: dated data files (vat-rates.json: update when a country changes rates, bump `checked`)
@@ -90,6 +90,7 @@ Notes: language switcher hidden below 480 px (only EN exists); home drop zone, f
 Phase 3:
 - [x] Batch 1 (2026-12-18): Percentage calculator, Password generator, QR code generator (qrcode, MIT), IBAN validator, EU VAT calculator (rates checked 2026-12-04). 7 tools ready, 56 tests pass. Browser-checked: desktop + 375 px, dark theme, maths spot-checked, no overflow, tap targets ≥ 44 px.
 - [x] Batch 2 (2026-12-18): Compress, Resize, Convert, Crop, Remove photo metadata. 12 tools ready, 82 tests pass. Browser-checked: real processing in the worker, ZIP, broken-file errors, metadata removal byte-exact, crop by pointer + keyboard, 375 px + dark, production build bundles the worker.
-- [ ] Batch 3: JPG→PDF, Merge, Split, Rotate PDF
+- [x] Batch 3 (2026-12-18): JPG→PDF, Merge, Split, Rotate PDF. 16 tools ready, 92 tests pass. Browser-checked: real PDFs through every tool, output verified with pdf-lib (page order, sizes, rotation), broken files flagged, phone photos upright, 375 px + dark, production build incl. pdf.js worker, no outside requests.
+  Note: pdf.js draws on screen refresh by default; we use print intent so thumbnails also finish in a background tab (and in the hidden browser pane).
 - [ ] Batch 4: PDF→JPG, Sign PDF, Compress PDF, Working days, HEIC→JPG (HEIC license decision first)
 Maintenance: VAT rates must be re-checked at least twice a year (January and July: most changes start then).

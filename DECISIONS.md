@@ -34,3 +34,11 @@ One line per decision: date · decision · why.
 30. 2026-12-18 · Remove metadata also drops data after the end of a JPG (hidden extra images, maker trailers) · those can hold depth maps or previews.
 31. 2026-12-18 · WebP is offered as an output only if the browser can write it · Safari cannot; avoids a confusing failure.
 32. 2026-12-18 · Resize/compress/crop keep the original format; Resize saves at 92% quality · resizing should not look worse.
+33. 2026-12-18 · PDF editing with pdf-lib 1.17.1 (MIT) · stable and widely used; unmaintained since 2021, so switch to a maintained fork if a bug appears.
+34. 2026-12-18 · Page previews with pdf.js (Apache-2.0), loaded only on PDF pages, eval off · also needed for PDF→JPG; previews are optional, tools work without them.
+35. 2026-12-18 · PDF limits: 100 MB per file, 50 files per merge · fits phone memory; clear message beyond.
+36. 2026-12-18 · Password-protected PDFs are refused with "remove the password first" · we never ask for or handle passwords.
+37. 2026-12-18 · JPG to PDF re-draws photos with an EXIF rotation, embeds the rest unchanged · otherwise phone photos come out sideways; untouched files keep full quality.
+38. 2026-12-18 · JPG to PDF defaults to A4 with a small margin; landscape images get landscape pages; small images are not enlarged.
+39. 2026-12-18 · Reordering works by drag (mouse) and up/down buttons (touch, keyboard) · drag alone fails on phones and for keyboard users.
+40. 2026-12-18 · Output PDFs say "tiho" as producer; no other metadata added.

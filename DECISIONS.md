@@ -42,3 +42,12 @@ One line per decision: date · decision · why.
 38. 2026-12-18 · JPG to PDF defaults to A4 with a small margin; landscape images get landscape pages; small images are not enlarged.
 39. 2026-12-18 · Reordering works by drag (mouse) and up/down buttons (touch, keyboard) · drag alone fails on phones and for keyboard users.
 40. 2026-12-18 · Output PDFs say "tiho" as producer; no other metadata added.
+41. 2026-12-18 · Holidays as rules per country (fixed, Easter-based, n-th weekday), national only · works for any year 1990–2099; regional and bridge days left out and said so on the page.
+42. 2026-12-18 · Days that are official but not a day off for everyone (NL Good Friday, FR Whit Monday, CY Easter Tuesday...) are shown and not counted by default; a checkbox counts them.
+43. 2026-12-18 · Substitute days off modelled only where the law gives them automatically (Bulgaria, Latvia).
+44. 2026-12-18 · Sign PDF stamps a picture of the signature; the page says it is not a certified e-signature · avoids a false sense of legal weight.
+45. 2026-12-18 · Typed signatures use Caveat (OFL), loaded on Sign PDF only.
+46. 2026-12-18 · Compress PDF re-saves photos only (JPEG and plain zlib images), keeps a change only if it saves 10%+, skips masks/CMYK raw/JPEG 2000 · text stays sharp; never makes a PDF worse.
+47. 2026-12-18 · HEIC: Safari decodes natively; other browsers load libheif-js (LGPL-3.0) as a separate unchanged file from /vendor · meets LGPL relinking terms; the rest of the site stays MIT. Note: HEVC decoding may be patent-encumbered in some countries; risk accepted as low for a free, local tool. Revisit if a notice arrives.
+48. 2026-12-18 · HEIC to JPG does not copy photo metadata (location, camera) into the JPG.
+49. 2026-12-18 · pdf.js thumbnails use print intent · normal intent waits for screen refreshes and stalls in background tabs.

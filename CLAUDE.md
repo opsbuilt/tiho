@@ -34,10 +34,11 @@ Brand: see `BRAND.md`. Decisions log: see `DECISIONS.md`.
 - Fonts self-hosted (Bricolage Grotesque, Inter).
 
 ## Code layout
-- `src/core/`: registry.js (tool list), i18n.js (`t()`), search.js (fuzzy, pure), dom.js (`el()`, no innerHTML), files.js (file checks, pure), dropzone.js, header.js (search dialog, theme toggle), theme.js, numbers.js (parseDecimal: 12,5 / 1.234,56 / 1,234.56, pure), calc-ui.js (numberField, resultLine, calcCard), clipboard.js (copyText), download.js (downloadBlob), image-math.js (sizes, names, crop maths, pure), image-worker.js + image-client.js (OffscreenCanvas re-encode in a Web Worker, one job at a time), image-batch.js (shared multi-file image page), image-options.js, zip.js (fflate), pdf-ops.js (pdf-lib: merge, extract, split, rotate, images→PDF; runs in Node for tests), pdf-worker.js + pdf-client.js (`runPdf(op, args)`), pdf-preview.js (pdf.js thumbnails, print intent, no eval), page-grid.js (lazy thumbnails), pdf-single.js (shared one-PDF start), ordered-files.js (reorderable list), page-ranges.js ("1-3, 7" parser, pure)
+- `src/core/`: registry.js (tool list), i18n.js (`t()`), search.js (fuzzy, pure), dom.js (`el()`, no innerHTML), files.js (file checks, pure), dropzone.js, header.js (search dialog, theme toggle), theme.js, numbers.js (parseDecimal: 12,5 / 1.234,56 / 1,234.56, pure), calc-ui.js (numberField, resultLine, calcCard), clipboard.js (copyText), download.js (downloadBlob), image-math.js (sizes, names, crop maths, pure), image-worker.js + image-client.js (OffscreenCanvas re-encode in a Web Worker, one job at a time), image-batch.js (shared multi-file image page), image-options.js, zip.js (fflate), pdf-ops.js (pdf-lib: merge, extract, split, rotate, images→PDF; runs in Node for tests), pdf-worker.js + pdf-client.js (`runPdf(op, args)`), pdf-preview.js (pdf.js thumbnails, print intent, no eval), page-grid.js (lazy thumbnails), pdf-single.js (shared one-PDF start), ordered-files.js (reorderable list), page-ranges.js ("1-3, 7" parser, pure), page-picker.js (ranges box + clickable thumbnails), pdf-compress.js + pdf-image-math.js (Compress PDF, runs in the PDF worker), heic-worker.js + heic-client.js (libheif from /vendor at runtime)
 - `src/tools/<id>/`: logic.js (pure rules, unit-tested) + index.js (`mount(root, { tool, t })`)
 - `src/i18n/en.json`: every UI string. `src/styles/`: tokens.css (design tokens) → base → layout → components
-- `src/data/`: dated data files (vat-rates.json: update when a country changes rates, bump `checked`)
+- `src/data/`: dated data files (vat-rates.json: update when a country changes rates, bump `checked`; holidays.js: 27 EU countries, rules not dates, bump `CHECKED`)
+- `scripts/copy-vendor.js`: copies libheif unchanged to `public/vendor/` (gitignored) before dev/build
 - `src/brand/symbol.js`: the logo symbol, shared by both generators
 - `scripts/build-pages.js`: writes `index.html` + `tools/<id>/index.html` (gitignored, runs before dev/build)
 - `scripts/build-icons.js`: logo SVGs + PNG icons via headless Edge (`npm run icons`, output committed)
@@ -56,7 +57,7 @@ Then `npm test`, `npm run dev`, check desktop + 375 px, commit.
 - Tools: Git 2.56.1, Node.js v26.14.0, npm 11.21.3, VS Code 1.149.0, GitHub CLI 2.108.0 (installed via winget).
 
 ## Phases
-0 Setup ✅ · 1 Plan ✅ · 2 Skeleton + brand + Word counter ✅ · 3 Tools in batches ← **current** · 4 Platform (drop routing, favourites, PWA, SEO) · 5 Security & privacy · 6 Legal (EU) · 7 Publish · 8 v2 backlog
+0 Setup ✅ · 1 Plan ✅ · 2 Skeleton + brand + Word counter ✅ · 3 Tools in batches ✅ · 4 Platform (← next) (drop routing, favourites, PWA, SEO) · 5 Security & privacy · 6 Legal (EU) · 7 Publish · 8 v2 backlog
 
 ## Status
 Phase 0:
@@ -73,7 +74,7 @@ Phase 1 (plan in `docs/PLAN.md`):
 - [x] Name: no software "Tiho" found; TiHo = vet university Hannover; risk low–medium. User to confirm on TMview / WIPO (classes 9, 42).
 - [x] Wireframes (home, tool page; desktop + phone), library + license check, build order (template + 4 batches)
 - [x] Tech: Vite + plain JS confirmed, plus one generated HTML page per tool for SEO
-- [ ] Open: HEIC/libheif LGPL decision (before Batch 4); Compress PDF approach (Batch 4)
+- [x] HEIC: libheif as a separate unchanged LGPL file (approved 2026-12-18). Compress PDF: shrink images only (approved 2026-12-18).
 **Phase 1 COMPLETE (2026-12-18).**
 
 Phase 2:
@@ -92,5 +93,7 @@ Phase 3:
 - [x] Batch 2 (2026-12-18): Compress, Resize, Convert, Crop, Remove photo metadata. 12 tools ready, 82 tests pass. Browser-checked: real processing in the worker, ZIP, broken-file errors, metadata removal byte-exact, crop by pointer + keyboard, 375 px + dark, production build bundles the worker.
 - [x] Batch 3 (2026-12-18): JPG→PDF, Merge, Split, Rotate PDF. 16 tools ready, 92 tests pass. Browser-checked: real PDFs through every tool, output verified with pdf-lib (page order, sizes, rotation), broken files flagged, phone photos upright, 375 px + dark, production build incl. pdf.js worker, no outside requests.
   Note: pdf.js draws on screen refresh by default; we use print intent so thumbnails also finish in a background tab (and in the hidden browser pane).
-- [ ] Batch 4: PDF→JPG, Sign PDF, Compress PDF, Working days, HEIC→JPG (HEIC license decision first)
-Maintenance: VAT rates must be re-checked at least twice a year (January and July: most changes start then).
+- [x] Batch 4 (2026-12-18): Working days, PDF→JPG, Sign PDF, Compress PDF, HEIC→JPG. All 20 tools ready, 111 tests pass. Browser-checked: holiday maths incl. Orthodox Easter and substitute days; signatures land exactly on pages rotated 0–270°; compress 4.5 MB → 350 KB with identical page colours; all 20 tools at 320 + 375 px dark; production build clean, local requests only, libheif copy byte-identical.
+  Not yet tested: HEIC with a real iPhone photo (libheif cannot create a test file).
+**Phase 3 COMPLETE (2026-12-18)** (real-HEIC test pending).
+Maintenance: VAT rates must be re-checked at least twice a year (January and July: most changes start then). Holidays: re-check every January (Slovakia 8 May + 15 Sep are suspended for 2026 only; Hungary/Bulgaria bridge days are not included).

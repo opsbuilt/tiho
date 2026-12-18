@@ -102,8 +102,8 @@ export function dragRect(start, handle, dx, dy, imgW, imgH, ratio = null, min = 
   let height = Math.min(Math.max(start.height + (top ? -dy : dy), min), maxH);
 
   if (ratio) {
-    // Follow the larger movement, then fit within the limits.
-    if (width / height > ratio) height = width / ratio;
+    // Follow the axis that moved more (so the box can grow and shrink), then fit within the limits.
+    if (Math.abs(dx) >= Math.abs(dy)) height = width / ratio;
     else width = height * ratio;
     if (width > maxW) {
       width = maxW;

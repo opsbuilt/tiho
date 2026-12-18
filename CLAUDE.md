@@ -34,7 +34,7 @@ Brand: see `BRAND.md`. Decisions log: see `DECISIONS.md`.
 - Fonts self-hosted (Bricolage Grotesque, Inter).
 
 ## Code layout
-- `src/core/`: registry.js (tool list), i18n.js (`t()`), search.js (fuzzy, pure), dom.js (`el()`, no innerHTML), files.js (file checks, pure), dropzone.js, header.js (search dialog, theme toggle), theme.js, numbers.js (parseDecimal: 12,5 / 1.234,56 / 1,234.56, pure), calc-ui.js (numberField, resultLine, calcCard), clipboard.js (copyText), download.js (downloadBlob)
+- `src/core/`: registry.js (tool list), i18n.js (`t()`), search.js (fuzzy, pure), dom.js (`el()`, no innerHTML), files.js (file checks, pure), dropzone.js, header.js (search dialog, theme toggle), theme.js, numbers.js (parseDecimal: 12,5 / 1.234,56 / 1,234.56, pure), calc-ui.js (numberField, resultLine, calcCard), clipboard.js (copyText), download.js (downloadBlob), image-math.js (sizes, names, crop maths, pure), image-worker.js + image-client.js (OffscreenCanvas re-encode in a Web Worker, one job at a time), image-batch.js (shared multi-file image page), image-options.js, zip.js (fflate)
 - `src/tools/<id>/`: logic.js (pure rules, unit-tested) + index.js (`mount(root, { tool, t })`)
 - `src/i18n/en.json`: every UI string. `src/styles/`: tokens.css (design tokens) → base → layout → components
 - `src/data/`: dated data files (vat-rates.json: update when a country changes rates, bump `checked`)
@@ -46,6 +46,7 @@ Brand: see `BRAND.md`. Decisions log: see `DECISIONS.md`.
 ## How to add a tool
 1. **Register it**: in `src/core/registry.js` set the tool's `ready: true` and add `load: () => import('../tools/<id>/index.js')`. Check `accepts` and `related`.
 2. **Write the text**: in `src/i18n/en.json` under `tools.<id>`, add `name`, `title`, `description`, `metaDescription`, `keywords` and a `ui` block for the tool's labels and messages.
+   Shortcut: `node scripts/ready-tool.js <id>` does step 1 for a one-line registry entry.
 3. **Build the tool**: create `src/tools/<id>/logic.js` (pure rules) with `tests/<id>.test.js`, and `index.js` exporting `mount(root, { tool, t })`. Use `el()`, `createDropZone()` and `setStatus()`. Copy `word-counter` as the template.
 Then `npm test`, `npm run dev`, check desktop + 375 px, commit.
 
@@ -88,7 +89,7 @@ Notes: language switcher hidden below 480 px (only EN exists); home drop zone, f
 
 Phase 3:
 - [x] Batch 1 (2026-12-18): Percentage calculator, Password generator, QR code generator (qrcode, MIT), IBAN validator, EU VAT calculator (rates checked 2026-12-04). 7 tools ready, 56 tests pass. Browser-checked: desktop + 375 px, dark theme, maths spot-checked, no overflow, tap targets ≥ 44 px.
-- [ ] Batch 2: images (compress, resize, convert, crop, remove metadata)
+- [x] Batch 2 (2026-12-18): Compress, Resize, Convert, Crop, Remove photo metadata. 12 tools ready, 82 tests pass. Browser-checked: real processing in the worker, ZIP, broken-file errors, metadata removal byte-exact, crop by pointer + keyboard, 375 px + dark, production build bundles the worker.
 - [ ] Batch 3: JPG→PDF, Merge, Split, Rotate PDF
 - [ ] Batch 4: PDF→JPG, Sign PDF, Compress PDF, Working days, HEIC→JPG (HEIC license decision first)
 Maintenance: VAT rates must be re-checked at least twice a year (January and July: most changes start then).

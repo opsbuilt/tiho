@@ -26,3 +26,11 @@ One line per decision: date · decision · why.
 22. 2026-12-18 · IBAN: own validator (mod 97 + SWIFT registry lengths, 89 countries), no bank-specific pattern checks · covers typos and length, the real-world errors; library data used only to cross-check.
 23. 2026-12-18 · VAT: rates in src/data/vat-rates.json, dated 2026-12-04, national rates only (no regional or temporary zero rates); exact cent maths, round half away from zero · same result as invoices; scope kept clear in the on-page note.
 24. 2026-12-18 · VAT start country guessed from the browser language region (e.g. sl-SI → Slovenia), not saved · no storage needed.
+25. 2026-12-18 · Several result files download as one ZIP (fflate, MIT, stored without re-compression) · browsers block multiple downloads; images don't shrink further in a ZIP.
+26. 2026-12-18 · Image work runs in one Web Worker with OffscreenCanvas, one file at a time · page stays responsive; low memory on phones.
+27. 2026-12-18 · Limits: 20 images per batch, 50 MB per file, 60 megapixels per image · avoids out-of-memory crashes, with a clear message.
+28. 2026-12-18 · Compress keeps the original when re-saving would not make it smaller, and says so · honest result, never a bigger "compressed" file.
+29. 2026-12-18 · Remove metadata cuts blocks out of the file instead of re-drawing it · JPG quality stays exactly the same; ICC colour profiles kept on purpose.
+30. 2026-12-18 · Remove metadata also drops data after the end of a JPG (hidden extra images, maker trailers) · those can hold depth maps or previews.
+31. 2026-12-18 · WebP is offered as an output only if the browser can write it · Safari cannot; avoids a confusing failure.
+32. 2026-12-18 · Resize/compress/crop keep the original format; Resize saves at 92% quality · resizing should not look worse.

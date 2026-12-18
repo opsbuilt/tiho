@@ -13,7 +13,14 @@ export const categories = ['pdf', 'images', 'everyday', 'european'];
 export const tools = [
   // PDF
   { id: 'jpg-to-pdf', category: 'pdf', accepts: ['.jpg', '.jpeg', '.png'], ready: false, related: ['merge-pdf', 'compress-pdf'] },
-  { id: 'merge-pdf', category: 'pdf', accepts: ['.pdf'], ready: false, related: ['split-pdf', 'compress-pdf'] },
+  {
+    id: 'merge-pdf',
+    category: 'pdf',
+    accepts: ['.pdf'],
+    ready: true,
+    related: ['split-pdf', 'compress-pdf'],
+    load: () => import('../tools/merge-pdf/index.js'),
+  },
   { id: 'compress-pdf', category: 'pdf', accepts: ['.pdf'], ready: false, related: ['merge-pdf', 'compress-image'] },
   { id: 'split-pdf', category: 'pdf', accepts: ['.pdf'], ready: false, related: ['merge-pdf', 'rotate-pdf'] },
   { id: 'pdf-to-jpg', category: 'pdf', accepts: ['.pdf'], ready: false, related: ['jpg-to-pdf', 'compress-image'] },

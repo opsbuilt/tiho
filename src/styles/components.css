@@ -989,3 +989,56 @@
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
+
+/* Ordered file list (Merge PDF, JPG to PDF) */
+.file-row--ordered {
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  grid-template-areas: "thumb text buttons";
+  cursor: grab;
+}
+
+.file-row--ordered.is-dragging {
+  opacity: 0.5;
+}
+
+.file-row__buttons {
+  grid-area: buttons;
+  display: flex;
+  gap: var(--space-1);
+}
+
+.file-row__buttons .icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.file-row__thumb--doc {
+  display: grid;
+  place-items: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-primary);
+  border: 2px solid var(--color-border);
+}
+
+@media (max-width: 30rem) {
+  .file-row--ordered {
+    grid-template-columns: 3rem minmax(0, 1fr);
+    grid-template-areas:
+      "thumb text"
+      "buttons buttons";
+  }
+  .file-row--ordered .file-row__thumb {
+    width: 3rem;
+    height: 3rem;
+  }
+  .file-row__buttons {
+    justify-content: flex-end;
+  }
+}
+
+.result-card {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}

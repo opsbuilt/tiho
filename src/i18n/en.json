@@ -438,7 +438,23 @@
         "pdf",
         "convert",
         "scan"
-      ]
+      ],
+      "title": "JPG to PDF",
+      "metaDescription": "Free JPG to PDF converter. Turn photos and scans (JPG, PNG, WebP) into one PDF with A4, Letter or image-size pages. Runs on your device.",
+      "ui": {
+        "action": "Create PDF",
+        "pageSize": "Page size",
+        "sizeFit": "Same as image",
+        "sizeA4": "A4",
+        "sizeLetter": "Letter",
+        "margin": "Margin",
+        "marginNone": "None",
+        "marginSmall": "Small",
+        "marginLarge": "Large",
+        "done": "Done. {n} page(s), {size}.",
+        "needOne": "Add at least one image.",
+        "fileName": "images.pdf"
+      }
     },
     "merge-pdf": {
       "name": "Merge PDF",
@@ -448,7 +464,15 @@
         "combine",
         "join",
         "pdf"
-      ]
+      ],
+      "title": "Merge PDF",
+      "metaDescription": "Free PDF merger. Combine several PDFs into one and choose the order. Runs on your device: your files are not uploaded.",
+      "ui": {
+        "action": "Merge PDF",
+        "needTwo": "Add at least two PDFs that can be read.",
+        "done": "Done. {files} files, {pages} pages, {size}.",
+        "skipped": "{n} file(s) skipped: see the list."
+      }
     },
     "split-pdf": {
       "name": "Split PDF",
@@ -459,7 +483,28 @@
         "pages",
         "separate",
         "pdf"
-      ]
+      ],
+      "title": "Split PDF",
+      "metaDescription": "Free PDF splitter. Pick pages by clicking or typing ranges like 1-3, 7, then save them as one PDF or as separate files. Runs on your device.",
+      "ui": {
+        "choose": "Choose a PDF to split",
+        "rangesLabel": "Pages",
+        "rangesHint": "Click pages below, or type ranges like 1-3, 7, 10-",
+        "all": "Select all",
+        "none": "Select none",
+        "outputLegend": "Save as",
+        "outputOne": "One PDF with these pages",
+        "outputEach": "Each page as its own PDF (ZIP)",
+        "action": "Split PDF",
+        "another": "Choose another PDF",
+        "selected": "{n} of {total} pages selected",
+        "empty": "Choose at least one page.",
+        "invalid": "\"{part}\" is not a page or range. Use numbers like 2 or 4-6.",
+        "outOfRange": "\"{part}\" is outside this PDF. It has {total} pages.",
+        "doneOne": "Done. {name} has {n} page(s).",
+        "doneEach": "Done. {n} separate PDFs in one ZIP.",
+        "pageToggle": "Page {n}"
+      }
     },
     "rotate-pdf": {
       "name": "Rotate PDF",
@@ -470,7 +515,22 @@
         "orientation",
         "pdf",
         "pages"
-      ]
+      ],
+      "title": "Rotate PDF",
+      "metaDescription": "Free PDF rotator. Turn all pages or single pages the right way up, with page previews. Runs on your device.",
+      "ui": {
+        "choose": "Choose a PDF to rotate",
+        "allLeft": "All left",
+        "allRight": "All right",
+        "reset": "Undo all",
+        "left": "Rotate page {n} left",
+        "right": "Rotate page {n} right",
+        "action": "Save rotated PDF",
+        "another": "Choose another PDF",
+        "nothing": "Turn at least one page first.",
+        "done": "Done. {name} is ready. {n} page(s) turned.",
+        "hint": "Turn single pages with the buttons under each page."
+      }
     },
     "compress-pdf": {
       "name": "Compress PDF",
@@ -531,6 +591,29 @@
       "formatUnsupported": "This browser can't save that format. Choose JPG or PNG.",
       "failed": "Something went wrong. Try again, or try another browser.",
       "notSupported": "This file type is not supported here."
+    }
+  },
+  "pdf": {
+    "listLabel": "Chosen files, in order",
+    "moveUp": "Move {name} up",
+    "moveDown": "Move {name} down",
+    "remove": "Remove {name}",
+    "page1": "1 page",
+    "pages": "{n} pages",
+    "working": "Working…",
+    "download": "Download {name}",
+    "downloadAll": "Download all (ZIP)",
+    "maxFiles": "Up to {n} files at a time. The rest were not added.",
+    "stillReading": "Still reading the files. Try again in a moment.",
+    "loadingPages": "Loading pages…",
+    "pageLabel": "Page {n}",
+    "previewFailed": "Previews are not available for this file, but the tool still works.",
+    "reasons": {
+      "encrypted": "This PDF is password-protected. Remove the password in your PDF app, then try again.",
+      "unreadable": "Can't read this PDF. It may be damaged or not a real PDF.",
+      "failed": "Something went wrong. Try again, or try another browser.",
+      "tooManyPixels": "This image has too many pixels for this device. Resize it smaller first.",
+      "formatUnsupported": "This browser can't prepare that image. Convert it to JPG first."
     }
   }
 }

@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import { readdirSync, existsSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { HEADERS } from './config/security-headers.js';
 import { resolve } from 'node:path';
 
 // Every generated page (see scripts/build-pages.js) is its own entry point.
@@ -48,4 +49,5 @@ export default defineConfig({
     rollupOptions: { input: pages() },
   },
   server: { port: 5173, strictPort: true },
+  preview: { port: 4173, strictPort: true, headers: HEADERS },
 });

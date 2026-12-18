@@ -185,7 +185,9 @@ export function mount(root, { tool, t }) {
             ink = color;
             typedPreview.style.color = color;
           });
-          return el('label', { class: 'check' }, radio, el('span', { class: 'ink-dot', style: `background:${color}` }), k(`ink_${name}`));
+          const dot = el('span', { class: 'ink-dot' });
+          dot.style.background = color; // set in script, not a style attribute (allowed by the security rules)
+          return el('label', { class: 'check' }, radio, dot, k(`ink_${name}`));
         }),
       );
       typedPreview.style.color = ink;

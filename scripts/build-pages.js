@@ -7,6 +7,7 @@ import { join, resolve } from 'node:path';
 import { tools, categories, getTool, toolUrl } from '../src/core/registry.js';
 import { t, tRaw, languages } from '../src/core/i18n.js';
 import { symbol } from '../src/brand/symbol.js';
+import { headersFile } from '../config/security-headers.js';
 
 const root = resolve(import.meta.dirname, '..');
 
@@ -272,6 +273,7 @@ ${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${BUILT}</lastmod></url
 </urlset>
 `,
 );
+writeFileSync(join(root, 'public', '_headers'), headersFile());
 writeFileSync(join(root, 'public', 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 console.log(`Pages written: home + ${count} tool page(s), 404, sitemap (${SITE}).`);

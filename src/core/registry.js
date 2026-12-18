@@ -39,7 +39,14 @@ export const tools = [
   },
   { id: 'qr-code', category: 'everyday', accepts: [], ready: false, related: ['password-generator', 'word-counter'] },
   { id: 'password-generator', category: 'everyday', accepts: [], ready: false, related: ['qr-code', 'iban-validator'] },
-  { id: 'percentage-calculator', category: 'everyday', accepts: [], ready: false, related: ['vat-calculator', 'word-counter'] },
+  {
+    id: 'percentage-calculator',
+    category: 'everyday',
+    accepts: [],
+    ready: true,
+    related: ['vat-calculator', 'word-counter'],
+    load: () => import('../tools/percentage-calculator/index.js'),
+  },
 
   // European
   { id: 'vat-calculator', category: 'european', accepts: [], ready: false, related: ['percentage-calculator', 'iban-validator'] },

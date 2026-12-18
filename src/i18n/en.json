@@ -70,7 +70,18 @@
       "title": "Word and character counter",
       "description": "Count words, characters, sentences and reading time as you type.",
       "metaDescription": "Free word and character counter. Counts words, characters with and without spaces, sentences, paragraphs and reading time. Your text never leaves your device.",
-      "keywords": ["words", "characters", "letters", "count", "counter", "text", "length", "reading time", "essay", "character count"],
+      "keywords": [
+        "words",
+        "characters",
+        "letters",
+        "count",
+        "counter",
+        "text",
+        "length",
+        "reading time",
+        "essay",
+        "character count"
+      ],
       "ui": {
         "textLabel": "Your text",
         "textPlaceholder": "Type or paste text here.",
@@ -94,97 +105,339 @@
     "percentage-calculator": {
       "name": "Percentage calculator",
       "description": "Work out percentages, increases and discounts.",
-      "keywords": ["percent", "percentage", "discount", "increase", "decrease", "%"]
+      "keywords": [
+        "percent",
+        "percentage",
+        "discount",
+        "increase",
+        "decrease",
+        "%"
+      ],
+      "title": "Percentage calculator",
+      "metaDescription": "Free percentage calculator: X% of Y, what percent one number is of another, percentage change, adding or removing a percentage. Runs on your device.",
+      "ui": {
+        "percentOfTitle": "What is X% of Y?",
+        "whatPercentTitle": "X is what percent of Y?",
+        "changeTitle": "Percentage change",
+        "addSubtractTitle": "Add or subtract a percentage",
+        "percent": "Percent",
+        "of": "Of",
+        "result": "Result",
+        "value": "Value",
+        "total": "Total",
+        "percentResult": "Percent",
+        "from": "From",
+        "to": "To",
+        "change": "Change",
+        "increase": "{n}% increase",
+        "decrease": "{n}% decrease",
+        "noChange": "No change",
+        "amount": "Amount",
+        "plus": "Plus",
+        "minus": "Minus",
+        "notANumber": "Enter numbers only, like 12.5",
+        "undefined": "Not possible with 0"
+      }
     },
     "password-generator": {
       "name": "Password generator",
       "description": "Create strong, random passwords.",
-      "keywords": ["password", "random", "secure", "generate", "passphrase"]
+      "keywords": [
+        "password",
+        "random",
+        "secure",
+        "generate",
+        "passphrase"
+      ],
+      "title": "Password generator",
+      "metaDescription": "Free password generator. Strong random passwords made with your browser's secure random generator. Never stored or sent anywhere.",
+      "ui": {
+        "output": "Your password",
+        "copy": "Copy",
+        "copied": "Copied.",
+        "copyFailed": "Copy didn't work. Select the password and copy it yourself.",
+        "regenerate": "New password",
+        "length": "Length",
+        "lengthValue": "{n} characters",
+        "options": "Characters to use",
+        "lower": "Lowercase (a–z)",
+        "upper": "Uppercase (A–Z)",
+        "digits": "Numbers (0–9)",
+        "symbols": "Symbols (!@#…)",
+        "avoidSimilar": "Avoid look-alikes (O and 0, l and 1)",
+        "needOne": "Choose at least one character type.",
+        "strength": "Strength",
+        "weak": "Weak",
+        "fair": "Fair",
+        "strong": "Strong",
+        "veryStrong": "Very strong",
+        "bits": "{label} · about {n} bits",
+        "note": "Made with your browser's secure random generator. Not stored, not sent."
+      }
     },
     "qr-code": {
       "name": "QR code generator",
       "description": "Turn a link or text into a QR code.",
-      "keywords": ["qr", "code", "barcode", "link", "url", "wifi"]
+      "keywords": [
+        "qr",
+        "code",
+        "barcode",
+        "link",
+        "url",
+        "wifi"
+      ],
+      "title": "QR code generator",
+      "metaDescription": "Free QR code generator. Turn a link or text into a QR code and download it as PNG or SVG. Made on your device, no sign-up.",
+      "ui": {
+        "textLabel": "Text or link",
+        "placeholder": "https://example.com",
+        "size": "PNG size",
+        "downloadPng": "Download PNG",
+        "downloadSvg": "Download SVG",
+        "empty": "Type something to see its QR code.",
+        "tooLong": "This is too long for a QR code. Shorten it to about 2,000 characters.",
+        "preview": "QR code for your text",
+        "ready": "Done. Scan it with your phone camera to test it.",
+        "downloaded": "Done. {name} is saved."
+      }
     },
     "iban-validator": {
       "name": "IBAN validator",
       "description": "Check and format an IBAN.",
-      "keywords": ["iban", "bank", "account", "number", "check", "validate", "sepa"]
+      "keywords": [
+        "iban",
+        "bank",
+        "account",
+        "number",
+        "check",
+        "validate",
+        "sepa"
+      ],
+      "title": "IBAN validator and formatter",
+      "metaDescription": "Free IBAN checker. Validates the check digits and length for every IBAN country and formats it for reading or pasting. Runs on your device.",
+      "ui": {
+        "label": "IBAN",
+        "placeholder": "SI56 2633 0001 2039 086",
+        "valid": "Valid IBAN.",
+        "country": "Country",
+        "formatted": "Formatted",
+        "electronic": "Electronic format",
+        "checkDigits": "Check digits",
+        "bban": "Account part (BBAN)",
+        "copy": "Copy formatted",
+        "copyElectronic": "Copy without spaces",
+        "copied": "Copied.",
+        "copyFailed": "Copy didn't work. Select the text and copy it yourself.",
+        "noCountry": "An IBAN starts with a two-letter country code, like SI or DE.",
+        "unknownCountry": "{code} is not a country that uses IBAN. Check the first two letters.",
+        "badChars": "An IBAN has only letters and numbers. Remove: {chars}",
+        "tooShort": "Too short. {country} IBANs have {expected} characters; this one has {actual}.",
+        "tooLong": "Too long. {country} IBANs have {expected} characters; this one has {actual}.",
+        "badFormat": "The characters after the country code don't fit the IBAN pattern. Check for letters where numbers belong.",
+        "checksum": "The check digits don't match. Look for a typo or two swapped characters.",
+        "note": "A valid IBAN means the number is well-formed. It does not prove the account exists."
+      }
     },
     "vat-calculator": {
       "name": "EU VAT calculator",
       "description": "Add or remove VAT for any EU country.",
-      "keywords": ["vat", "tax", "ddv", "mwst", "btw", "tva", "iva", "net", "gross"]
+      "keywords": [
+        "vat",
+        "tax",
+        "ddv",
+        "mwst",
+        "btw",
+        "tva",
+        "iva",
+        "net",
+        "gross"
+      ],
+      "title": "EU VAT calculator",
+      "metaDescription": "Free EU VAT calculator. Add or remove VAT with current standard and reduced rates for all 27 EU countries. Runs on your device.",
+      "ui": {
+        "country": "Country",
+        "rate": "VAT rate",
+        "customRate": "Other rate",
+        "modeLegend": "The amount is",
+        "modeNet": "Without VAT (net)",
+        "modeGross": "With VAT (gross)",
+        "amount": "Amount",
+        "net": "Net",
+        "vat": "VAT",
+        "gross": "Gross",
+        "standard": "standard",
+        "reduced": "reduced",
+        "ratesAsOf": "Rates checked on {date}. Regional and temporary special rates are not included. When it matters, check with the tax office.",
+        "notANumber": "Enter numbers only, like 120.50",
+        "rateInvalid": "Enter a rate from 0 to 100."
+      }
     },
     "working-days": {
       "name": "Working days calculator",
       "description": "Count working days between dates, with public holidays.",
-      "keywords": ["working days", "business days", "holidays", "public holidays", "dates", "deadline"]
+      "keywords": [
+        "working days",
+        "business days",
+        "holidays",
+        "public holidays",
+        "dates",
+        "deadline"
+      ]
     },
     "compress-image": {
       "name": "Compress image",
       "description": "Make photos smaller without visible loss.",
-      "keywords": ["compress", "image", "photo", "jpg", "png", "webp", "smaller", "reduce size"]
+      "keywords": [
+        "compress",
+        "image",
+        "photo",
+        "jpg",
+        "png",
+        "webp",
+        "smaller",
+        "reduce size"
+      ]
     },
     "resize-image": {
       "name": "Resize image",
       "description": "Change the width and height of an image.",
-      "keywords": ["resize", "image", "photo", "scale", "dimensions", "pixels"]
+      "keywords": [
+        "resize",
+        "image",
+        "photo",
+        "scale",
+        "dimensions",
+        "pixels"
+      ]
     },
     "convert-image": {
       "name": "Convert image",
       "description": "Convert between PNG, JPG and WebP.",
-      "keywords": ["convert", "png", "jpg", "jpeg", "webp", "format", "image"]
+      "keywords": [
+        "convert",
+        "png",
+        "jpg",
+        "jpeg",
+        "webp",
+        "format",
+        "image"
+      ]
     },
     "crop-image": {
       "name": "Crop image",
       "description": "Cut an image to the part you need.",
-      "keywords": ["crop", "cut", "trim", "image", "photo"]
+      "keywords": [
+        "crop",
+        "cut",
+        "trim",
+        "image",
+        "photo"
+      ]
     },
     "remove-metadata": {
       "name": "Remove photo metadata",
       "description": "Strip location and camera data from photos.",
-      "keywords": ["exif", "gps", "location", "metadata", "privacy", "photo", "remove"]
+      "keywords": [
+        "exif",
+        "gps",
+        "location",
+        "metadata",
+        "privacy",
+        "photo",
+        "remove"
+      ]
     },
     "heic-to-jpg": {
       "name": "HEIC to JPG",
       "description": "Convert iPhone photos to JPG.",
-      "keywords": ["heic", "heif", "iphone", "jpg", "convert", "photo"]
+      "keywords": [
+        "heic",
+        "heif",
+        "iphone",
+        "jpg",
+        "convert",
+        "photo"
+      ]
     },
     "jpg-to-pdf": {
       "name": "JPG to PDF",
       "description": "Turn images into one PDF.",
-      "keywords": ["jpg", "jpeg", "png", "image", "pdf", "convert", "scan"]
+      "keywords": [
+        "jpg",
+        "jpeg",
+        "png",
+        "image",
+        "pdf",
+        "convert",
+        "scan"
+      ]
     },
     "merge-pdf": {
       "name": "Merge PDF",
       "description": "Combine several PDFs into one file.",
-      "keywords": ["merge", "combine", "join", "pdf"]
+      "keywords": [
+        "merge",
+        "combine",
+        "join",
+        "pdf"
+      ]
     },
     "split-pdf": {
       "name": "Split PDF",
       "description": "Split a PDF or pick the pages you need.",
-      "keywords": ["split", "extract", "pages", "separate", "pdf"]
+      "keywords": [
+        "split",
+        "extract",
+        "pages",
+        "separate",
+        "pdf"
+      ]
     },
     "rotate-pdf": {
       "name": "Rotate PDF",
       "description": "Turn PDF pages the right way up.",
-      "keywords": ["rotate", "turn", "orientation", "pdf", "pages"]
+      "keywords": [
+        "rotate",
+        "turn",
+        "orientation",
+        "pdf",
+        "pages"
+      ]
     },
     "compress-pdf": {
       "name": "Compress PDF",
       "description": "Make a PDF smaller.",
-      "keywords": ["compress", "reduce", "smaller", "size", "pdf", "shrink"]
+      "keywords": [
+        "compress",
+        "reduce",
+        "smaller",
+        "size",
+        "pdf",
+        "shrink"
+      ]
     },
     "pdf-to-jpg": {
       "name": "PDF to JPG",
       "description": "Save PDF pages as images.",
-      "keywords": ["pdf", "jpg", "image", "convert", "pages", "png"]
+      "keywords": [
+        "pdf",
+        "jpg",
+        "image",
+        "convert",
+        "pages",
+        "png"
+      ]
     },
     "sign-pdf": {
       "name": "Sign PDF",
       "description": "Draw or type a signature and place it on a page.",
-      "keywords": ["sign", "signature", "pdf", "fill", "contract"]
+      "keywords": [
+        "sign",
+        "signature",
+        "pdf",
+        "fill",
+        "contract"
+      ]
     }
   }
 }

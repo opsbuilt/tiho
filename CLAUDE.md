@@ -42,7 +42,7 @@ To be written in Phase 2 (3-step process).
 - Tools: Git 2.56.1, Node.js v26.14.0, npm 11.21.3, VS Code 1.149.0, GitHub CLI 2.108.0 (installed via winget).
 
 ## Phases
-0 Setup ✅ · 1 Plan ← **current** · 2 Skeleton + brand + Word counter · 3 Tools in batches · 4 Platform (drop routing, favourites, PWA, SEO) · 5 Security & privacy · 6 Legal (EU) · 7 Publish · 8 v2 backlog
+0 Setup ✅ · 1 Plan ✅ · 2 Skeleton + brand + Word counter ← **current** · 3 Tools in batches · 4 Platform (drop routing, favourites, PWA, SEO) · 5 Security & privacy · 6 Legal (EU) · 7 Publish · 8 v2 backlog
 
 ## Status
 Phase 0:
@@ -52,4 +52,12 @@ Phase 0:
 - [x] First commit `2c5e62b`, private repo https://github.com/opsbuilt/tiho, pushed
 - [x] Dependabot alerts + security updates on (2026-12-18)
 - [ ] Carried to Phase 7: secret scanning + push protection on the repo (free once public)
-**Phase 0 COMPLETE (2026-12-18).** Next: Phase 1 (Plan) checklist for approval.
+**Phase 0 COMPLETE (2026-12-18).**
+
+Phase 1 (plan in `docs/PLAN.md`):
+- [x] Domains: tiho.app, usetiho.com, tiho.com, tiho.dev taken; tiho.tools looks free. No purchase until Phase 7.
+- [x] Name: no software "Tiho" found; TiHo = vet university Hannover; risk low–medium. User to confirm on TMview / WIPO (classes 9, 42).
+- [x] Wireframes (home, tool page; desktop + phone), library + license check, build order (template + 4 batches)
+- [x] Tech: Vite + plain JS confirmed, plus one generated HTML page per tool for SEO
+- [ ] Open: HEIC/libheif LGPL decision (before Batch 4); Compress PDF approach (Batch 4)
+**Phase 1 COMPLETE (2026-12-18).** Next: Phase 2 checklist for approval.

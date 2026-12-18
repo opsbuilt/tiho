@@ -36,19 +36,19 @@ export function mount(root, { tool, t }) {
 
   // 1. What is p% of y?
   const a1 = numberField(k('percent'), { suffix: '%' });
-  const a2 = numberField(k('of'), { placeholder: '80' });
+  const a2 = numberField(k('of'));
   const aOut = resultLine(k('result'));
   wire([a1.input, a2.input], [aOut.value], (p, y) => [[aOut.value, fmt(percentOf(p, y))]]);
 
   // 2. x is what % of y?
-  const b1 = numberField(k('value'), { placeholder: '12' });
-  const b2 = numberField(k('total'), { placeholder: '80' });
+  const b1 = numberField(k('value'));
+  const b2 = numberField(k('total'));
   const bOut = resultLine(k('percentResult'));
   wire([b1.input, b2.input], [bOut.value], (x, y) => [[bOut.value, safe(whatPercent(x, y), (n) => `${fmt(n)}%`)]]);
 
   // 3. % change from a to b
-  const c1 = numberField(k('from'), { placeholder: '80' });
-  const c2 = numberField(k('to'), { placeholder: '100' });
+  const c1 = numberField(k('from'));
+  const c2 = numberField(k('to'));
   const cOut = resultLine(k('change'));
   wire([c1.input, c2.input], [cOut.value], (from, to) => [
     [
@@ -60,7 +60,7 @@ export function mount(root, { tool, t }) {
   ]);
 
   // 4. Add or subtract p%
-  const d1 = numberField(k('amount'), { placeholder: '200' });
+  const d1 = numberField(k('amount'));
   const d2 = numberField(k('percent'), { suffix: '%' });
   const dPlus = resultLine(k('plus'));
   const dMinus = resultLine(k('minus'));

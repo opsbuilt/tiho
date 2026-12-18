@@ -16,7 +16,7 @@ const root = resolve(import.meta.dirname, '..');
 if (IS_RELEASE) {
   const problems = releaseProblems();
   if (problems.length) {
-    console.error('Release build stopped:\n  ' + problems.join('\n  ') + '\nSet these as environment variables in Cloudflare Pages (Settings, Variables).');
+    console.error('Release build stopped:\n  ' + problems.join('\n  ') + '\nSet them in Cloudflare: Settings, Build, Variables and secrets.');
     process.exit(1);
   }
 }

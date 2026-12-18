@@ -1,0 +1,14 @@
+// Cloudflare Workers settings (same hosting as trip-splitter: a Worker with static assets).
+// Cloudflare runs `npm run build`, then `npx wrangler deploy`, which uploads dist/.
+// Build variables (set in the Cloudflare dashboard, not here): TIHO_SITE_URL, TIHO_CONTACT_EMAIL.
+{
+  "name": "tiho",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown addresses get dist/404.html with a real 404 status.
+    "not_found_handling": "404-page",
+    // /tools/merge-pdf and /tools/merge-pdf/ both work; the canonical form has the slash.
+    "html_handling": "auto-trailing-slash"
+  }
+}

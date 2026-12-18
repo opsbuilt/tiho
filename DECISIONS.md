@@ -71,3 +71,4 @@ One line per decision: date · decision · why.
 67. 2026-12-18 · Launch on the free Cloudflare Pages address first; custom domain later after cost approval.
 68. 2026-12-18 · Contact email and site address are Cloudflare build variables (TIHO_CONTACT_EMAIL, TIHO_SITE_URL), not in the repo; release builds stop without them · the email stays out of Git history; no placeholder can go live.
 69. 2026-12-18 · Deploy via Cloudflare's GitHub connection: each push to main publishes · matches commit-and-push workflow. HTTPS-only is automatic on *.pages.dev (.dev is HSTS-preloaded); set HSTS when a custom domain is added.
+70. 2026-12-18 · Host as a Cloudflare Worker with static assets (wrangler.jsonc), like trip-splitter, instead of Pages · same account, same GitHub app, same auto-deploy from main; address https://tiho.opsbuilt.workers.dev (no real name). Supersedes the "pages.dev" part of #67 and #69.

@@ -50,7 +50,7 @@ export async function openPreview(bytes) {
         page.cleanup();
         return { canvas, limited };
       },
-      destroy: () => doc.destroy(),
+      destroy: () => task.destroy(),
     };
   } catch {
     return null;

@@ -113,3 +113,33 @@ export async function imagesToPdf(images, { pageSize = 'a4', margin = 0 } = {}) 
   }
   return save(doc);
 }
+
+/**
+ * Draws one PNG (a signature) on pages. placements: [{ page, x, y, width, height, rotate }] in PDF points,
+ * already converted from screen positions (see tools/sign-pdf/logic.js placeOnPage).
+ */
+export async function stampImage(bytes, png, placements) {
+  const doc = await openPdf(bytes);
+  let image;
+  try {
+    image = await doc.embedPng(png);
+  } catch {
+    throw fail('failed');
+  }
+  const pages = doc.getPages();
+  for (const p of placements) {
+    const page = pages[p.page];
+    if (!page) continue;
+    page.drawImage(image, { x: p.x, y: p.y, width: p.width, height: p.height, rotate: degrees(p.rotate) });
+  }
+  return save(doc);
+}
+
+/** Page boxes and rotations, for placing things on pages: [{ box: [x0, y0, x1, y1], rotation }] */
+export async function pageGeometry(bytes) {
+  const doc = await openPdf(bytes);
+  return doc.getPages().map((page) => {
+    const { x, y, width, height } = page.getCropBox();
+    return { box: [x, y, x + width, y + height], rotation: ((page.getRotation().angle % 360) + 360) % 360 };
+  });
+}

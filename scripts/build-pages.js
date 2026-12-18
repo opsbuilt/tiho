@@ -1,0 +1,199 @@
+// Writes the HTML pages: index.html (home) and tools/<id>/index.html for every ready tool.
+// Each page gets its own title, description and real content, so search engines can read it.
+// Runs automatically before `npm run dev` and `npm run build`. Output is not committed (.gitignore).
+
+import { writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { tools, categories, getTool, toolUrl } from '../src/core/registry.js';
+import { t, tRaw, languages } from '../src/core/i18n.js';
+import { symbol } from '../src/brand/symbol.js';
+
+const root = resolve(import.meta.dirname, '..');
+
+const esc = (value) =>
+  String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+const icon = (paths) =>
+  `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths
+    .map((d) => `<path d="${d}"/>`)
+    .join('')}</svg>`;
+
+const ICONS = {
+  search: ['M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14z', 'M20 20l-4-4'],
+  moon: ['M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z'],
+  sun: ['M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8z', 'M12 2v2', 'M12 20v2', 'M4.9 4.9l1.4 1.4', 'M17.7 17.7l1.4 1.4', 'M2 12h2', 'M20 12h2', 'M4.9 19.1l1.4-1.4', 'M17.7 6.3l1.4-1.4'],
+  house: ['M4 11 L12 4 L20 11 V19 a1.5 1.5 0 0 1 -1.5 1.5 H5.5 A1.5 1.5 0 0 1 4 19 Z', 'M10 20.5 V15 h4 v5.5'],
+};
+
+function head({ title, description, entry }) {
+  return `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>${esc(title)}</title>
+    <meta name="description" content="${esc(description)}" />
+    <meta name="theme-color" content="#F7F3EE" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1F2A36" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <script src="/theme-init.js"></script>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <script type="module" src="${entry}"></script>
+  </head>`;
+}
+
+function header() {
+  const langs = languages
+    .map((lang) =>
+      lang.code === 'en'
+        ? `<li><span aria-current="true" lang="en">${lang.label}</span></li>`
+        : `<li><span class="is-unavailable" lang="${lang.code}" title="${esc(t('header.languageLater'))}">${lang.label}<span class="visually-hidden"> (${esc(t('header.languageLater'))})</span></span></li>`,
+    )
+    .join('');
+  return `
+    <a class="skip-link" href="#main">${esc(t('site.skipLink'))}</a>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="logo" href="/" aria-label="${esc(t('header.home'))}">
+          <svg class="logo__icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">${symbol('currentColor')}</svg>
+          <span class="logo__word" aria-hidden="true">tiho</span>
+        </a>
+        <div class="site-header__search">
+          <button type="button" class="search-trigger" data-search-open aria-haspopup="dialog" aria-label="${esc(t('header.search'))}" aria-keyshortcuts="Control+K">
+            ${icon(ICONS.search)}
+            <span class="search-trigger__label">${esc(t('header.search'))}</span>
+            <kbd class="kbd">${esc(t('header.shortcutWin'))}</kbd>
+          </button>
+        </div>
+        <div class="site-header__actions">
+          <nav aria-label="${esc(t('header.language'))}"><ul class="lang-switch">${langs}</ul></nav>
+          <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="${esc(t('header.themeToDark'))}">
+            <span class="theme-toggle__moon">${icon(ICONS.moon)}</span>
+            <span class="theme-toggle__sun">${icon(ICONS.sun)}</span>
+          </button>
+        </div>
+      </div>
+    </header>`;
+}
+
+function footer() {
+  return `
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <p>${esc(t('footer.line'))}</p>
+        <nav aria-label="${esc(t('footer.nav'))}">
+          <ul>
+            <li><a href="/">${esc(t('footer.allTools'))}</a></li>
+          </ul>
+        </nav>
+        <p>${esc(t('footer.copyright'))}</p>
+      </div>
+    </footer>`;
+}
+
+function homePage() {
+  const cards = categories
+    .map((category) => {
+      const items = tools
+        .filter((tool) => tool.category === category)
+        .map((tool) => {
+          const name = esc(t(`tools.${tool.id}.name`));
+          return tool.ready
+            ? `<li><a href="${toolUrl(tool.id)}">${name}</a></li>`
+            : `<li><span class="is-planned">${name} <span class="soon">${esc(t('home.comingSoon'))}</span></span></li>`;
+        })
+        .join('');
+      return `<section class="card category-card" aria-labelledby="cat-${category}">
+            <h2 id="cat-${category}">${esc(t(`categories.${category}`))}</h2>
+            <ul class="tool-list">${items}</ul>
+          </section>`;
+    })
+    .join('\n          ');
+
+  return `${head({ title: t('site.homeTitle'), description: t('site.homeDescription'), entry: '/src/home.js' })}
+  <body>${header()}
+    <main id="main" tabindex="-1">
+      <div class="container">
+        <div class="hero">
+          <h1>${esc(t('site.tagline'))}</h1>
+          <p class="hero__lead">${esc(t('site.lead'))}</p>
+        </div>
+        <h2 class="visually-hidden">${esc(t('home.categoriesHeading'))}</h2>
+        <div class="category-grid">
+          ${cards}
+        </div>
+      </div>
+    </main>${footer()}
+  </body>
+</html>
+`;
+}
+
+function toolPage(tool) {
+  const name = t(`tools.${tool.id}.name`);
+  const title = t(`tools.${tool.id}.title`);
+  const heading = title === `tools.${tool.id}.title` ? name : title;
+  const metaDescription = t(`tools.${tool.id}.metaDescription`);
+  const related = tool.related
+    .map(getTool)
+    .filter(Boolean)
+    .map((r) =>
+      r.ready
+        ? `<li><a href="${toolUrl(r.id)}">${esc(t(`tools.${r.id}.name`))}</a></li>`
+        : `<li><span class="is-planned">${esc(t(`tools.${r.id}.name`))} <span class="soon">${esc(t('home.comingSoon'))}</span></span></li>`,
+    )
+    .join('');
+  const steps = tRaw('tool.verifySteps')
+    .map((s) => `<li>${esc(s)}</li>`)
+    .join('');
+
+  return `${head({
+    title: `${heading} | ${t('site.toolTitleSuffix')}`,
+    description: metaDescription.startsWith('tools.') ? t(`tools.${tool.id}.description`) : metaDescription,
+    entry: '/src/tool-page.js',
+  })}
+  <body data-tool="${esc(tool.id)}">${header()}
+    <main id="main" tabindex="-1">
+      <div class="container tool-layout">
+        <div class="tool-main">
+          <div class="tool-intro">
+            <p class="privacy-pill">${icon(ICONS.house)}${esc(t('tool.privacyPill'))}</p>
+            <h1>${esc(heading)}</h1>
+            <p class="tool-intro__desc">${esc(t(`tools.${tool.id}.description`))}</p>
+          </div>
+          <div id="tool-root">
+            <noscript><p class="status status--error">${esc(t('site.noscript'))}</p></noscript>
+          </div>
+        </div>
+        <aside class="tool-aside">
+          <section class="card related" aria-labelledby="related-heading">
+            <h2 id="related-heading">${esc(t('tool.relatedHeading'))}</h2>
+            ${related ? `<ul class="tool-list">${related}</ul>` : `<p>${esc(t('tool.relatedNone'))}</p>`}
+          </section>
+          <section class="verify-box" aria-labelledby="verify-heading">
+            <h2 id="verify-heading">${esc(t('tool.verifyHeading'))}</h2>
+            <p>${esc(t('tool.verifyIntro'))}</p>
+            <ol>${steps}</ol>
+            <p>${esc(t('tool.verifyOffline'))}</p>
+          </section>
+        </aside>
+      </div>
+    </main>${footer()}
+  </body>
+</html>
+`;
+}
+
+writeFileSync(join(root, 'index.html'), homePage());
+
+const toolsDir = join(root, 'tools');
+rmSync(toolsDir, { recursive: true, force: true });
+let count = 0;
+for (const tool of tools.filter((x) => x.ready)) {
+  const dir = join(toolsDir, tool.id);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'index.html'), toolPage(tool));
+  count++;
+}
+console.log(`Pages written: home + ${count} tool page(s).`);

@@ -13,3 +13,10 @@ One line per decision: date · decision · why.
 9. 2026-12-18 · Images handled by the browser's canvas, no library · fewer dependencies, smaller download.
 10. 2026-12-18 · Ghostscript excluded for Compress PDF · AGPL.
 11. 2026-12-18 · No domain bought; tiho.tools is the preferred candidate · decide cost at Phase 7.
+12. 2026-12-18 · Tool URLs are `/tools/<id>/` · one folder per tool page; clean, readable links.
+13. 2026-12-18 · PNG icons made with headless Microsoft Edge, not an npm image library · `sharp` bundles LGPL code; Edge is already on Windows.
+14. 2026-12-18 · Text counting uses the browser's Intl.Segmenter · correct words and characters for Slovene, Polish and emoji, no library.
+15. 2026-12-18 · Only Latin + Latin Extended font files shipped · covers EN, SL, PL; smaller download.
+16. 2026-12-18 · Success pill background lightened to #EEF6F0 · original #E6F2EA failed AA contrast (4.4:1) with Success text.
+17. 2026-12-18 · Word counter does not save the text anywhere · nothing to leak; reload = empty.
+18. 2026-12-18 · Theme choice stored in localStorage (`tiho-theme`), only if the user clicks the toggle · not a cookie, strictly a preference, no banner needed.

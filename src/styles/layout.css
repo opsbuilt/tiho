@@ -1,0 +1,168 @@
+/* Page frame: header, main, footer */
+
+.container {
+  width: 100%;
+  max-width: var(--width-page);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+@media (min-width: 48rem) {
+  .container {
+    padding-inline: var(--space-6);
+  }
+}
+
+/* Header */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 72px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.logo:hover {
+  color: var(--color-text);
+}
+
+.logo__icon {
+  width: 34px;
+  height: 34px;
+  color: var(--color-logo);
+}
+
+.logo__word {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 1;
+  letter-spacing: var(--tracking-wordmark);
+  padding-bottom: 3px;
+}
+
+.site-header__search {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Main */
+main {
+  flex: 1;
+  padding-block: var(--space-6) var(--space-8);
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding-block: var(--space-5);
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  justify-content: space-between;
+  align-items: center;
+}
+
+.site-footer nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+  padding: 0;
+}
+
+.site-footer a {
+  color: var(--color-text-muted);
+  display: inline-block;
+  padding-block: var(--space-3);
+}
+
+.site-footer a:hover {
+  color: var(--color-text);
+}
+
+/* Home */
+.hero {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 44rem;
+  margin-bottom: var(--space-7);
+}
+
+.hero__lead {
+  font-size: var(--text-body-lg);
+  color: var(--color-text-muted);
+}
+
+.category-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+}
+
+/* Tool page */
+.tool-layout {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 60rem) {
+  .tool-layout {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    align-items: start;
+  }
+}
+
+.tool-main {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.tool-intro {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+.tool-intro__desc {
+  font-size: var(--text-body-lg);
+  color: var(--color-text-muted);
+}
+
+.tool-aside {
+  display: grid;
+  gap: var(--space-4);
+}
+
+#tool-root {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}

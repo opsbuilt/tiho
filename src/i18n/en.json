@@ -1,0 +1,190 @@
+{
+  "site": {
+    "name": "tiho",
+    "tagline": "Quiet tools. Your files stay with you.",
+    "lead": "Everyday tools for PDFs, images, text and European paperwork. They run on your device. Nothing is uploaded.",
+    "homeTitle": "tiho: quiet tools that keep your files on your device",
+    "homeDescription": "Free tools for PDFs, images, text, VAT and IBAN. Everything runs in your browser. No uploads, no accounts, no tracking.",
+    "toolTitleSuffix": "tiho",
+    "skipLink": "Skip to content",
+    "noscript": "This tool needs JavaScript. It runs on your device, so nothing is sent anywhere. Turn JavaScript on and reload the page."
+  },
+  "header": {
+    "home": "tiho home",
+    "search": "Search tools",
+    "shortcutWin": "Ctrl K",
+    "shortcutMac": "⌘ K",
+    "searchPlaceholder": "Search tools, e.g. merge pdf",
+    "searchClose": "Close search",
+    "searchNoResults": "No tool matches that. Try a shorter word, like pdf or image.",
+    "searchResultsLabel": "Tools",
+    "language": "Language",
+    "languageLater": "coming later",
+    "themeToDark": "Switch to dark theme",
+    "themeToLight": "Switch to light theme"
+  },
+  "footer": {
+    "line": "No uploads. No accounts. No cookies. No tracking.",
+    "nav": "Footer",
+    "allTools": "All tools",
+    "copyright": "© 2026 tiho"
+  },
+  "home": {
+    "categoriesHeading": "All tools",
+    "comingSoon": "Soon"
+  },
+  "categories": {
+    "pdf": "PDF",
+    "images": "Images",
+    "everyday": "Everyday",
+    "european": "European"
+  },
+  "tool": {
+    "privacyPill": "Stays on your device",
+    "relatedHeading": "Related tools",
+    "relatedNone": "More tools are on the way.",
+    "verifyHeading": "How do I know?",
+    "verifyIntro": "Check it yourself. It takes a minute.",
+    "verifySteps": [
+      "Press F12 (on a Mac: Cmd Option I) to open the developer tools.",
+      "Open the Network tab and clear the list.",
+      "Use this tool with a file or text.",
+      "Look at the list: no request carries your data. Nothing was uploaded."
+    ],
+    "verifyOffline": "Or turn off your internet first. The tool still works."
+  },
+  "files": {
+    "choose": "Choose files",
+    "chooseOne": "Choose file",
+    "dropHere": "Drop files here",
+    "dropHereOne": "Drop a file here",
+    "maxSize": "Up to {size}",
+    "errorTooLarge": "{name} is larger than {size}. Choose a smaller file.",
+    "errorWrongType": "{name} can't be opened here. Choose a {types} file.",
+    "errorTooMany": "Choose one file at a time.",
+    "errorRead": "{name} could not be read. Try saving it again, then choose it here."
+  },
+  "tools": {
+    "word-counter": {
+      "name": "Word counter",
+      "title": "Word and character counter",
+      "description": "Count words, characters, sentences and reading time as you type.",
+      "metaDescription": "Free word and character counter. Counts words, characters with and without spaces, sentences, paragraphs and reading time. Your text never leaves your device.",
+      "keywords": ["words", "characters", "letters", "count", "counter", "text", "length", "reading time", "essay", "character count"],
+      "ui": {
+        "textLabel": "Your text",
+        "textPlaceholder": "Type or paste text here.",
+        "openFile": "Or open a text file",
+        "fileTypes": ".txt or .md",
+        "clear": "Clear text",
+        "loaded": "Done. {name} is loaded.",
+        "cleared": "Text cleared.",
+        "words": "Words",
+        "characters": "Characters",
+        "charactersNoSpaces": "Characters without spaces",
+        "sentences": "Sentences",
+        "paragraphs": "Paragraphs",
+        "readingTime": "Reading time",
+        "speakingTime": "Speaking time",
+        "underOneMinute": "< 1 min",
+        "minutes": "{n} min",
+        "statsHeading": "Counts"
+      }
+    },
+    "percentage-calculator": {
+      "name": "Percentage calculator",
+      "description": "Work out percentages, increases and discounts.",
+      "keywords": ["percent", "percentage", "discount", "increase", "decrease", "%"]
+    },
+    "password-generator": {
+      "name": "Password generator",
+      "description": "Create strong, random passwords.",
+      "keywords": ["password", "random", "secure", "generate", "passphrase"]
+    },
+    "qr-code": {
+      "name": "QR code generator",
+      "description": "Turn a link or text into a QR code.",
+      "keywords": ["qr", "code", "barcode", "link", "url", "wifi"]
+    },
+    "iban-validator": {
+      "name": "IBAN validator",
+      "description": "Check and format an IBAN.",
+      "keywords": ["iban", "bank", "account", "number", "check", "validate", "sepa"]
+    },
+    "vat-calculator": {
+      "name": "EU VAT calculator",
+      "description": "Add or remove VAT for any EU country.",
+      "keywords": ["vat", "tax", "ddv", "mwst", "btw", "tva", "iva", "net", "gross"]
+    },
+    "working-days": {
+      "name": "Working days calculator",
+      "description": "Count working days between dates, with public holidays.",
+      "keywords": ["working days", "business days", "holidays", "public holidays", "dates", "deadline"]
+    },
+    "compress-image": {
+      "name": "Compress image",
+      "description": "Make photos smaller without visible loss.",
+      "keywords": ["compress", "image", "photo", "jpg", "png", "webp", "smaller", "reduce size"]
+    },
+    "resize-image": {
+      "name": "Resize image",
+      "description": "Change the width and height of an image.",
+      "keywords": ["resize", "image", "photo", "scale", "dimensions", "pixels"]
+    },
+    "convert-image": {
+      "name": "Convert image",
+      "description": "Convert between PNG, JPG and WebP.",
+      "keywords": ["convert", "png", "jpg", "jpeg", "webp", "format", "image"]
+    },
+    "crop-image": {
+      "name": "Crop image",
+      "description": "Cut an image to the part you need.",
+      "keywords": ["crop", "cut", "trim", "image", "photo"]
+    },
+    "remove-metadata": {
+      "name": "Remove photo metadata",
+      "description": "Strip location and camera data from photos.",
+      "keywords": ["exif", "gps", "location", "metadata", "privacy", "photo", "remove"]
+    },
+    "heic-to-jpg": {
+      "name": "HEIC to JPG",
+      "description": "Convert iPhone photos to JPG.",
+      "keywords": ["heic", "heif", "iphone", "jpg", "convert", "photo"]
+    },
+    "jpg-to-pdf": {
+      "name": "JPG to PDF",
+      "description": "Turn images into one PDF.",
+      "keywords": ["jpg", "jpeg", "png", "image", "pdf", "convert", "scan"]
+    },
+    "merge-pdf": {
+      "name": "Merge PDF",
+      "description": "Combine several PDFs into one file.",
+      "keywords": ["merge", "combine", "join", "pdf"]
+    },
+    "split-pdf": {
+      "name": "Split PDF",
+      "description": "Split a PDF or pick the pages you need.",
+      "keywords": ["split", "extract", "pages", "separate", "pdf"]
+    },
+    "rotate-pdf": {
+      "name": "Rotate PDF",
+      "description": "Turn PDF pages the right way up.",
+      "keywords": ["rotate", "turn", "orientation", "pdf", "pages"]
+    },
+    "compress-pdf": {
+      "name": "Compress PDF",
+      "description": "Make a PDF smaller.",
+      "keywords": ["compress", "reduce", "smaller", "size", "pdf", "shrink"]
+    },
+    "pdf-to-jpg": {
+      "name": "PDF to JPG",
+      "description": "Save PDF pages as images.",
+      "keywords": ["pdf", "jpg", "image", "convert", "pages", "png"]
+    },
+    "sign-pdf": {
+      "name": "Sign PDF",
+      "description": "Draw or type a signature and place it on a page.",
+      "keywords": ["sign", "signature", "pdf", "fill", "contract"]
+    }
+  }
+}

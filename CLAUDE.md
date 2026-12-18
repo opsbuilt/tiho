@@ -33,8 +33,20 @@ Brand: see `BRAND.md`. Decisions log: see `DECISIONS.md`.
 - Heavy work in Web Workers. npm-bundled libraries only, no CDNs. Permissive licenses only (MIT/Apache/BSD/OFL), listed in THIRD_PARTY_LICENSES.md. Ask before any GPL/AGPL/LGPL.
 - Fonts self-hosted (Bricolage Grotesque, Inter).
 
+## Code layout
+- `src/core/`: registry.js (tool list), i18n.js (`t()`), search.js (fuzzy, pure), dom.js (`el()`, no innerHTML), files.js (file checks, pure), dropzone.js, header.js (search dialog, theme toggle), theme.js
+- `src/tools/<id>/`: logic.js (pure rules, unit-tested) + index.js (`mount(root, { tool, t })`)
+- `src/i18n/en.json`: every UI string. `src/styles/`: tokens.css (design tokens) → base → layout → components
+- `src/brand/symbol.js`: the logo symbol, shared by both generators
+- `scripts/build-pages.js`: writes `index.html` + `tools/<id>/index.html` (gitignored, runs before dev/build)
+- `scripts/build-icons.js`: logo SVGs + PNG icons via headless Edge (`npm run icons`, output committed)
+- `tests/`: `npm test` (Node's built-in runner). Commands: `npm run dev` (http://localhost:5173), `npm run build` (→ `dist/`)
+
 ## How to add a tool
-To be written in Phase 2 (3-step process).
+1. **Register it**: in `src/core/registry.js` set the tool's `ready: true` and add `load: () => import('../tools/<id>/index.js')`. Check `accepts` and `related`.
+2. **Write the text**: in `src/i18n/en.json` under `tools.<id>`, add `name`, `title`, `description`, `metaDescription`, `keywords` and a `ui` block for the tool's labels and messages.
+3. **Build the tool**: create `src/tools/<id>/logic.js` (pure rules) with `tests/<id>.test.js`, and `index.js` exporting `mount(root, { tool, t })`. Use `el()`, `createDropZone()` and `setStatus()`. Copy `word-counter` as the template.
+Then `npm test`, `npm run dev`, check desktop + 375 px, commit.
 
 ## Environment
 - Folder: `~\Projects\tiho` (outside OneDrive). Repo: `opsbuilt/tiho` (private until Phase 7).
@@ -60,4 +72,14 @@ Phase 1 (plan in `docs/PLAN.md`):
 - [x] Wireframes (home, tool page; desktop + phone), library + license check, build order (template + 4 batches)
 - [x] Tech: Vite + plain JS confirmed, plus one generated HTML page per tool for SEO
 - [ ] Open: HEIC/libheif LGPL decision (before Batch 4); Compress PDF approach (Batch 4)
-**Phase 1 COMPLETE (2026-12-18).** Next: Phase 2 checklist for approval.
+**Phase 1 COMPLETE (2026-12-18).**
+
+Phase 2:
+- [x] Vite 8 project; fonts self-hosted via @fontsource (Latin + Latin Extended only)
+- [x] Design tokens (light + dark); contrast checked, all text pairs ≥ 4.5:1 (success pill background adjusted)
+- [x] Logo: primary, reversed, icon, app icon, maskable; favicon; PNG icons 192/512/maskable/apple-touch
+- [x] Layout, registry (20 tools, 1 ready), en.json, generated pages, search (Ctrl K / ⌘ K / "/"), theme toggle
+- [x] Word counter + 19 unit tests passing
+- [x] Browser-checked by Claude: desktop + 375 px, light + dark, search, file load + wrong-type error, no console errors, no requests outside the site, no horizontal overflow, tap targets ≥ 44 px
+- [ ] User: quick look on own phone (needs the dev server on the local network, or wait for Phase 7)
+Notes: language switcher hidden below 480 px (only EN exists); home drop zone, favourites, recents = Phase 4.

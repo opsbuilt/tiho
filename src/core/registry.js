@@ -1,0 +1,60 @@
+// The tool registry: one entry per tool. Names, descriptions and keywords live in the
+// translation files under tools.<id>. See "How to add a tool" in CLAUDE.md.
+//
+//   id        URL slug and translation key: /tools/<id>/
+//   category  pdf | images | everyday | european
+//   accepts   file types the tool takes (used by search and, later, the home drop zone)
+//   ready     false = shown as "Soon" on the home page, no page generated
+//   related   ids of tools shown in the "Related tools" box
+//   load      imports the tool's module, which exports mount(root, context)
+
+export const categories = ['pdf', 'images', 'everyday', 'european'];
+
+export const tools = [
+  // PDF
+  { id: 'jpg-to-pdf', category: 'pdf', accepts: ['.jpg', '.jpeg', '.png'], ready: false, related: ['merge-pdf', 'compress-pdf'] },
+  { id: 'merge-pdf', category: 'pdf', accepts: ['.pdf'], ready: false, related: ['split-pdf', 'compress-pdf'] },
+  { id: 'compress-pdf', category: 'pdf', accepts: ['.pdf'], ready: false, related: ['merge-pdf', 'compress-image'] },
+  { id: 'split-pdf', category: 'pdf', accepts: ['.pdf'], ready: false, related: ['merge-pdf', 'rotate-pdf'] },
+  { id: 'pdf-to-jpg', category: 'pdf', accepts: ['.pdf'], ready: false, related: ['jpg-to-pdf', 'compress-image'] },
+  { id: 'rotate-pdf', category: 'pdf', accepts: ['.pdf'], ready: false, related: ['split-pdf', 'merge-pdf'] },
+  { id: 'sign-pdf', category: 'pdf', accepts: ['.pdf'], ready: false, related: ['merge-pdf', 'compress-pdf'] },
+
+  // Images
+  { id: 'compress-image', category: 'images', accepts: ['.jpg', '.jpeg', '.png', '.webp'], ready: false, related: ['resize-image', 'convert-image'] },
+  { id: 'resize-image', category: 'images', accepts: ['.jpg', '.jpeg', '.png', '.webp'], ready: false, related: ['compress-image', 'crop-image'] },
+  { id: 'heic-to-jpg', category: 'images', accepts: ['.heic', '.heif'], ready: false, related: ['compress-image', 'remove-metadata'] },
+  { id: 'convert-image', category: 'images', accepts: ['.jpg', '.jpeg', '.png', '.webp'], ready: false, related: ['compress-image', 'heic-to-jpg'] },
+  { id: 'crop-image', category: 'images', accepts: ['.jpg', '.jpeg', '.png', '.webp'], ready: false, related: ['resize-image', 'compress-image'] },
+  { id: 'remove-metadata', category: 'images', accepts: ['.jpg', '.jpeg', '.png', '.webp'], ready: false, related: ['compress-image', 'heic-to-jpg'] },
+
+  // Everyday
+  {
+    id: 'word-counter',
+    category: 'everyday',
+    accepts: ['.txt', '.md'],
+    ready: true,
+    related: ['percentage-calculator', 'password-generator', 'qr-code'],
+    load: () => import('../tools/word-counter/index.js'),
+  },
+  { id: 'qr-code', category: 'everyday', accepts: [], ready: false, related: ['password-generator', 'word-counter'] },
+  { id: 'password-generator', category: 'everyday', accepts: [], ready: false, related: ['qr-code', 'iban-validator'] },
+  { id: 'percentage-calculator', category: 'everyday', accepts: [], ready: false, related: ['vat-calculator', 'word-counter'] },
+
+  // European
+  { id: 'vat-calculator', category: 'european', accepts: [], ready: false, related: ['percentage-calculator', 'iban-validator'] },
+  { id: 'iban-validator', category: 'european', accepts: [], ready: false, related: ['vat-calculator', 'working-days'] },
+  { id: 'working-days', category: 'european', accepts: [], ready: false, related: ['vat-calculator', 'iban-validator'] },
+];
+
+export function getTool(id) {
+  return tools.find((tool) => tool.id === id);
+}
+
+export function toolUrl(id) {
+  return `/tools/${id}/`;
+}
+
+export function readyTools() {
+  return tools.filter((tool) => tool.ready);
+}

@@ -1,0 +1,12 @@
+# Third-party licenses
+
+Code and fonts from other people that ship with Tiho. Only permissive licenses are used.
+
+| Package | Version | License | Used for |
+|---|---|---|---|
+| @fontsource/inter (Inter font by Rasmus Andersson) | 5.3.2 | SIL Open Font License 1.1 | UI text |
+| @fontsource/bricolage-grotesque (Bricolage Grotesque by Mathieu Triay) | 5.3.2 | SIL Open Font License 1.1 | Headings, wordmark |
+
+Build-only (not shipped to visitors): Vite (MIT).
+
+Full license texts will be included with the site at launch (Phase 6).

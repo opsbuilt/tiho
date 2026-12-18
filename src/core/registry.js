@@ -12,7 +12,14 @@ export const categories = ['pdf', 'images', 'everyday', 'european'];
 
 export const tools = [
   // PDF
-  { id: 'jpg-to-pdf', category: 'pdf', accepts: ['.jpg', '.jpeg', '.png'], ready: false, related: ['merge-pdf', 'compress-pdf'] },
+  {
+    id: 'jpg-to-pdf',
+    category: 'pdf',
+    accepts: ['.jpg', '.jpeg', '.png', '.webp'],
+    ready: true,
+    related: ['merge-pdf', 'compress-pdf'],
+    load: () => import('../tools/jpg-to-pdf/index.js'),
+  },
   {
     id: 'merge-pdf',
     category: 'pdf',

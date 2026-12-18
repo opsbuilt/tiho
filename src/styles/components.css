@@ -707,3 +707,45 @@
   padding: 0;
   margin-bottom: var(--space-1);
 }
+
+/* QR code */
+.textarea--short {
+  min-height: 7rem;
+}
+
+.qr-layout {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@container tool (min-width: 46rem) {
+  .qr-layout {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+}
+
+.qr-preview {
+  display: grid;
+  place-items: center;
+  min-width: 18rem;
+  min-height: 18rem;
+  background: #ffffff; /* QR codes must stay dark on white, also in dark theme */
+}
+
+.qr-preview__canvas {
+  width: 16rem;
+  height: 16rem;
+  image-rendering: pixelated;
+}
+
+.qr-preview__empty {
+  max-width: 14rem;
+  text-align: center;
+  color: #5a6573;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

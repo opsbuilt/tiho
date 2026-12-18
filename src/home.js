@@ -1,6 +1,7 @@
 // Home page entry. The category grid is static HTML (scripts/build-pages.js); this adds behaviour:
 // "drop any file" suggestions and the person's favourites and recently used tools.
 import { setupHeader } from './core/header.js';
+import { registerServiceWorker } from './core/pwa.js';
 import { el, setStatus, clearStatus, svgIcon } from './core/dom.js';
 import { t, getLocale } from './core/i18n.js';
 import { tools, getTool, toolUrl } from './core/registry.js';
@@ -11,6 +12,7 @@ import { getFavourites, getRecent, clearRecent } from './core/prefs.js';
 import { MB } from './core/files.js';
 
 setupHeader();
+registerServiceWorker();
 
 const ARROW = ['M5 12h14', 'M13 6l6 6-6 6'];
 const name = (id) => t(`tools.${id}.name`);

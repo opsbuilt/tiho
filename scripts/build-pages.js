@@ -37,6 +37,7 @@ function head({ title, description, entry }) {
     <meta name="theme-color" content="#1F2A36" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <script src="/theme-init.js"></script>
     <link rel="stylesheet" href="/src/styles/main.css" />
     <script type="module" src="${entry}"></script>

@@ -1,0 +1,107 @@
+/* Tiho design tokens. Components use these variables only, never raw values. See BRAND.md. */
+
+:root {
+  /* Brand palette (fixed) */
+  --brand-hearth: #b4472f;
+  --brand-hearth-light: #c8553d;
+  --brand-night: #1f2a36;
+  --brand-linen: #f7f3ee;
+  --brand-white: #ffffff;
+  --brand-sage: #7fa37a;
+  --brand-accent-dark: #e07a62;
+
+  /* Semantic colours: light theme (default) */
+  --color-bg: var(--brand-linen);
+  --color-surface: var(--brand-white);
+  --color-surface-sunken: #efe9e1;
+  --color-text: var(--brand-night);
+  --color-text-muted: #5a6573;
+  --color-border: #e4ddd3;
+  --color-border-strong: #cfc5b8;
+  --color-primary: var(--brand-hearth);
+  --color-primary-hover: #9c3c27;
+  --color-on-primary: var(--brand-white);
+  --color-dropzone: var(--brand-hearth-light);
+  --color-dropzone-bg: #fbf3ef;
+  --color-success: #2e7d4f;
+  --color-success-bg: #eef6f0; /* 4.6:1 with Success text */
+  --color-error: #b3261e;
+  --color-error-bg: #fbe9e7;
+  --color-focus: var(--brand-hearth);
+  --color-panel-dark-bg: var(--brand-night);
+  --color-panel-dark-text: var(--brand-linen);
+  --color-panel-dark-muted: #b9c1cb;
+  --color-logo: var(--brand-hearth-light);
+  --color-illustration: var(--brand-sage);
+
+  /* Type */
+  --font-heading: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-ui: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --text-h1: clamp(2.25rem, 1.2rem + 4.2vw, 3.25rem); /* 52px on desktop */
+  --leading-h1: 1.05;
+  --text-h2: 1.75rem; /* 28px */
+  --leading-h2: 1.2;
+  --text-h3: 1.25rem;
+  --text-body: 1rem; /* 16px */
+  --text-body-lg: 1.125rem; /* 18px */
+  --leading-body: 1.55;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem; /* 12px, uppercase */
+  --tracking-label: 0.08em;
+  --tracking-wordmark: -0.04em;
+  --tracking-heading: -0.02em;
+
+  /* Shape */
+  --radius-card: 24px;
+  --radius-inner: 16px;
+  --radius-inner-sm: 14px;
+  --radius-inner-lg: 18px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(31, 42, 54, 0.06);
+  --shadow-md: 0 2px 8px rgba(31, 42, 54, 0.06), 0 1px 2px rgba(31, 42, 54, 0.04);
+  --shadow-lg: 0 12px 32px rgba(31, 42, 54, 0.14);
+
+  /* Spacing (4px scale) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Layout */
+  --width-page: 72rem;
+  --target-min: 44px;
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --color-bg: var(--brand-night);
+  --color-surface: #283545;
+  --color-surface-sunken: #1a232d;
+  --color-text: var(--brand-linen);
+  --color-text-muted: #b9c1cb;
+  --color-border: #3a4859;
+  --color-border-strong: #4d5d70;
+  --color-primary: var(--brand-accent-dark);
+  --color-primary-hover: #ea9481;
+  --color-on-primary: var(--brand-night);
+  --color-dropzone: var(--brand-accent-dark);
+  --color-dropzone-bg: #2b2f38;
+  --color-success: #7cc79a;
+  --color-success-bg: #1f3a2c;
+  --color-error: #f2918a;
+  --color-error-bg: #3d2325;
+  --color-focus: var(--brand-accent-dark);
+  --color-panel-dark-bg: #141c25;
+  --color-logo: var(--brand-accent-dark);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
+
+  color-scheme: dark;
+}

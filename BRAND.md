@@ -49,3 +49,9 @@ A green pill "Stays on your device" with a small house icon, on every tool page.
 - Header: logo, search with a Ctrl K hint, language switcher EN · SL · PL.
 - Left: privacy pill, tool title, one-line description, dashed Hearth Light drop zone with a "Choose files" button.
 - Right: related tools, plus a dark "How do I know?" box explaining how to check in the browser's Network tab that nothing is uploaded.
+
+## Implementation
+- Tokens: `src/styles/tokens.css`. Semantic names (`--color-primary`, `--color-text-muted`, `--radius-card` …) switch values in dark theme; components use only these.
+- Dark theme adjustments (AA-checked): surface #283545, borders #3A4859, success #7CC79A on #1F3A2C, error #F2918A on #3D2325, verify box #141C25.
+- Light success background is #EEF6F0 (not #E6F2EA) so Success text passes 4.5:1.
+- Logo files: `public/brand/` (tiho-logo, tiho-logo-reversed, tiho-icon, tiho-app-icon, tiho-app-icon-maskable). PNG icons: `public/icons/`. Regenerate with `npm run icons`.

@@ -44,6 +44,8 @@ Brand: see `BRAND.md`. Decisions log: see `DECISIONS.md`.
 - `src/sw-template.js`: service worker; `vite.config.js` writes `dist/sw.js` with the final file list after each build
 - `public/manifest.webmanifest`: installable app
 - `scripts/build-icons.js`: logo SVGs + PNG icons + `og-image.png` (link previews) via headless Edge (`npm run icons`, output committed)
+- `config/site.js`: site address, operator handle, contact email (empty = placeholder + build note), legal date. `config/third-party.js`: open-source notices; the build fails if a shipped package is missing.
+- `src/page.js`: entry for text pages (privacy, terms, licenses, 404)
 - `config/security-headers.js`: CSP + security headers, one source for `public/_headers` (Cloudflare) and `npm run preview`. Any new kind of resource (outside host, iframe, inline style attribute) breaks under it: test with `npm run check`.
 - `scripts/check-site.js` (`npm run check`: licenses + build + every page in headless Edge; fails on outside requests, policy blocks, errors, missing headers). `scripts/check-licenses.js` (`npm run licenses`; approved exception: libheif-js).
 - `src/core/image-size.js`: image dimensions from the header (pure), used to refuse oversized images before decoding
@@ -62,7 +64,7 @@ Then `npm test`, `npm run dev`, check desktop + 375 px, commit.
 - Tools: Git 2.56.1, Node.js v26.14.0, npm 11.21.3, VS Code 1.149.0, GitHub CLI 2.108.0 (installed via winget).
 
 ## Phases
-0 Setup ✅ · 1 Plan ✅ · 2 Skeleton + brand + Word counter ✅ · 3 Tools in batches ✅ · 4 Platform ✅ · 5 Security & privacy ✅ · 6 Legal (← next) · 6 Legal (EU) · 7 Publish · 8 v2 backlog
+0 Setup ✅ · 1 Plan ✅ · 2 Skeleton + brand + Word counter ✅ · 3 Tools in batches ✅ · 4 Platform ✅ · 5 Security & privacy ✅ · 6 Legal ✅ · 7 Publish (← next) · 6 Legal (EU) · 7 Publish · 8 v2 backlog
 
 ## Status
 Phase 0:
@@ -118,5 +120,11 @@ Phase 5:
 - [x] Hardening: images over 60 MP refused from the header before decoding; Compress PDF unpacking capped (zip-bomb test); Sign PDF upload capped at 20 MB
 - [ ] Phase 7: turn on secret scanning + push protection; HSTS on Cloudflare
 **Phase 5 COMPLETE (2026-12-18).**
+
+Phase 6:
+- [x] /privacy/, /terms/, /licenses/ (texts in en.json under legal.*), footer links, in sitemap; full texts at /third-party-licenses.txt
+- [x] Browser-checked 375 px light + dark; npm run check: 25 pages clean
+- [ ] Before publishing: set CONTACT_EMAIL in config/site.js (owner creates the mailbox); optional lawyer review
+**Phase 6 COMPLETE (2026-12-18).**
 
 Maintenance: VAT rates must be re-checked at least twice a year (January and July: most changes start then). Holidays: re-check every January (Slovakia 8 May + 15 Sep are suspended for 2026 only; Hungary/Bulgaria bridge days are not included).

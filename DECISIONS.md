@@ -63,3 +63,8 @@ One line per decision: date · decision · why.
 59. 2026-12-18 · Headers kept in one file (config/security-headers.js) used by Cloudflare's _headers and the local preview · what we test is what ships.
 60. 2026-12-18 · `npm run check` (licenses, build, every page in headless Edge) must pass before each publish · catches outside requests, policy blocks and errors automatically.
 61. 2026-12-18 · Images refused from their header above 60 MP before decoding; PDF images unpacked only up to their declared size · protects against files built to crash the tab.
+62. 2026-12-18 · Operator shown as "opsbuilt" with a dedicated contact email only; no name or address (owner's choice, option A) · fits a free, ad-free site that collects no personal data. Revisit if tiho ever earns money.
+63. 2026-12-18 · No cookie/consent banner · nothing tracks; browser storage holds only what features the person uses need (ePrivacy "strictly necessary").
+64. 2026-12-18 · Privacy page states no Cloudflare analytics · Web Analytics must stay off in the Cloudflare dashboard (Phase 7).
+65. 2026-12-18 · Open-source notices generated from the real build (pages + workers); build fails on an unlisted package · the notices cannot fall behind the code.
+66. 2026-12-18 · Legal texts are plain-language drafts, not lawyer-reviewed · owner may have them reviewed before or after launch.

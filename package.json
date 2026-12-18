@@ -16,7 +16,8 @@
     "build": "npm run pages && vite build",
     "preview": "vite preview",
     "icons": "node scripts/build-icons.js",
-    "test": "node --test"
+    "test": "node --test",
+    "check": "npm run build && node scripts/check-site.js"
   },
   "devDependencies": {
     "vite": "^8.4.4"

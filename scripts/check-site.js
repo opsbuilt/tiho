@@ -1,0 +1,112 @@
+// Privacy and safety check of the built site: `npm run check` (builds first).
+// Serves dist/ with the real security headers, opens every page in headless Microsoft Edge and fails if:
+//   - any request goes to another website (the privacy promise),
+//   - the security policy blocks anything, or a page logs an error or a failed request,
+//   - a page is missing the security headers.
+// Windows: uses the Edge that ships with Windows. Elsewhere set EDGE_PATH or CHROME_PATH.
+
+import { spawn } from 'node:child_process';
+import { readdirSync, mkdtempSync, rmSync, existsSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { tmpdir } from 'node:os';
+import { preview } from 'vite';
+import { HEADERS } from '../config/security-headers.js';
+
+const root = resolve(import.meta.dirname, '..');
+const PORT = 4179;
+const DEBUG_PORT = 9339;
+const BASE = `http://localhost:${PORT}`;
+const browserPath =
+  process.env.EDGE_PATH ?? process.env.CHROME_PATH ?? 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
+if (!existsSync(browserPath)) {
+  console.error(`Browser not found at ${browserPath}. Set EDGE_PATH or CHROME_PATH.`);
+  process.exit(2);
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const server = await preview({ root, preview: { port: PORT, strictPort: true, open: false }, logLevel: 'silent' });
+const profile = mkdtempSync(join(tmpdir(), 'tiho-check-'));
+const browser = spawn(browserPath, ['--headless=new', `--remote-debugging-port=${DEBUG_PORT}`, `--user-data-dir=${profile}`, '--no-first-run', 'about:blank'], { stdio: 'ignore' });
+
+let exitCode = 1;
+try {
+  let targets;
+  for (let i = 0; i < 60 && !targets; i++) {
+    try {
+      targets = await (await fetch(`http://127.0.0.1:${DEBUG_PORT}/json`)).json();
+    } catch {
+      await sleep(250);
+    }
+  }
+  const ws = new WebSocket(targets.find((t) => t.type === 'page').webSocketDebuggerUrl);
+  await new Promise((r) => (ws.onopen = r));
+  let id = 0;
+  const waiting = new Map();
+  const events = [];
+  ws.onmessage = (m) => {
+    const msg = JSON.parse(m.data);
+    if (msg.id && waiting.has(msg.id)) {
+      waiting.get(msg.id)(msg);
+      waiting.delete(msg.id);
+    } else if (msg.method) events.push(msg);
+  };
+  const send = (method, params = {}) =>
+    new Promise((r) => {
+      const n = ++id;
+      waiting.set(n, r);
+      ws.send(JSON.stringify({ id: n, method, params }));
+    });
+
+  for (const domain of ['Page', 'Network', 'Runtime', 'Log']) await send(`${domain}.enable`);
+  await send('Page.addScriptToEvaluateOnNewDocument', {
+    source: `document.addEventListener('securitypolicyviolation', e => console.error('Blocked by security policy: ' + e.violatedDirective + ' ' + e.blockedURI));`,
+  });
+
+  const paths = ['/', '/404.html', ...readdirSync(join(root, 'dist', 'tools')).map((d) => `/tools/${d}/`)];
+  const problems = [];
+  const outside = new Set();
+  let requests = 0;
+
+  for (const path of paths) {
+    events.length = 0;
+    await send('Page.navigate', { url: BASE + path });
+    await sleep(2500);
+    const urls = new Map();
+    for (const e of events) {
+      const p = e.params;
+      if (e.method === 'Network.requestWillBeSent') {
+        requests++;
+        urls.set(p.requestId, p.request.url);
+        const url = new URL(p.request.url);
+        if (!['data:', 'blob:'].includes(url.protocol) && url.origin !== BASE) outside.add(`${path} → ${url.origin}`);
+      }
+      if (e.method === 'Network.responseReceived' && p.type === 'Document') {
+        const got = Object.fromEntries(Object.entries(p.response.headers).map(([k, v]) => [k.toLowerCase(), v]));
+        for (const [name, value] of Object.entries(HEADERS)) {
+          if (got[name.toLowerCase()] !== value) problems.push(`${path}: header ${name} missing or different`);
+        }
+      }
+      if (e.method === 'Network.responseReceived' && p.response.status >= 400 && path !== '/404.html') {
+        problems.push(`${path}: HTTP ${p.response.status} for ${p.response.url}`);
+      }
+      if (e.method === 'Network.loadingFailed' && !p.canceled) problems.push(`${path}: request failed ${urls.get(p.requestId)} ${p.errorText}`);
+      if (e.method === 'Runtime.consoleAPICalled' && ['error', 'warning'].includes(p.type)) {
+        problems.push(`${path}: console ${p.args.map((a) => a.value ?? a.description).join(' ')}`);
+      }
+      if (e.method === 'Runtime.exceptionThrown') problems.push(`${path}: error ${p.exceptionDetails.exception?.description ?? p.exceptionDetails.text}`);
+      if (e.method === 'Log.entryAdded' && p.entry.level === 'error') problems.push(`${path}: ${p.entry.text}`);
+    }
+  }
+  ws.close();
+
+  console.log(`Checked ${paths.length} pages, ${requests} requests.`);
+  console.log(outside.size ? `Requests to other websites:\n  ${[...outside].join('\n  ')}` : 'Requests to other websites: none.');
+  console.log(problems.length ? `Problems:\n  ${problems.join('\n  ')}` : 'Problems: none.');
+  exitCode = outside.size || problems.length ? 1 : 0;
+} finally {
+  browser.kill();
+  await server.close();
+  await sleep(500);
+  rmSync(profile, { recursive: true, force: true });
+}
+process.exit(exitCode);

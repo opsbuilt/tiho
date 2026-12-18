@@ -38,7 +38,14 @@ export const tools = [
     load: () => import('../tools/resize-image/index.js'),
   },
   { id: 'heic-to-jpg', category: 'images', accepts: ['.heic', '.heif'], ready: false, related: ['compress-image', 'remove-metadata'] },
-  { id: 'convert-image', category: 'images', accepts: ['.jpg', '.jpeg', '.png', '.webp'], ready: false, related: ['compress-image', 'heic-to-jpg'] },
+  {
+    id: 'convert-image',
+    category: 'images',
+    accepts: ['.jpg', '.jpeg', '.png', '.webp', '.gif', '.bmp', '.avif'],
+    ready: true,
+    related: ['compress-image', 'heic-to-jpg'],
+    load: () => import('../tools/convert-image/index.js'),
+  },
   { id: 'crop-image', category: 'images', accepts: ['.jpg', '.jpeg', '.png', '.webp'], ready: false, related: ['resize-image', 'compress-image'] },
   { id: 'remove-metadata', category: 'images', accepts: ['.jpg', '.jpeg', '.png', '.webp'], ready: false, related: ['compress-image', 'heic-to-jpg'] },
 

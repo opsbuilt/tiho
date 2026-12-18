@@ -7,12 +7,13 @@ import { t, getLocale } from './core/i18n.js';
 import { tools, getTool, toolUrl } from './core/registry.js';
 import { createDropZone } from './core/dropzone.js';
 import { suggestTools } from './core/suggest.js';
-import { putHandoff } from './core/handoff.js';
+import { putHandoff, clearHandoff } from './core/handoff.js';
 import { getFavourites, getRecent, clearRecent } from './core/prefs.js';
 import { MB } from './core/files.js';
 
 setupHeader();
 registerServiceWorker();
+clearHandoff(); // a file dropped on an earlier visit and never picked up is removed
 
 const ARROW = ['M5 12h14', 'M13 6l6 6-6 6'];
 const name = (id) => t(`tools.${id}.name`);

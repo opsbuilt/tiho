@@ -51,3 +51,13 @@ export async function takeHandoff(toolId) {
     return [];
   }
 }
+
+/** Removes any file waiting from an earlier visit (called when the start page opens). */
+export async function clearHandoff() {
+  try {
+    if (!('indexedDB' in window)) return;
+    await run('readwrite', (store) => store.delete('pending'));
+  } catch {
+    // nothing stored, or storage blocked
+  }
+}

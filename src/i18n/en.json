@@ -27,7 +27,10 @@
     "line": "No uploads. No accounts. No cookies. No tracking.",
     "nav": "Footer",
     "allTools": "All tools",
-    "copyright": "© 2026 tiho"
+    "copyright": "© 2026 tiho",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "licenses": "Open-source notices"
   },
   "home": {
     "categoriesHeading": "All tools",
@@ -738,5 +741,142 @@
     "title": "Page not found",
     "text": "This page does not exist, or it moved. Search for a tool above, or go to the start page.",
     "home": "Go to all tools"
+  },
+  "legal": {
+    "updated": "Last updated: {date}",
+    "emailPending": "the contact address published on this page before launch",
+    "contents": "On this page",
+    "privacy": {
+      "title": "Privacy",
+      "metaDescription": "How tiho handles your data: your files and text never leave your device. No cookies, no analytics, no accounts.",
+      "lead": "Your files and everything you type stay on your device. tiho does not collect personal data, sets no cookies, and runs no analytics.",
+      "sections": [
+        {
+          "heading": "Who runs tiho",
+          "body": [
+            "tiho is a free website run by {operator}, without ads or paid features. For anything about privacy, write to {email}."
+          ]
+        },
+        {
+          "heading": "Your files and text",
+          "body": [
+            "Every tool runs inside your browser. When you open a file, your browser reads it into this device’s memory and the tool works on it there. Files, text, signatures and results are never sent to us or anyone else.",
+            "You can check this yourself: open a tool, then switch off your internet connection. The tool keeps working. Each tool page explains how to watch the network in your browser’s developer tools.",
+            "The site also tells your browser, through a security rule called Content Security Policy, that it may only connect to tiho itself. Your browser enforces that rule."
+          ]
+        },
+        {
+          "heading": "What is stored on your device",
+          "body": [
+            "A few things are saved in your browser so features you use keep working. They stay on your device and are never sent to us:",
+            {
+              "list": [
+                "your light or dark theme choice;",
+                "tools you mark as favourites, and the last six tools you used (tool names only, never file names or content);",
+                "files you drop on the start page, for a moment, to pass them to the tool you pick. The tool takes them and they are deleted straight away. A file that is not picked up is ignored after 10 minutes and deleted the next time you open the start page or a tool;",
+                "a copy of the website’s own files, so it opens fast and works offline."
+              ]
+            },
+            "These are needed for features you ask for, and none of them track you, so the site shows no consent banner. To remove them, clear this site’s data in your browser settings."
+          ]
+        },
+        {
+          "heading": "Hosting and server logs",
+          "body": [
+            "The website is delivered by Cloudflare, Inc. Like any web server, Cloudflare processes technical details of each request, such as your IP address, browser type and the page requested, to deliver the page and to protect the site against attacks. We do not use Cloudflare’s analytics and we do not look at individual visitors.",
+            "The legal basis is our legitimate interest in running a secure website (Article 6(1)(f) GDPR). Cloudflare may process this data outside the EU; see [Cloudflare’s privacy policy](https://www.cloudflare.com/privacypolicy/) for how it is protected."
+          ]
+        },
+        {
+          "heading": "If you email us",
+          "body": [
+            "If you write to us, we use your email address and message only to answer you, and delete them when the conversation is over. The legal basis is your request (Article 6(1)(b) GDPR)."
+          ]
+        },
+        {
+          "heading": "Your rights",
+          "body": [
+            "Under the GDPR you can ask what data we hold about you, have it corrected or deleted, object to its use, and complain to the data protection authority in your country. Because tiho does not collect personal data, there is normally nothing to show or delete, but you are welcome to ask."
+          ]
+        },
+        {
+          "heading": "Changes",
+          "body": [
+            "If this page changes in a way that matters, the date at the top changes too."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of use",
+      "metaDescription": "The terms for using tiho: free tools that run on your device, provided as they are, with results for information only.",
+      "lead": "tiho is free to use. There is no account and nothing to sign up for. By using the site you accept these terms.",
+      "sections": [
+        {
+          "heading": "The tools",
+          "body": [
+            "The tools run on your device and are provided as they are. We work to make them correct and reliable, but cannot promise they are free of errors or always available. Keep your original files until you have checked the results."
+          ]
+        },
+        {
+          "heading": "Results are for information",
+          "body": [
+            "Calculators and checks (VAT, IBAN, percentages, working days and public holidays) give results for information. VAT rates and holidays are checked on the date shown on each tool; laws change, and regional holidays are not included. For tax, payroll, legal or payment decisions, confirm with an official source."
+          ]
+        },
+        {
+          "heading": "Signatures",
+          "body": [
+            "Sign PDF places a picture of your signature on a document. It is not an advanced or qualified electronic signature under the EU eIDAS Regulation. Whether a signed document is accepted is up to the person or organisation receiving it."
+          ]
+        },
+        {
+          "heading": "Your files",
+          "body": [
+            "You are responsible for the files you work on and for having the right to change them. We never see them."
+          ]
+        },
+        {
+          "heading": "Fair use",
+          "body": [
+            "Do not try to attack, overload or interfere with the website, or use it to harm others."
+          ]
+        },
+        {
+          "heading": "Liability",
+          "body": [
+            "To the extent the law allows, we are not liable for losses from using the tools, such as lost or damaged files or decisions based on results. Nothing here limits liability that cannot be limited by law, and your rights as a consumer under the law of your country stay in place."
+          ]
+        },
+        {
+          "heading": "Open source",
+          "body": [
+            "tiho is built with open-source software. The [open-source notices](/licenses/) list every library and font, with their licenses."
+          ]
+        },
+        {
+          "heading": "Changes and contact",
+          "body": [
+            "We may update these terms; the date at the top shows the latest version. Questions: {email}."
+          ]
+        }
+      ]
+    },
+    "licenses": {
+      "title": "Open-source notices",
+      "metaDescription": "The open-source libraries and fonts tiho is built with, and their licenses.",
+      "lead": "tiho is built with these open-source libraries and fonts. Thank you to everyone who makes them.",
+      "tableName": "Component",
+      "tableUse": "Used for",
+      "tableLicense": "License",
+      "fullTexts": "The full license texts of everything that ships with the site are in [third-party-licenses.txt](/third-party-licenses.txt).",
+      "lgplHeading": "HEIC decoder (LGPL)",
+      "lgpl": [
+        "HEIC to JPG uses libheif-js, which contains libheif and libde265, under the GNU Lesser General Public License version 3. It is not built into tiho’s own code: your browser loads it as a separate, unchanged file, [/vendor/libheif/libheif-bundle.mjs](/vendor/libheif/libheif-bundle.mjs), and only when you use HEIC to JPG.",
+        "You may replace that file with your own compatible build. The license texts (LGPL and GPL) are at [/vendor/libheif/LICENSE](/vendor/libheif/LICENSE), and the source code is at [github.com/catdad-experiments/libheif-js](https://github.com/catdad-experiments/libheif-js) and [github.com/strukturag/libheif](https://github.com/strukturag/libheif)."
+      ],
+      "ownHeading": "tiho itself",
+      "own": "The tiho name, logo and website text belong to {operator}."
+    }
   }
 }

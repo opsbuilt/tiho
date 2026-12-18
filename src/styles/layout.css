@@ -186,3 +186,61 @@ html.js body[data-tool]:not(.is-ready) .tool-aside,
 html.js body[data-tool]:not(.is-ready) .site-footer {
   display: none;
 }
+
+/* Text pages: privacy, terms, notices */
+.text-page {
+  max-width: 46rem;
+  padding-block: var(--space-6) var(--space-8, 4rem);
+}
+
+.text-page h2 {
+  margin-top: var(--space-6);
+}
+
+.text-page p,
+.text-page li {
+  overflow-wrap: anywhere;
+}
+
+.text-page__date {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.text-page .pending {
+  font-style: italic;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-block: var(--space-4);
+}
+
+.notice-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-small);
+}
+
+.notice-table th,
+.notice-table td {
+  text-align: start;
+  vertical-align: top;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.notice-table thead th {
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.text-page p,
+.text-page ul {
+  margin-block: 0 var(--space-3);
+  line-height: 1.6;
+}
+
+.text-page li + li {
+  margin-top: var(--space-2);
+}

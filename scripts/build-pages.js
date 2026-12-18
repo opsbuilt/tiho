@@ -8,11 +8,12 @@ import { tools, categories, getTool, toolUrl } from '../src/core/registry.js';
 import { t, tRaw, languages } from '../src/core/i18n.js';
 import { symbol } from '../src/brand/symbol.js';
 import { headersFile } from '../config/security-headers.js';
+import { SITE_URL, OPERATOR, CONTACT_EMAIL, LEGAL_UPDATED } from '../config/site.js';
+import { THIRD_PARTY } from '../config/third-party.js';
 
 const root = resolve(import.meta.dirname, '..');
 
-// The public address. Change at launch (Phase 7) or set TIHO_SITE_URL. No trailing slash.
-const SITE = (process.env.TIHO_SITE_URL ?? 'https://tiho.tools').replace(/\/$/, '');
+const SITE = SITE_URL; // config/site.js
 const BUILT = new Date().toISOString().slice(0, 10);
 
 const esc = (value) =>
@@ -107,6 +108,9 @@ function footer() {
         <nav aria-label="${esc(t('footer.nav'))}">
           <ul>
             <li><a href="/">${esc(t('footer.allTools'))}</a></li>
+            <li><a href="/privacy/">${esc(t('footer.privacy'))}</a></li>
+            <li><a href="/terms/">${esc(t('footer.terms'))}</a></li>
+            <li><a href="/licenses/">${esc(t('footer.licenses'))}</a></li>
           </ul>
         </nav>
         <p>${esc(t('footer.copyright'))}</p>
@@ -249,7 +253,7 @@ for (const tool of tools.filter((x) => x.ready)) {
 // 404 page (Cloudflare Pages serves 404.html for unknown addresses)
 writeFileSync(
   join(root, '404.html'),
-  `${head({ title: `${t('notFound.title')} | tiho`, description: t('notFound.text'), entry: '/src/home.js', path: '/404', noindex: true })}
+  `${head({ title: `${t('notFound.title')} | tiho`, description: t('notFound.text'), entry: '/src/page.js', path: '/404', noindex: true })}
   <body>${header()}
     <main id="main" tabindex="-1">
       <div class="container not-found">
@@ -263,8 +267,69 @@ writeFileSync(
 `,
 );
 
+// ---------- Text pages: privacy, terms, open-source notices
+// Strings may contain [text](url) links and {email} / {operator}; everything else is escaped.
+function rich(text) {
+  const email = CONTACT_EMAIL
+    ? `<a href="mailto:${esc(CONTACT_EMAIL)}">${esc(CONTACT_EMAIL)}</a>`
+    : `<span class="pending">${esc(t('legal.emailPending'))}</span>`;
+  return esc(text)
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, label, href) => {
+      const outside = /^https?:/.test(href);
+      return `<a href="${href}"${outside ? ' rel="noopener noreferrer"' : ''}>${label}</a>`;
+    })
+    .replace(/\{email\}/g, email)
+    .replace(/\{operator\}/g, esc(OPERATOR));
+}
+
+function block(item) {
+  if (typeof item === 'string') return `<p>${rich(item)}</p>`;
+  return `<ul>${item.list.map((li) => `<li>${rich(li)}</li>`).join('')}</ul>`;
+}
+
+function textPage(id, content) {
+  const path = `/${id}/`;
+  return `${head({ title: `${t(`legal.${id}.title`)} | tiho`, description: t(`legal.${id}.metaDescription`), entry: '/src/page.js', path })}
+  <body>${header()}
+    <main id="main" tabindex="-1">
+      <article class="container text-page">
+        <h1>${esc(t(`legal.${id}.title`))}</h1>
+        <p class="hero__lead">${rich(t(`legal.${id}.lead`))}</p>
+        ${content}
+      </article>
+    </main>${footer()}
+  </body>
+</html>
+`;
+}
+
+function sectionsHtml(id) {
+  const sections = tRaw(`legal.${id}.sections`);
+  const updated = `<p class="text-page__date">${esc(t('legal.updated', { date: LEGAL_UPDATED }))}</p>`;
+  return updated + sections.map((s) => `<section><h2>${esc(s.heading)}</h2>${s.body.map(block).join('')}</section>`).join('');
+}
+
+function licensesHtml() {
+  const rows = THIRD_PARTY.map(
+    (c) => `<tr><th scope="row"><a href="${esc(c.url)}" rel="noopener noreferrer">${esc(c.name)}</a></th><td>${esc(c.use)}</td><td>${esc(c.license)}</td></tr>`,
+  ).join('');
+  return `<div class="table-wrap"><table class="notice-table">
+          <thead><tr><th scope="col">${esc(t('legal.licenses.tableName'))}</th><th scope="col">${esc(t('legal.licenses.tableUse'))}</th><th scope="col">${esc(t('legal.licenses.tableLicense'))}</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table></div>
+        <p>${rich(t('legal.licenses.fullTexts'))}</p>
+        <section><h2>${esc(t('legal.licenses.lgplHeading'))}</h2>${tRaw('legal.licenses.lgpl').map(block).join('')}</section>
+        <section><h2>${esc(t('legal.licenses.ownHeading'))}</h2><p>${rich(t('legal.licenses.own'))}</p></section>`;
+}
+
+for (const [id, content] of [['privacy', sectionsHtml('privacy')], ['terms', sectionsHtml('terms')], ['licenses', licensesHtml()]]) {
+  mkdirSync(join(root, id), { recursive: true });
+  writeFileSync(join(root, id, 'index.html'), textPage(id, content));
+}
+if (!CONTACT_EMAIL) console.warn('Note: no contact email set (config/site.js). Privacy and terms show a placeholder. Set it before publishing.');
+
 // Sitemap and robots.txt (generated into public/, not committed)
-const urls = ['/', ...tools.filter((x) => x.ready).map((x) => toolUrl(x.id))];
+const urls = ['/', ...tools.filter((x) => x.ready).map((x) => toolUrl(x.id)), '/privacy/', '/terms/', '/licenses/'];
 writeFileSync(
   join(root, 'public', 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>
@@ -276,4 +341,4 @@ ${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${BUILT}</lastmod></url
 writeFileSync(join(root, 'public', '_headers'), headersFile());
 writeFileSync(join(root, 'public', 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
-console.log(`Pages written: home + ${count} tool page(s), 404, sitemap (${SITE}).`);
+console.log(`Pages written: home + ${count} tool page(s), 404, privacy, terms, licenses, sitemap (${SITE}).`);

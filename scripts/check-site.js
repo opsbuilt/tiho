@@ -62,7 +62,7 @@ try {
     source: `document.addEventListener('securitypolicyviolation', e => console.error('Blocked by security policy: ' + e.violatedDirective + ' ' + e.blockedURI));`,
   });
 
-  const paths = ['/', '/404.html', ...readdirSync(join(root, 'dist', 'tools')).map((d) => `/tools/${d}/`)];
+  const paths = ['/', '/404.html', '/privacy/', '/terms/', '/licenses/', ...readdirSync(join(root, 'dist', 'tools')).map((d) => `/tools/${d}/`)];
   const problems = [];
   const outside = new Set();
   let requests = 0;

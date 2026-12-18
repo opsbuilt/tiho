@@ -3,7 +3,8 @@
 //
 //   id        URL slug and translation key: /tools/<id>/
 //   category  pdf | images | everyday | european
-//   accepts   file types the tool takes (used by search and, later, the home drop zone)
+//   accepts   file types the tool takes (used by search and the home drop zone)
+//   single    true = takes one file at a time (not suggested when several files are dropped)
 //   ready     false = shown as "Soon" on the home page, no page generated
 //   related   ids of tools shown in the "Related tools" box
 //   load      imports the tool's module, which exports mount(root, context)
@@ -30,6 +31,7 @@ export const tools = [
   },
   {
     id: 'compress-pdf',
+    single: true,
     category: 'pdf',
     accepts: ['.pdf'],
     ready: true,
@@ -38,6 +40,7 @@ export const tools = [
   },
   {
     id: 'split-pdf',
+    single: true,
     category: 'pdf',
     accepts: ['.pdf'],
     ready: true,
@@ -46,6 +49,7 @@ export const tools = [
   },
   {
     id: 'pdf-to-jpg',
+    single: true,
     category: 'pdf',
     accepts: ['.pdf'],
     ready: true,
@@ -54,6 +58,7 @@ export const tools = [
   },
   {
     id: 'rotate-pdf',
+    single: true,
     category: 'pdf',
     accepts: ['.pdf'],
     ready: true,
@@ -62,6 +67,7 @@ export const tools = [
   },
   {
     id: 'sign-pdf',
+    single: true,
     category: 'pdf',
     accepts: ['.pdf'],
     ready: true,
@@ -104,6 +110,7 @@ export const tools = [
   },
   {
     id: 'crop-image',
+    single: true,
     category: 'images',
     accepts: ['.jpg', '.jpeg', '.png', '.webp'],
     ready: true,
@@ -122,6 +129,7 @@ export const tools = [
   // Everyday
   {
     id: 'word-counter',
+    single: true,
     category: 'everyday',
     accepts: ['.txt', '.md'],
     ready: true,

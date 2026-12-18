@@ -119,6 +119,8 @@ function homePage() {
           <h1>${esc(t('site.tagline'))}</h1>
           <p class="hero__lead">${esc(t('site.lead'))}</p>
         </div>
+        <div id="home-drop" class="home-drop"></div>
+        <div id="home-personal" class="category-grid personal" hidden></div>
         <h2 class="visually-hidden">${esc(t('home.categoriesHeading'))}</h2>
         <div class="category-grid">
           ${cards}

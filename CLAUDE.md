@@ -94,6 +94,6 @@ Phase 3:
 - [x] Batch 3 (2026-12-18): JPG→PDF, Merge, Split, Rotate PDF. 16 tools ready, 92 tests pass. Browser-checked: real PDFs through every tool, output verified with pdf-lib (page order, sizes, rotation), broken files flagged, phone photos upright, 375 px + dark, production build incl. pdf.js worker, no outside requests.
   Note: pdf.js draws on screen refresh by default; we use print intent so thumbnails also finish in a background tab (and in the hidden browser pane).
 - [x] Batch 4 (2026-12-18): Working days, PDF→JPG, Sign PDF, Compress PDF, HEIC→JPG. All 20 tools ready, 111 tests pass. Browser-checked: holiday maths incl. Orthodox Easter and substitute days; signatures land exactly on pages rotated 0–270°; compress 4.5 MB → 350 KB with identical page colours; all 20 tools at 320 + 375 px dark; production build clean, local requests only, libheif copy byte-identical.
-  Not yet tested: HEIC with a real iPhone photo (libheif cannot create a test file).
-**Phase 3 COMPLETE (2026-12-18)** (real-HEIC test pending).
+  HEIC tested 2026-12-18 with a real 24 MP iPhone photo (user-approved, local only): 4284×5712 JPG in ~10 s, upright, no EXIF/GPS.
+**Phase 3 COMPLETE (2026-12-18).**
 Maintenance: VAT rates must be re-checked at least twice a year (January and July: most changes start then). Holidays: re-check every January (Slovakia 8 May + 15 Sep are suspended for 2026 only; Hungary/Bulgaria bridge days are not included).

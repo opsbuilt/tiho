@@ -31,7 +31,17 @@
   },
   "home": {
     "categoriesHeading": "All tools",
-    "comingSoon": "Soon"
+    "comingSoon": "Soon",
+    "dropTitle": "Drop any file to see what you can do with it",
+    "dropHint": "PDF, photos, HEIC, text. It stays on your device.",
+    "dropFor": "For {name}",
+    "dropMany": "{n} files",
+    "dropNote": "Pick a tool: {names} opens in it straight away. The file is passed on inside this browser only.",
+    "dropNone": "No tool here works with {name} yet. Tiho handles PDF, JPG, PNG, WebP, HEIC and text files.",
+    "dropMixed": "No single tool takes all these file types. Drop files of one type, for example only PDFs.",
+    "favourites": "Your favourites",
+    "recent": "Recently used",
+    "clearRecent": "Clear list"
   },
   "categories": {
     "pdf": "PDF",
@@ -51,7 +61,9 @@
       "Use this tool with a file or text.",
       "Look at the list: no request carries your data. Nothing was uploaded."
     ],
-    "verifyOffline": "Or turn off your internet first. The tool still works."
+    "verifyOffline": "Or turn off your internet first. The tool still works.",
+    "favOff": "Add to favourites",
+    "favOn": "In your favourites"
   },
   "files": {
     "choose": "Choose files",

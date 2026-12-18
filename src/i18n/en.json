@@ -449,7 +449,14 @@
         "jpg",
         "convert",
         "photo"
-      ]
+      ],
+      "title": "HEIC to JPG",
+      "metaDescription": "Free HEIC to JPG converter for iPhone photos. Convert one or many HEIC files to JPG in your browser. Nothing is uploaded, and location data is left out.",
+      "ui": {
+        "action": "Convert to JPG",
+        "privacy": "The JPG gets the picture only: location, camera details and other photo data are not copied.",
+        "summary": "Done. {n} photo(s) converted."
+      }
     },
     "jpg-to-pdf": {
       "name": "JPG to PDF",

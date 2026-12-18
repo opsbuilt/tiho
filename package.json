@@ -11,9 +11,9 @@
     "url": "git+https://github.com/opsbuilt/tiho.git"
   },
   "scripts": {
-    "pages": "node scripts/build-pages.js",
-    "dev": "node scripts/build-pages.js && vite",
-    "build": "node scripts/build-pages.js && vite build",
+    "pages": "node scripts/build-pages.js && node scripts/copy-vendor.js",
+    "dev": "npm run pages && vite",
+    "build": "npm run pages && vite build",
     "preview": "vite preview",
     "icons": "node scripts/build-icons.js",
     "test": "node --test"
@@ -26,6 +26,7 @@
     "@fontsource/caveat": "^5.3.1",
     "@fontsource/inter": "^5.3.2",
     "fflate": "^0.8.4",
+    "libheif-js": "^1.23.7",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^6.5.438",
     "qrcode": "^1.5.4"

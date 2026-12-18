@@ -86,7 +86,14 @@ export const tools = [
     related: ['compress-image', 'crop-image'],
     load: () => import('../tools/resize-image/index.js'),
   },
-  { id: 'heic-to-jpg', category: 'images', accepts: ['.heic', '.heif'], ready: false, related: ['compress-image', 'remove-metadata'] },
+  {
+    id: 'heic-to-jpg',
+    category: 'images',
+    accepts: ['.heic', '.heif'],
+    ready: true,
+    related: ['compress-image', 'remove-metadata'],
+    load: () => import('../tools/heic-to-jpg/index.js'),
+  },
   {
     id: 'convert-image',
     category: 'images',

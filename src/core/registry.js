@@ -47,7 +47,14 @@ export const tools = [
     load: () => import('../tools/convert-image/index.js'),
   },
   { id: 'crop-image', category: 'images', accepts: ['.jpg', '.jpeg', '.png', '.webp'], ready: false, related: ['resize-image', 'compress-image'] },
-  { id: 'remove-metadata', category: 'images', accepts: ['.jpg', '.jpeg', '.png', '.webp'], ready: false, related: ['compress-image', 'heic-to-jpg'] },
+  {
+    id: 'remove-metadata',
+    category: 'images',
+    accepts: ['.jpg', '.jpeg', '.png', '.webp'],
+    ready: true,
+    related: ['compress-image', 'heic-to-jpg'],
+    load: () => import('../tools/remove-metadata/index.js'),
+  },
 
   // Everyday
   {

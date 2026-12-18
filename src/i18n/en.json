@@ -411,8 +411,8 @@
         "thumbnail": "hidden preview",
         "unsupported": "Only JPG, PNG and WebP can be cleaned here.",
         "howItWorks": "For JPG, only the metadata blocks are cut out. The picture itself is not re-saved, so quality stays exactly the same. Colour profiles are kept.",
-        "summary": "Done. {n} photo(s) cleaned.",
-        "summaryLocation": "Done. {n} photo(s) cleaned. {g} had a location in them."
+        "summary": "Done. {n} photo(s) checked.",
+        "summaryLocation": "Done. {n} photo(s) checked. {g} had a location in it, now removed."
       }
     },
     "heic-to-jpg": {

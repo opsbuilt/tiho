@@ -38,7 +38,14 @@ export const tools = [
     load: () => import('../tools/word-counter/index.js'),
   },
   { id: 'qr-code', category: 'everyday', accepts: [], ready: false, related: ['password-generator', 'word-counter'] },
-  { id: 'password-generator', category: 'everyday', accepts: [], ready: false, related: ['qr-code', 'iban-validator'] },
+  {
+    id: 'password-generator',
+    category: 'everyday',
+    accepts: [],
+    ready: true,
+    related: ['qr-code', 'iban-validator'],
+    load: () => import('../tools/password-generator/index.js'),
+  },
   {
     id: 'percentage-calculator',
     category: 'everyday',

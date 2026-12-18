@@ -665,3 +665,45 @@
   font-size: var(--text-small);
   color: var(--color-text-muted);
 }
+
+/* Password generator */
+.password-output {
+  min-height: 3.5rem;
+  font-size: 1.25rem;
+}
+
+.strength {
+  font-weight: 600;
+}
+
+.strength[data-level="weak"] {
+  color: var(--color-error);
+}
+
+.strength[data-level="strong"],
+.strength[data-level="veryStrong"] {
+  color: var(--color-success);
+}
+
+.range-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.range-value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.fieldset legend {
+  padding: 0;
+  margin-bottom: var(--space-1);
+}

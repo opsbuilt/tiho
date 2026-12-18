@@ -37,7 +37,14 @@ export const tools = [
     related: ['merge-pdf', 'rotate-pdf'],
     load: () => import('../tools/split-pdf/index.js'),
   },
-  { id: 'pdf-to-jpg', category: 'pdf', accepts: ['.pdf'], ready: false, related: ['jpg-to-pdf', 'compress-image'] },
+  {
+    id: 'pdf-to-jpg',
+    category: 'pdf',
+    accepts: ['.pdf'],
+    ready: true,
+    related: ['jpg-to-pdf', 'compress-image'],
+    load: () => import('../tools/pdf-to-jpg/index.js'),
+  },
   {
     id: 'rotate-pdf',
     category: 'pdf',

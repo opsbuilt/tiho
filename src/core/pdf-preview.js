@@ -35,6 +35,21 @@ export async function openPreview(bytes) {
         page.cleanup();
         return canvas;
       },
+      /** Full-size page for export: dpi 72–300, white background, capped at maxPixels. → { canvas, limited } */
+      async renderPage(index, dpi, maxPixels = 40e6) {
+        const page = await doc.getPage(index + 1);
+        const base = page.getViewport({ scale: 1 });
+        let scale = dpi / 72;
+        const limited = base.width * base.height * scale * scale > maxPixels;
+        if (limited) scale = Math.sqrt(maxPixels / (base.width * base.height));
+        const viewport = page.getViewport({ scale });
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.floor(viewport.width);
+        canvas.height = Math.floor(viewport.height);
+        await page.render({ canvas, viewport, intent: 'print', background: '#ffffff' }).promise;
+        page.cleanup();
+        return { canvas, limited };
+      },
       destroy: () => doc.destroy(),
     };
   } catch {

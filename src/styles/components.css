@@ -806,3 +806,109 @@
 .vat-results .result:last-child {
   background: var(--color-dropzone-bg);
 }
+
+/* Image tools: file list */
+.image-work {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.file-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.file-row {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    "thumb text remove"
+    "thumb result result";
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-2);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-inner-lg);
+}
+
+.file-row__thumb {
+  grid-area: thumb;
+  width: 3.5rem;
+  height: 3.5rem;
+  object-fit: cover;
+  border-radius: var(--radius-inner-sm);
+  background: var(--color-surface-sunken);
+}
+
+.file-row__text {
+  grid-area: text;
+  display: grid;
+  min-width: 0;
+}
+
+.file-row__name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-row__info,
+.file-row__busy {
+  font-size: var(--text-small);
+  color: var(--color-text-muted);
+}
+
+.file-row__result {
+  grid-area: result;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+}
+
+.file-row__result:empty {
+  display: none;
+}
+
+.file-row__outcome {
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--color-success);
+}
+
+.file-row__error {
+  font-size: var(--text-small);
+  color: var(--color-error);
+}
+
+.file-row .icon-btn {
+  grid-area: remove;
+}
+
+.btn--small {
+  min-height: var(--target-min);
+  padding: 0 var(--space-4);
+  font-size: var(--text-small);
+}
+
+
+.options {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.options-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--space-3);
+}
+
+.options-row {
+  align-items: start;
+}

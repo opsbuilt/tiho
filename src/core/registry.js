@@ -21,7 +21,14 @@ export const tools = [
   { id: 'sign-pdf', category: 'pdf', accepts: ['.pdf'], ready: false, related: ['merge-pdf', 'compress-pdf'] },
 
   // Images
-  { id: 'compress-image', category: 'images', accepts: ['.jpg', '.jpeg', '.png', '.webp'], ready: false, related: ['resize-image', 'convert-image'] },
+  {
+    id: 'compress-image',
+    category: 'images',
+    accepts: ['.jpg', '.jpeg', '.png', '.webp'],
+    ready: true,
+    related: ['resize-image', 'convert-image'],
+    load: () => import('../tools/compress-image/index.js'),
+  },
   { id: 'resize-image', category: 'images', accepts: ['.jpg', '.jpeg', '.png', '.webp'], ready: false, related: ['compress-image', 'crop-image'] },
   { id: 'heic-to-jpg', category: 'images', accepts: ['.heic', '.heif'], ready: false, related: ['compress-image', 'remove-metadata'] },
   { id: 'convert-image', category: 'images', accepts: ['.jpg', '.jpeg', '.png', '.webp'], ready: false, related: ['compress-image', 'heic-to-jpg'] },

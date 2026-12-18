@@ -295,7 +295,18 @@
         "webp",
         "smaller",
         "reduce size"
-      ]
+      ],
+      "title": "Compress image",
+      "metaDescription": "Free image compressor for JPG, PNG and WebP. Make photos smaller on your device: nothing is uploaded.",
+      "ui": {
+        "action": "Compress images",
+        "format": "Save as",
+        "formatSame": "Same as original",
+        "kept": "Already well compressed. Original kept.",
+        "pngNote": "PNG files rarely shrink as PNG. For a much smaller file, save them as JPG or WebP.",
+        "summary": "Done. {n} image(s), {percent}% smaller in total.",
+        "summaryNone": "Done. These images are already as small as this setting allows."
+      }
     },
     "resize-image": {
       "name": "Resize image",
@@ -307,7 +318,26 @@
         "scale",
         "dimensions",
         "pixels"
-      ]
+      ],
+      "title": "Resize image",
+      "metaDescription": "Free image resizer. Change width and height in pixels or percent for JPG, PNG and WebP, on your device.",
+      "ui": {
+        "action": "Resize images",
+        "modeLegend": "Resize by",
+        "modePixels": "Pixels",
+        "modePercent": "Percent",
+        "width": "Width",
+        "height": "Height",
+        "percent": "Size",
+        "auto": "auto",
+        "keepRatio": "Keep proportions",
+        "pixelsHint": "Leave one box empty to keep proportions. With both, the image fits inside that box.",
+        "needSize": "Enter a width, a height or both.",
+        "invalid": "Enter whole numbers from 1 to 20000.",
+        "invalidPercent": "Enter a percentage from 1 to 500.",
+        "info": "{from} → {to} px",
+        "summary": "Done. {n} image(s) resized."
+      }
     },
     "convert-image": {
       "name": "Convert image",
@@ -320,7 +350,15 @@
         "webp",
         "format",
         "image"
-      ]
+      ],
+      "title": "Convert image",
+      "metaDescription": "Free image converter between PNG, JPG and WebP. Converts on your device, nothing is uploaded.",
+      "ui": {
+        "action": "Convert images",
+        "to": "Convert to",
+        "jpgNote": "JPG has no transparency: transparent areas become white.",
+        "summary": "Done. {n} image(s) converted to {format}."
+      }
     },
     "crop-image": {
       "name": "Crop image",
@@ -331,7 +369,22 @@
         "trim",
         "image",
         "photo"
-      ]
+      ],
+      "title": "Crop image",
+      "metaDescription": "Free image cropper. Cut photos to the part you need, with 1:1, 4:3 and 16:9 presets. Runs on your device.",
+      "ui": {
+        "choose": "Choose an image to crop",
+        "ratio": "Shape",
+        "free": "Free",
+        "original": "Original",
+        "action": "Crop and download",
+        "another": "Choose another image",
+        "sizeLabel": "Crop size",
+        "size": "{w} × {h} px",
+        "areaLabel": "Crop area. Drag to move, or use the arrow keys. Hold Shift with the arrows to resize.",
+        "handle": "Resize from this corner",
+        "done": "Done. {name} is saved ({w} × {h} px)."
+      }
     },
     "remove-metadata": {
       "name": "Remove photo metadata",
@@ -344,7 +397,23 @@
         "privacy",
         "photo",
         "remove"
-      ]
+      ],
+      "title": "Remove photo metadata",
+      "metaDescription": "Remove EXIF, GPS location and camera data from photos. JPG quality stays exactly the same. Runs on your device.",
+      "ui": {
+        "action": "Remove metadata",
+        "found": "Removed: {items}",
+        "nothingFound": "No metadata found. File unchanged.",
+        "location": "location",
+        "camera": "camera details",
+        "dates": "dates",
+        "other": "other data",
+        "thumbnail": "hidden preview",
+        "unsupported": "Only JPG, PNG and WebP can be cleaned here.",
+        "howItWorks": "For JPG, only the metadata blocks are cut out. The picture itself is not re-saved, so quality stays exactly the same. Colour profiles are kept.",
+        "summary": "Done. {n} photo(s) cleaned.",
+        "summaryLocation": "Done. {n} photo(s) cleaned. {g} had a location in them."
+      }
     },
     "heic-to-jpg": {
       "name": "HEIC to JPG",
@@ -437,6 +506,31 @@
         "fill",
         "contract"
       ]
+    }
+  },
+  "images": {
+    "listLabel": "Chosen images",
+    "remove": "Remove {name}",
+    "clear": "Clear list",
+    "download": "Download",
+    "downloadName": "Download {name}",
+    "downloadAll": "Download all (ZIP)",
+    "working": "Working on image {done} of {total}…",
+    "busy": "Working…",
+    "maxFiles": "Up to {n} images at a time. The rest were not added.",
+    "noneDone": "No image could be processed. See the notes in the list.",
+    "someFailed": "{n} could not be processed: see the list.",
+    "smaller": "{n}% smaller",
+    "larger": "{n}% larger",
+    "sameSize": "same size",
+    "quality": "Quality",
+    "qualityHint": "Lower = smaller file. 70–80% looks the same to most eyes.",
+    "reasons": {
+      "unreadable": "Can't read this image. It may be damaged or in a format this browser doesn't open.",
+      "tooManyPixels": "Too many pixels for this device. Resize it smaller first.",
+      "formatUnsupported": "This browser can't save that format. Choose JPG or PNG.",
+      "failed": "Something went wrong. Try again, or try another browser.",
+      "notSupported": "This file type is not supported here."
     }
   }
 }

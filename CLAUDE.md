@@ -34,9 +34,10 @@ Brand: see `BRAND.md`. Decisions log: see `DECISIONS.md`.
 - Fonts self-hosted (Bricolage Grotesque, Inter).
 
 ## Code layout
-- `src/core/`: registry.js (tool list), i18n.js (`t()`), search.js (fuzzy, pure), dom.js (`el()`, no innerHTML), files.js (file checks, pure), dropzone.js, header.js (search dialog, theme toggle), theme.js
+- `src/core/`: registry.js (tool list), i18n.js (`t()`), search.js (fuzzy, pure), dom.js (`el()`, no innerHTML), files.js (file checks, pure), dropzone.js, header.js (search dialog, theme toggle), theme.js, numbers.js (parseDecimal: 12,5 / 1.234,56 / 1,234.56, pure), calc-ui.js (numberField, resultLine, calcCard), clipboard.js (copyText), download.js (downloadBlob)
 - `src/tools/<id>/`: logic.js (pure rules, unit-tested) + index.js (`mount(root, { tool, t })`)
 - `src/i18n/en.json`: every UI string. `src/styles/`: tokens.css (design tokens) → base → layout → components
+- `src/data/`: dated data files (vat-rates.json: update when a country changes rates, bump `checked`)
 - `src/brand/symbol.js`: the logo symbol, shared by both generators
 - `scripts/build-pages.js`: writes `index.html` + `tools/<id>/index.html` (gitignored, runs before dev/build)
 - `scripts/build-icons.js`: logo SVGs + PNG icons via headless Edge (`npm run icons`, output committed)
@@ -54,7 +55,7 @@ Then `npm test`, `npm run dev`, check desktop + 375 px, commit.
 - Tools: Git 2.56.1, Node.js v26.14.0, npm 11.21.3, VS Code 1.149.0, GitHub CLI 2.108.0 (installed via winget).
 
 ## Phases
-0 Setup ✅ · 1 Plan ✅ · 2 Skeleton + brand + Word counter ← **current** · 3 Tools in batches · 4 Platform (drop routing, favourites, PWA, SEO) · 5 Security & privacy · 6 Legal (EU) · 7 Publish · 8 v2 backlog
+0 Setup ✅ · 1 Plan ✅ · 2 Skeleton + brand + Word counter ✅ · 3 Tools in batches ← **current** · 4 Platform (drop routing, favourites, PWA, SEO) · 5 Security & privacy · 6 Legal (EU) · 7 Publish · 8 v2 backlog
 
 ## Status
 Phase 0:
@@ -83,3 +84,11 @@ Phase 2:
 - [x] Browser-checked by Claude: desktop + 375 px, light + dark, search, file load + wrong-type error, no console errors, no requests outside the site, no horizontal overflow, tap targets ≥ 44 px
 - [ ] User: quick look on own phone (needs the dev server on the local network, or wait for Phase 7)
 Notes: language switcher hidden below 480 px (only EN exists); home drop zone, favourites, recents = Phase 4.
+**Phase 2 COMPLETE (2026-12-18)** (user phone check still open).
+
+Phase 3:
+- [x] Batch 1 (2026-12-18): Percentage calculator, Password generator, QR code generator (qrcode, MIT), IBAN validator, EU VAT calculator (rates checked 2026-12-04). 7 tools ready, 56 tests pass. Browser-checked: desktop + 375 px, dark theme, maths spot-checked, no overflow, tap targets ≥ 44 px.
+- [ ] Batch 2: images (compress, resize, convert, crop, remove metadata)
+- [ ] Batch 3: JPG→PDF, Merge, Split, Rotate PDF
+- [ ] Batch 4: PDF→JPG, Sign PDF, Compress PDF, Working days, HEIC→JPG (HEIC license decision first)
+Maintenance: VAT rates must be re-checked at least twice a year (January and July: most changes start then).

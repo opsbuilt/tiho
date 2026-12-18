@@ -20,3 +20,9 @@ One line per decision: date · decision · why.
 16. 2026-12-18 · Success pill background lightened to #EEF6F0 · original #E6F2EA failed AA contrast (4.4:1) with Success text.
 17. 2026-12-18 · Word counter does not save the text anywhere · nothing to leak; reload = empty.
 18. 2026-12-18 · Theme choice stored in localStorage (`tiho-theme`), only if the user clicks the toggle · not a cookie, strictly a preference, no banner needed.
+19. 2026-12-18 · Number fields accept "12,5", "1.234,56" and "1,234.56"; a single comma is a decimal comma · European users type commas; text inputs instead of type=number for this.
+20. 2026-12-18 · QR: only the qrcode core encoder is imported; drawing (canvas, SVG) is our own · smaller bundle, no library-made markup inserted into the page.
+21. 2026-12-18 · Password generator: unbiased crypto.getRandomValues, one character of each chosen type guaranteed, no passphrase mode · passphrases need a word list (license + size); out of v1.
+22. 2026-12-18 · IBAN: own validator (mod 97 + SWIFT registry lengths, 89 countries), no bank-specific pattern checks · covers typos and length, the real-world errors; library data used only to cross-check.
+23. 2026-12-18 · VAT: rates in src/data/vat-rates.json, dated 2026-12-04, national rates only (no regional or temporary zero rates); exact cent maths, round half away from zero · same result as invoices; scope kept clear in the on-page note.
+24. 2026-12-18 · VAT start country guessed from the browser language region (e.g. sl-SI → Slovenia), not saved · no storage needed.

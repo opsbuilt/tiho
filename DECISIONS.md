@@ -51,3 +51,10 @@ One line per decision: date · decision · why.
 47. 2026-12-18 · HEIC: Safari decodes natively; other browsers load libheif-js (LGPL-3.0) as a separate unchanged file from /vendor · meets LGPL relinking terms; the rest of the site stays MIT. Note: HEVC decoding may be patent-encumbered in some countries; risk accepted as low for a free, local tool. Revisit if a notice arrives.
 48. 2026-12-18 · HEIC to JPG does not copy photo metadata (location, camera) into the JPG.
 49. 2026-12-18 · pdf.js thumbnails use print intent · normal intent waits for screen refreshes and stalls in background tabs.
+50. 2026-12-18 · Home "drop any file" suggests only tools that take every dropped file; one-file tools hidden when several are dropped · no dead ends.
+51. 2026-12-18 · Dropped files reach the chosen tool via IndexedDB in the same browser, read once and deleted, ignored after 10 minutes · the file never leaves the device and does not linger.
+52. 2026-12-18 · Favourites and recently used (6) stored as tool ids only in localStorage; "Clear list" on the home page · no file names or typed content ever stored.
+53. 2026-12-18 · Offline: hand-written service worker generated at build time; 614 KB saved on first visit, big libraries (PDF engine, pdf.js, libheif) saved on first use; pages network-first, files cache-first · no extra library; updates show on next visit.
+54. 2026-12-18 · Site address in one setting (TIHO_SITE_URL, default https://tiho.tools) used for canonical, sitemap, link previews · switch in one place once the domain is decided (Phase 7).
+55. 2026-12-18 · Structured data: WebSite (home) and WebApplication, free (tools). No ratings or reviews markup · we have none, and fake ones break search rules.
+56. 2026-12-18 · Speed budget: main content < 2.5 s on slow 4G, layout shift < 0.1, < 250 KB per page before a file is opened. Measured: 0.8–1.4 s, ≤ 0.011, 184–232 KB.

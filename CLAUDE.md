@@ -34,14 +34,16 @@ Brand: see `BRAND.md`. Decisions log: see `DECISIONS.md`.
 - Fonts self-hosted (Bricolage Grotesque, Inter).
 
 ## Code layout
-- `src/core/`: registry.js (tool list), i18n.js (`t()`), search.js (fuzzy, pure), dom.js (`el()`, no innerHTML), files.js (file checks, pure), dropzone.js, header.js (search dialog, theme toggle), theme.js, numbers.js (parseDecimal: 12,5 / 1.234,56 / 1,234.56, pure), calc-ui.js (numberField, resultLine, calcCard), clipboard.js (copyText), download.js (downloadBlob), image-math.js (sizes, names, crop maths, pure), image-worker.js + image-client.js (OffscreenCanvas re-encode in a Web Worker, one job at a time), image-batch.js (shared multi-file image page), image-options.js, zip.js (fflate), pdf-ops.js (pdf-lib: merge, extract, split, rotate, images→PDF; runs in Node for tests), pdf-worker.js + pdf-client.js (`runPdf(op, args)`), pdf-preview.js (pdf.js thumbnails, print intent, no eval), page-grid.js (lazy thumbnails), pdf-single.js (shared one-PDF start), ordered-files.js (reorderable list), page-ranges.js ("1-3, 7" parser, pure), page-picker.js (ranges box + clickable thumbnails), pdf-compress.js + pdf-image-math.js (Compress PDF, runs in the PDF worker), heic-worker.js + heic-client.js (libheif from /vendor at runtime)
+- `src/core/`: registry.js (tool list), i18n.js (`t()`), search.js (fuzzy, pure), dom.js (`el()`, no innerHTML), files.js (file checks, pure), dropzone.js, header.js (search dialog, theme toggle), theme.js, numbers.js (parseDecimal: 12,5 / 1.234,56 / 1,234.56, pure), calc-ui.js (numberField, resultLine, calcCard), clipboard.js (copyText), download.js (downloadBlob), image-math.js (sizes, names, crop maths, pure), image-worker.js + image-client.js (OffscreenCanvas re-encode in a Web Worker, one job at a time), image-batch.js (shared multi-file image page), image-options.js, zip.js (fflate), pdf-ops.js (pdf-lib: merge, extract, split, rotate, images→PDF; runs in Node for tests), pdf-worker.js + pdf-client.js (`runPdf(op, args)`), pdf-preview.js (pdf.js thumbnails, print intent, no eval), page-grid.js (lazy thumbnails), pdf-single.js (shared one-PDF start), ordered-files.js (reorderable list), page-ranges.js ("1-3, 7" parser, pure), page-picker.js (ranges box + clickable thumbnails), pdf-compress.js + pdf-image-math.js (Compress PDF, runs in the PDF worker), heic-worker.js + heic-client.js (libheif from /vendor at runtime), suggest.js (home drop suggestions, pure), handoff.js (home → tool file hand-over, IndexedDB, read once), prefs.js (favourites + recent, tool ids only), pwa.js (service worker registration, production only)
 - `src/tools/<id>/`: logic.js (pure rules, unit-tested) + index.js (`mount(root, { tool, t })`)
 - `src/i18n/en.json`: every UI string. `src/styles/`: tokens.css (design tokens) → base → layout → components
 - `src/data/`: dated data files (vat-rates.json: update when a country changes rates, bump `checked`; holidays.js: 27 EU countries, rules not dates, bump `CHECKED`)
 - `scripts/copy-vendor.js`: copies libheif unchanged to `public/vendor/` (gitignored) before dev/build
 - `src/brand/symbol.js`: the logo symbol, shared by both generators
-- `scripts/build-pages.js`: writes `index.html` + `tools/<id>/index.html` (gitignored, runs before dev/build)
-- `scripts/build-icons.js`: logo SVGs + PNG icons via headless Edge (`npm run icons`, output committed)
+- `scripts/build-pages.js`: writes `index.html`, `tools/<id>/index.html`, `404.html`, `public/sitemap.xml`, `public/robots.txt` (all gitignored, run before dev/build). Site address: `TIHO_SITE_URL` (default https://tiho.tools)
+- `src/sw-template.js`: service worker; `vite.config.js` writes `dist/sw.js` with the final file list after each build
+- `public/manifest.webmanifest`: installable app
+- `scripts/build-icons.js`: logo SVGs + PNG icons + `og-image.png` (link previews) via headless Edge (`npm run icons`, output committed)
 - `tests/`: `npm test` (Node's built-in runner). Commands: `npm run dev` (http://localhost:5173), `npm run build` (→ `dist/`)
 
 ## How to add a tool
@@ -57,7 +59,7 @@ Then `npm test`, `npm run dev`, check desktop + 375 px, commit.
 - Tools: Git 2.56.1, Node.js v26.14.0, npm 11.21.3, VS Code 1.149.0, GitHub CLI 2.108.0 (installed via winget).
 
 ## Phases
-0 Setup ✅ · 1 Plan ✅ · 2 Skeleton + brand + Word counter ✅ · 3 Tools in batches ✅ · 4 Platform (← next) (drop routing, favourites, PWA, SEO) · 5 Security & privacy · 6 Legal (EU) · 7 Publish · 8 v2 backlog
+0 Setup ✅ · 1 Plan ✅ · 2 Skeleton + brand + Word counter ✅ · 3 Tools in batches ✅ · 4 Platform ✅ · 5 Security & privacy (← next) · 6 Legal (EU) · 7 Publish · 8 v2 backlog
 
 ## Status
 Phase 0:
@@ -96,4 +98,14 @@ Phase 3:
 - [x] Batch 4 (2026-12-18): Working days, PDF→JPG, Sign PDF, Compress PDF, HEIC→JPG. All 20 tools ready, 111 tests pass. Browser-checked: holiday maths incl. Orthodox Easter and substitute days; signatures land exactly on pages rotated 0–270°; compress 4.5 MB → 350 KB with identical page colours; all 20 tools at 320 + 375 px dark; production build clean, local requests only, libheif copy byte-identical.
   HEIC tested 2026-12-18 with a real 24 MP iPhone photo (user-approved, local only): 4284×5712 JPG in ~10 s, upright, no EXIF/GPS.
 **Phase 3 COMPLETE (2026-12-18).**
+Phase 4:
+- [x] HEIC tested with a real iPhone photo (see Batch 4)
+- [x] Home "drop any file": suggests matching tools, hands the file straight to the chosen tool (IndexedDB, read once)
+- [x] Favourites (star on each tool page) and recently used on the home page
+- [x] Installable + offline: manifest, service worker; tested offline in headless Edge (home and tool pages load and run)
+- [x] Search engines: canonical, Open Graph + share image, structured data, sitemap (21 URLs), robots.txt, 404 page; all titles ≤ 60, descriptions 70–160, one h1
+- [x] Speed (slow 4G, headless Edge, every page): main content 0.8–1.4 s, layout shift ≤ 0.011, 184–232 KB
+- Notes for Phase 5: CSP must allow img-src blob:, workers, the /vendor module, and the service worker. Domain still open: change TIHO_SITE_URL if not tiho.tools.
+**Phase 4 COMPLETE (2026-12-18).**
+
 Maintenance: VAT rates must be re-checked at least twice a year (January and July: most changes start then). Holidays: re-check every January (Slovakia 8 May + 15 Sep are suspended for 2026 only; Hungary/Bulgaria bridge days are not included).

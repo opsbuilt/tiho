@@ -47,3 +47,12 @@ test('gray to RGBA and the 10% rule', () => {
   assert.ok(worthIt(1000, 899));
   assert.ok(!worthIt(1000, 950));
 });
+
+test('inflateBounded stops a zip bomb at the expected size', async () => {
+  const { zlibSync } = await import('fflate');
+  const { inflateBounded } = await import('../src/core/pdf-compress.js');
+  const bomb = zlibSync(new Uint8Array(20 * 1024 * 1024)); // 20 MB of zeros packs to ~20 KB
+  assert.ok(bomb.length < 100_000);
+  assert.throws(() => inflateBounded(bomb, 1024 * 1024), /tooBig/);
+  assert.equal(inflateBounded(bomb, 20 * 1024 * 1024).length, 20 * 1024 * 1024);
+});

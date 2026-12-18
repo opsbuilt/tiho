@@ -1,7 +1,8 @@
 // Compress PDF: re-saves the photos inside a PDF as smaller JPGs. Text, fonts and drawings are not touched.
 // Runs inside the PDF worker (uses OffscreenCanvas + createImageBitmap there).
 import { PDFName, PDFArray, PDFNumber, PDFRawStream, PDFDict, PDFBool } from 'pdf-lib';
-import { unzlibSync } from 'fflate';
+import { Unzlib } from 'fflate';
+import { tooManyPixels } from './image-size.js';
 import { openPdf } from './pdf-ops.js';
 import { LEVELS, shrinkTo, imageKind, componentsOf, unpredictPng, toRgba, worthIt } from './pdf-image-math.js';
 
@@ -38,9 +39,40 @@ function describe(doc, dict) {
   };
 }
 
+const MAX_PIXELS = 60e6; // same limit as the image tools
+
+/**
+ * Unpacks zlib data but stops as soon as it grows past maxBytes. A hostile PDF can hold a few KB
+ * that expand to gigabytes; this keeps memory bounded by what the image says it is.
+ */
+export function inflateBounded(data, maxBytes) {
+  const chunks = [];
+  let total = 0;
+  const stream = new Unzlib((chunk) => {
+    total += chunk.length;
+    if (total > maxBytes) throw new Error('tooBig');
+    chunks.push(chunk);
+  });
+  stream.push(data, true);
+  const out = new Uint8Array(total);
+  let at = 0;
+  for (const chunk of chunks) {
+    out.set(chunk, at);
+    at += chunk.length;
+  }
+  return out;
+}
+
 async function decode(kind, stream, info) {
-  if (kind === 'jpeg') return createImageBitmap(new Blob([stream.getContents()], { type: 'image/jpeg' }));
-  let pixels = unzlibSync(stream.getContents());
+  if (info.width * info.height > MAX_PIXELS) throw new Error('tooManyPixels');
+  if (kind === 'jpeg') {
+    const jpeg = stream.getContents();
+    if (tooManyPixels(jpeg, MAX_PIXELS)) throw new Error('tooManyPixels'); // the JPEG's own header, not only the PDF's claim
+    return createImageBitmap(new Blob([jpeg], { type: 'image/jpeg' }));
+  }
+  // Exact size: one byte per component per pixel, plus one filter byte per row when PNG-predicted.
+  const expected = info.width * info.height * info.components + info.height;
+  let pixels = inflateBounded(stream.getContents(), expected);
   if ((info.decodeParms?.predictor ?? 1) >= 10) pixels = unpredictPng(pixels, info.width, info.components);
   if (pixels.length < info.width * info.height * info.components) throw new Error('short');
   return new ImageData(toRgba(pixels, info.width, info.height, info.components), info.width, info.height);

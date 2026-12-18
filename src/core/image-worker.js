@@ -2,6 +2,7 @@
 // Message in:  { id, file: Blob, op: { type, quality, resize?, crop? } }
 // Message out: { id, ok: true, blob, srcWidth, srcHeight, width, height } | { id, ok: false, code }
 import { targetSize } from './image-math.js';
+import { readHead, tooManyPixels } from './image-size.js';
 
 const MAX_PIXELS = 60_000_000; // 60 megapixels: larger images run out of memory on many devices
 
@@ -35,6 +36,8 @@ function drawScaled(source, sx, sy, sw, sh, width, height, background) {
 }
 
 async function process(file, op) {
+  // Refuse oversized pictures from the header, before decoding them (a decoded bomb can crash the tab).
+  if (tooManyPixels(await readHead(file), MAX_PIXELS)) throw fail('tooManyPixels');
   let bitmap;
   try {
     bitmap = await createImageBitmap(file); // applies the photo's rotation (EXIF orientation)

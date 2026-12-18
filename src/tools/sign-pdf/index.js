@@ -4,6 +4,8 @@ import { mountSinglePdf } from '../../core/pdf-single.js';
 import { runPdf, readBytes } from '../../core/pdf-client.js';
 import { downloadBlob } from '../../core/download.js';
 import { dragRect } from '../../core/image-math.js';
+import { readHead, tooManyPixels } from '../../core/image-size.js';
+import { MB } from '../../core/files.js';
 import { placeOnPage, visualSize, whiteToTransparent, trimBounds, defaultRect } from './logic.js';
 
 const INKS = [
@@ -109,6 +111,11 @@ export function mount(root, { tool, t }) {
       upload.addEventListener('change', async () => {
         const chosen = upload.files?.[0];
         if (!chosen) return;
+        // A signature picture is small: refuse huge files and pictures before decoding them.
+        if (chosen.size > 20 * MB || tooManyPixels(await readHead(chosen), 60e6)) {
+          setStatus(status, 'error', t('images.reasons.tooManyPixels'));
+          return;
+        }
         try {
           const bitmap = await createImageBitmap(chosen);
           const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));

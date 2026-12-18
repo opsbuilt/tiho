@@ -1,0 +1,53 @@
+# CLAUDE.md: project context for Claude
+
+## Working mode (agreed 2026-12-18)
+- Claude = senior developer who builds; user = approver. User is a beginner on Windows 11 (PowerShell) with 20+ years in operations management. Talk like a delivery lead: decisions and status, not lessons.
+- Each phase: short checklist → user approves → Claude executes all steps without asking per file.
+- Always stop and ask before: irreversible actions (deleting files, force-push, rewriting history), anything that costs money, publishing publicly, creating accounts, changing security settings.
+- Decisions: max 3 options + recommendation in 2–3 lines. "ok" = take the recommendation.
+- Explain only what the user must decide or do. One line of "why". Tutorials only on "explain".
+- After each phase: status report under 10 lines (done / tested how / next / needs you).
+- Commit + push after each working feature, clear messages.
+- Keep CLAUDE.md, BRAND.md and DECISIONS.md current. Blunt and concise.
+- Privacy of the user: handle `opsbuilt` only. No real name in files, commits, examples or the license.
+
+## Product
+**Tiho** (Slovene for "quietly"): a free, privacy-first browser toolbox. 20 everyday tools that run 100% on the user's device. No uploads, accounts, ads, tracking or cookies.
+Tagline: "Quiet tools. Your files stay with you."
+Positioning: fewer, better tools; the tasks people actually search for; European "life admin" tools (VAT, IBAN, public holidays). English at launch; Slovene and Polish later.
+Do not copy any existing site's branding, text, code or visual design.
+
+Brand: see `BRAND.md`. Decisions log: see `DECISIONS.md`.
+
+## v1 tools (20, nothing more until live)
+- PDF: JPG→PDF, Merge PDF, Compress PDF, Split PDF, PDF→JPG, Rotate PDF, Sign PDF
+- Images: Compress image, Resize image, HEIC→JPG, Convert image (PNG/JPG/WebP), Crop image, Remove photo metadata
+- Everyday: Word & character counter, QR code generator, Password generator, Percentage calculator
+- European: EU VAT calculator, IBAN validator & formatter, Working-days calculator with EU public holidays
+- Out of scope v1: PDF↔Word, background removal, anything needing a server.
+
+## Architecture (planned)
+- Static site, no backend/database, all processing client-side. Vite + plain JavaScript.
+- Tool registry (id, name, category, keywords, accepted file types, description); one module per tool.
+- Each tool: own URL, title, meta description. All UI text in translation files (en now).
+- Heavy work in Web Workers. npm-bundled libraries only, no CDNs. Permissive licenses only (MIT/Apache/BSD/OFL), listed in THIRD_PARTY_LICENSES.md. Ask before any GPL/AGPL/LGPL.
+- Fonts self-hosted (Bricolage Grotesque, Inter).
+
+## How to add a tool
+To be written in Phase 2 (3-step process).
+
+## Environment
+- Folder: `~\Projects\tiho` (outside OneDrive). Repo: `opsbuilt/tiho` (private until Phase 7).
+- Git author `opsbuilt`, GitHub no-reply email, branch `main`, HTTPS + Git Credential Manager.
+- Tools: Git 2.56.1, Node.js v26.14.0, npm 11.21.3, VS Code 1.149.0, GitHub CLI 2.108.0 (installed via winget).
+
+## Phases
+0 Setup ← **current** · 1 Plan · 2 Skeleton + brand + Word counter · 3 Tools in batches · 4 Platform (drop routing, favourites, PWA, SEO) · 5 Security & privacy · 6 Legal (EU) · 7 Publish · 8 v2 backlog
+
+## Status
+Phase 0:
+- [x] Git, Node, VS Code present; gh installed
+- [ ] gh auth login (user)
+- [x] Folder + starter files
+- [ ] First commit, private repo `tiho`, push
+- [ ] Secret scanning, push protection, Dependabot alerts (needs approval)

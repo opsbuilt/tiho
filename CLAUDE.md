@@ -44,6 +44,9 @@ Brand: see `BRAND.md`. Decisions log: see `DECISIONS.md`.
 - `src/sw-template.js`: service worker; `vite.config.js` writes `dist/sw.js` with the final file list after each build
 - `public/manifest.webmanifest`: installable app
 - `scripts/build-icons.js`: logo SVGs + PNG icons + `og-image.png` (link previews) via headless Edge (`npm run icons`, output committed)
+- `config/security-headers.js`: CSP + security headers, one source for `public/_headers` (Cloudflare) and `npm run preview`. Any new kind of resource (outside host, iframe, inline style attribute) breaks under it: test with `npm run check`.
+- `scripts/check-site.js` (`npm run check`: licenses + build + every page in headless Edge; fails on outside requests, policy blocks, errors, missing headers). `scripts/check-licenses.js` (`npm run licenses`; approved exception: libheif-js).
+- `src/core/image-size.js`: image dimensions from the header (pure), used to refuse oversized images before decoding
 - `tests/`: `npm test` (Node's built-in runner). Commands: `npm run dev` (http://localhost:5173), `npm run build` (→ `dist/`)
 
 ## How to add a tool
@@ -59,7 +62,7 @@ Then `npm test`, `npm run dev`, check desktop + 375 px, commit.
 - Tools: Git 2.56.1, Node.js v26.14.0, npm 11.21.3, VS Code 1.149.0, GitHub CLI 2.108.0 (installed via winget).
 
 ## Phases
-0 Setup ✅ · 1 Plan ✅ · 2 Skeleton + brand + Word counter ✅ · 3 Tools in batches ✅ · 4 Platform ✅ · 5 Security & privacy (← next) · 6 Legal (EU) · 7 Publish · 8 v2 backlog
+0 Setup ✅ · 1 Plan ✅ · 2 Skeleton + brand + Word counter ✅ · 3 Tools in batches ✅ · 4 Platform ✅ · 5 Security & privacy ✅ · 6 Legal (← next) · 6 Legal (EU) · 7 Publish · 8 v2 backlog
 
 ## Status
 Phase 0:
@@ -107,5 +110,13 @@ Phase 4:
 - [x] Speed (slow 4G, headless Edge, every page): main content 0.8–1.4 s, layout shift ≤ 0.011, 184–232 KB
 - Notes for Phase 5: CSP must allow img-src blob:, workers, the /vendor module, and the service worker. Domain still open: change TIHO_SITE_URL if not tiho.tools.
 **Phase 4 COMPLETE (2026-12-18).**
+
+Phase 5:
+- [x] Security headers: strict CSP, nosniff, no-referrer, Permissions-Policy, COOP/CORP, frame-deny. All tools exercised under it (workers, pdf.js, HEIC WebAssembly, Caveat font, QR, downloads)
+- [x] `npm run check`: 22 pages, 501 requests, none to other websites, no errors; proven to catch a planted outside image
+- [x] npm audit: 0 vulnerabilities. `npm run licenses`: 42 shipped packages, all permissive except approved libheif-js
+- [x] Hardening: images over 60 MP refused from the header before decoding; Compress PDF unpacking capped (zip-bomb test); Sign PDF upload capped at 20 MB
+- [ ] Phase 7: turn on secret scanning + push protection; HSTS on Cloudflare
+**Phase 5 COMPLETE (2026-12-18).**
 
 Maintenance: VAT rates must be re-checked at least twice a year (January and July: most changes start then). Holidays: re-check every January (Slovakia 8 May + 15 Sep are suspended for 2026 only; Hungary/Bulgaria bridge days are not included).

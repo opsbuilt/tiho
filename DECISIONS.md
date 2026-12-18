@@ -58,3 +58,8 @@ One line per decision: date · decision · why.
 54. 2026-12-18 · Site address in one setting (TIHO_SITE_URL, default https://tiho.tools) used for canonical, sitemap, link previews · switch in one place once the domain is decided (Phase 7).
 55. 2026-12-18 · Structured data: WebSite (home) and WebApplication, free (tools). No ratings or reviews markup · we have none, and fake ones break search rules.
 56. 2026-12-18 · Speed budget: main content < 2.5 s on slow 4G, layout shift < 0.1, < 250 KB per page before a file is opened. Measured: 0.8–1.4 s, ≤ 0.011, 184–232 KB.
+57. 2026-12-18 · Strict Content-Security-Policy: only the site's own files load or connect; 'wasm-unsafe-eval' only for the HEIC decoder; no frames, forms, plugins · the browser itself enforces "nothing leaves your device".
+58. 2026-12-18 · Trusted Types not enforced for now · Web Workers would need a policy layer; we have no innerHTML anywhere, and the CSP already blocks outside scripts. Revisit in v2.
+59. 2026-12-18 · Headers kept in one file (config/security-headers.js) used by Cloudflare's _headers and the local preview · what we test is what ships.
+60. 2026-12-18 · `npm run check` (licenses, build, every page in headless Edge) must pass before each publish · catches outside requests, policy blocks and errors automatically.
+61. 2026-12-18 · Images refused from their header above 60 MP before decoding; PDF images unpacked only up to their declared size · protects against files built to crash the tab.

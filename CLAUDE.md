@@ -40,7 +40,7 @@ Brand: see `BRAND.md`. Decisions log: see `DECISIONS.md`.
 - `src/data/`: dated data files (vat-rates.json: update when a country changes rates, bump `checked`; holidays.js: 27 EU countries, rules not dates, bump `CHECKED`)
 - `scripts/copy-vendor.js`: copies libheif unchanged to `public/vendor/` (gitignored) before dev/build
 - `src/brand/symbol.js`: the logo symbol, shared by both generators
-- `scripts/build-pages.js`: writes `index.html`, `tools/<id>/index.html`, `404.html`, `public/sitemap.xml`, `public/robots.txt` (all gitignored, run before dev/build). Site address: `TIHO_SITE_URL` (default https://tiho.tools)
+- `scripts/build-pages.js`: writes `index.html`, `tools/<id>/index.html`, `404.html`, `public/sitemap.xml`, `public/robots.txt` (all gitignored, run before dev/build). Site address: `TIHO_SITE_URL` (default https://tiho.opsbuilt.workers.dev, in config/site.js)
 - `src/sw-template.js`: service worker; `vite.config.js` writes `dist/sw.js` with the final file list after each build
 - `public/manifest.webmanifest`: installable app
 - `scripts/build-icons.js`: logo SVGs + PNG icons + `og-image.png` (link previews) via headless Edge (`npm run icons`, output committed)
@@ -128,10 +128,10 @@ Phase 6:
 **Phase 6 COMPLETE (2026-12-18).**
 
 Phase 7 (free address first, approved 2026-12-18; Cloudflare Worker with static assets like trip-splitter, see wrangler.jsonc):
-- [x] Release guard: Cloudflare builds (WORKERS_CI=1 or CF_PAGES=1) or TIHO_RELEASE=1 stop without TIHO_CONTACT_EMAIL + TIHO_SITE_URL; .node-version = 26
+- [x] Release guard: Cloudflare builds (WORKERS_CI=1 or CF_PAGES=1) or TIHO_RELEASE=1 stop without TIHO_CONTACT_EMAIL; .node-version = 26
 - [x] Live check: `node scripts/check-site.js --url https://tiho.opsbuilt.workers.dev`
 - [x] Cloudflare account exists (from trip-splitter, account subdomain opsbuilt.workers.dev)
-- [ ] User: add opsbuilt/tiho to the "Cloudflare Workers and Pages" GitHub app; Import repository; build `npm run build`, deploy `npx wrangler deploy`; build variables TIHO_SITE_URL + TIHO_CONTACT_EMAIL; Web Analytics off
+- [ ] User: add opsbuilt/tiho to the "Cloudflare Workers and Pages" GitHub app; Import repository; build `npm run build`, deploy `npx wrangler deploy`; build variable TIHO_CONTACT_EMAIL (repo connected 2026-12-21; builds fail until it is set); Web Analytics off
 - [ ] First deploy, live check, user phone check (install + offline)
 - [ ] Later (cost approval): domain; then HSTS, TIHO_SITE_URL change, noindex on pages.dev
 - [ ] Repo public? (owner decision) then secret scanning + push protection

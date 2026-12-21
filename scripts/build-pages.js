@@ -2,10 +2,10 @@
 // Each page gets its own title, description and real content, so search engines can read it.
 // Runs automatically before `npm run dev` and `npm run build`. Output is not committed (.gitignore).
 
-import { writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { writeFileSync, mkdirSync, rmSync, readFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { tools, categories, getTool, toolUrl } from '../src/core/registry.js';
-import { t, tRaw, languages } from '../src/core/i18n.js';
+import { t, tRaw, tName, languages, setLanguage, getLocale, localPath } from '../src/core/i18n.js';
 import { symbol } from '../src/brand/symbol.js';
 import { headersFile } from '../config/security-headers.js';
 import { SITE_URL, OPERATOR, CONTACT_EMAIL, LEGAL_UPDATED, IS_RELEASE, releaseProblems } from '../config/site.js';
@@ -22,6 +22,11 @@ if (IS_RELEASE) {
 }
 
 const SITE = SITE_URL; // config/site.js
+
+// Published languages, plus drafts with --drafts (local preview only: never in a release build).
+const DRAFTS = process.argv.includes('--drafts') && !IS_RELEASE;
+const hasTexts = (code) => existsSync(join(root, 'src', 'i18n', `${code}.json`));
+const built = languages.filter((lang) => lang.published || (DRAFTS && hasTexts(lang.code)));
 const BUILT = new Date().toISOString().slice(0, 10);
 
 const esc = (value) =>
@@ -39,18 +44,27 @@ const ICONS = {
   house: ['M4 11 L12 4 L20 11 V19 a1.5 1.5 0 0 1 -1.5 1.5 H5.5 A1.5 1.5 0 0 1 4 19 Z', 'M10 20.5 V15 h4 v5.5'],
 };
 
+/** <link> tags that tell search engines about the same page in other languages. */
+function alternates(path) {
+  if (built.length < 2) return '';
+  const link = (hreflang, code) => `\n    <link rel="alternate" hreflang="${hreflang}" href="${SITE}${localPath(path, code)}" />`;
+  return built.map((lang) => link(lang.code, lang.code)).join('') + link('x-default', 'en');
+}
+
+// `path` is the address without the language prefix.
 function head({ title, description, entry, path, jsonLd, noindex = false }) {
-  const url = SITE + path;
+  const url = SITE + localPath(path);
+  const lang = getLocale();
   const ld = jsonLd ? `
     <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : '';
   return `<!doctype html>
-<html lang="en">
+<html lang="${lang}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}" />
-    ${noindex ? '<meta name="robots" content="noindex" />' : `<link rel="canonical" href="${url}" />`}
+    ${noindex ? '<meta name="robots" content="noindex" />' : `<link rel="canonical" href="${url}" />${alternates(path)}`}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="tiho" />
     <meta property="og:title" content="${esc(title)}" />
@@ -65,28 +79,39 @@ function head({ title, description, entry, path, jsonLd, noindex = false }) {
     <meta name="theme-color" content="#1F2A36" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="manifest" href="${lang === 'en' ? '/manifest.webmanifest' : `/manifest-${lang}.webmanifest`}" />
     <script src="/theme-init.js"></script>
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-700-normal.woff2" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2" />
     <link rel="stylesheet" href="/src/styles/main.css" />
+    <script type="module" src="/src/i18n/use-${lang}.js"></script>
     <script type="module" src="${entry}"></script>${ld}
   </head>`;
 }
 
-function header() {
+// Links to the same page in the other built languages (shown in the footer on phones).
+function languageLinks(path, label) {
+  return built
+    .filter((lang) => lang.code !== getLocale())
+    .map((lang) => `<li><a href="${localPath(path, lang.code)}" lang="${lang.code}" hreflang="${lang.code}" aria-label="${esc(lang.name)}">${esc(lang[label])}</a></li>`)
+    .join('');
+}
+
+function header(path) {
   const langs = languages
     .map((lang) =>
-      lang.code === 'en'
-        ? `<li><span aria-current="true" lang="en">${lang.label}</span></li>`
-        : `<li><span class="is-unavailable" lang="${lang.code}" title="${esc(t('header.languageLater'))}">${lang.label}<span class="visually-hidden"> (${esc(t('header.languageLater'))})</span></span></li>`,
+      lang.code === getLocale()
+        ? `<li><span aria-current="true" lang="${lang.code}">${lang.label}</span></li>`
+        : built.includes(lang)
+          ? `<li><a href="${localPath(path, lang.code)}" lang="${lang.code}" hreflang="${lang.code}" aria-label="${esc(lang.name)}">${lang.label}</a></li>`
+          : `<li><span class="is-unavailable" lang="${lang.code}" title="${esc(t('header.languageLater'))}">${lang.label}<span class="visually-hidden"> (${esc(t('header.languageLater'))})</span></span></li>`,
     )
     .join('');
   return `
     <a class="skip-link" href="#main">${esc(t('site.skipLink'))}</a>
     <header class="site-header">
       <div class="container site-header__inner">
-        <a class="logo" href="/" aria-label="${esc(t('header.home'))}">
+        <a class="logo" href="${localPath('/')}" aria-label="${esc(t('header.home'))}">
           <svg class="logo__icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">${symbol('currentColor')}</svg>
           <span class="logo__word" aria-hidden="true">tiho</span>
         </a>
@@ -108,19 +133,21 @@ function header() {
     </header>`;
 }
 
-function footer() {
+function footer(path) {
+  const langs = built.length > 1 ? `
+        <nav class="footer-langs" aria-label="${esc(t('header.language'))}"><ul>${languageLinks(path, 'name')}</ul></nav>` : '';
   return `
     <footer class="site-footer">
       <div class="container site-footer__inner">
         <p>${esc(t('footer.line'))}</p>
         <nav aria-label="${esc(t('footer.nav'))}">
           <ul>
-            <li><a href="/">${esc(t('footer.allTools'))}</a></li>
-            <li><a href="/privacy/">${esc(t('footer.privacy'))}</a></li>
-            <li><a href="/terms/">${esc(t('footer.terms'))}</a></li>
-            <li><a href="/licenses/">${esc(t('footer.licenses'))}</a></li>
+            <li><a href="${localPath('/')}">${esc(t('footer.allTools'))}</a></li>
+            <li><a href="${localPath('/privacy/')}">${esc(t('footer.privacy'))}</a></li>
+            <li><a href="${localPath('/terms/')}">${esc(t('footer.terms'))}</a></li>
+            <li><a href="${localPath('/licenses/')}">${esc(t('footer.licenses'))}</a></li>
           </ul>
-        </nav>
+        </nav>${langs}
         <p>${esc(t('footer.copyright'))}</p>
       </div>
     </footer>`;
@@ -149,12 +176,12 @@ function homePage() {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'tiho',
-    url: SITE + '/',
+    url: SITE + localPath('/'),
     description: t('site.homeDescription'),
-    inLanguage: 'en',
+    inLanguage: getLocale(),
   };
   return `${head({ title: t('site.homeTitle'), description: t('site.homeDescription'), entry: '/src/home.js', path: '/', jsonLd })}
-  <body>${header()}
+  <body>${header('/')}
     <main id="main" tabindex="-1">
       <div class="container">
         <div class="hero">
@@ -170,13 +197,14 @@ function homePage() {
           ${cards}
         </div>
       </div>
-    </main>${footer()}
+    </main>${footer('/')}
   </body>
 </html>
 `;
 }
 
 function toolPage(tool) {
+  const path = `/tools/${tool.id}/`;
   const name = t(`tools.${tool.id}.name`);
   const title = t(`tools.${tool.id}.title`);
   const heading = title === `tools.${tool.id}.title` ? name : title;
@@ -199,7 +227,7 @@ function toolPage(tool) {
     title: `${heading} | ${t('site.toolTitleSuffix')}`,
     description,
     entry: '/src/tool-page.js',
-    path: toolUrl(tool.id),
+    path,
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
@@ -211,10 +239,10 @@ function toolPage(tool) {
       browserRequirements: 'Requires JavaScript',
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
-      inLanguage: 'en',
+      inLanguage: getLocale(),
     },
   })}
-  <body data-tool="${esc(tool.id)}">${header()}
+  <body data-tool="${esc(tool.id)}">${header(path)}
     <main id="main" tabindex="-1">
       <div class="container tool-layout">
         <div class="tool-main">
@@ -241,39 +269,27 @@ function toolPage(tool) {
           </section>
         </aside>
       </div>
-    </main>${footer()}
+    </main>${footer(path)}
   </body>
 </html>
 `;
 }
 
-writeFileSync(join(root, 'index.html'), homePage());
-
-const toolsDir = join(root, 'tools');
-rmSync(toolsDir, { recursive: true, force: true });
-let count = 0;
-for (const tool of tools.filter((x) => x.ready)) {
-  const dir = join(toolsDir, tool.id);
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, 'index.html'), toolPage(tool));
-  count++;
-}
-// 404 page (Cloudflare Pages serves 404.html for unknown addresses)
-writeFileSync(
-  join(root, '404.html'),
-  `${head({ title: `${t('notFound.title')} | tiho`, description: t('notFound.text'), entry: '/src/page.js', path: '/404', noindex: true })}
-  <body>${header()}
+// 404 page (Cloudflare serves the nearest 404.html, so /sl/404.html answers for /sl/...)
+function notFoundPage() {
+  return `${head({ title: `${t('notFound.title')} | tiho`, description: t('notFound.text'), entry: '/src/page.js', path: '/404', noindex: true })}
+  <body>${header('/')}
     <main id="main" tabindex="-1">
       <div class="container not-found">
         <h1>${esc(t('notFound.title'))}</h1>
         <p class="hero__lead">${esc(t('notFound.text'))}</p>
-        <p><a class="btn btn--primary" href="/">${esc(t('notFound.home'))}</a></p>
+        <p><a class="btn btn--primary" href="${localPath('/')}">${esc(t('notFound.home'))}</a></p>
       </div>
-    </main>${footer()}
+    </main>${footer('/')}
   </body>
 </html>
-`,
-);
+`;
+}
 
 // ---------- Text pages: privacy, terms, open-source notices
 // Strings may contain [text](url) links and {email} / {operator}; everything else is escaped.
@@ -284,7 +300,8 @@ function rich(text) {
   return esc(text)
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, label, href) => {
       const outside = /^https?:/.test(href);
-      return `<a href="${href}"${outside ? ' rel="noopener noreferrer"' : ''}>${label}</a>`;
+      const page = /^\/(privacy|terms|licenses)\/$/.test(href); // our own pages exist in every language
+      return `<a href="${page ? localPath(href) : href}"${outside ? ' rel="noopener noreferrer"' : ''}>${label}</a>`;
     })
     .replace(/\{email\}/g, email)
     .replace(/\{operator\}/g, esc(OPERATOR));
@@ -298,14 +315,14 @@ function block(item) {
 function textPage(id, content) {
   const path = `/${id}/`;
   return `${head({ title: `${t(`legal.${id}.title`)} | tiho`, description: t(`legal.${id}.metaDescription`), entry: '/src/page.js', path })}
-  <body>${header()}
+  <body>${header(path)}
     <main id="main" tabindex="-1">
       <article class="container text-page">
         <h1>${esc(t(`legal.${id}.title`))}</h1>
         <p class="hero__lead">${rich(t(`legal.${id}.lead`))}</p>
         ${content}
       </article>
-    </main>${footer()}
+    </main>${footer(path)}
   </body>
 </html>
 `;
@@ -319,7 +336,7 @@ function sectionsHtml(id) {
 
 function licensesHtml() {
   const rows = THIRD_PARTY.map(
-    (c) => `<tr><th scope="row"><a href="${esc(c.url)}" rel="noopener noreferrer">${esc(c.name)}</a></th><td>${esc(c.use)}</td><td>${esc(c.license)}</td></tr>`,
+    (c) => `<tr><th scope="row"><a href="${esc(c.url)}" rel="noopener noreferrer">${esc(c.name)}</a></th><td>${esc(tName('noticeUses', c.use))}</td><td>${esc(c.license)}</td></tr>`,
   ).join('');
   return `<div class="table-wrap"><table class="notice-table">
           <thead><tr><th scope="col">${esc(t('legal.licenses.tableName'))}</th><th scope="col">${esc(t('legal.licenses.tableUse'))}</th><th scope="col">${esc(t('legal.licenses.tableLicense'))}</th></tr></thead>
@@ -330,14 +347,45 @@ function licensesHtml() {
         <section><h2>${esc(t('legal.licenses.ownHeading'))}</h2><p>${rich(t('legal.licenses.own'))}</p></section>`;
 }
 
-for (const [id, content] of [['privacy', sectionsHtml('privacy')], ['terms', sectionsHtml('terms')], ['licenses', licensesHtml()]]) {
-  mkdirSync(join(root, id), { recursive: true });
-  writeFileSync(join(root, id, 'index.html'), textPage(id, content));
+const ready = tools.filter((tool) => tool.ready);
+
+/** Writes every page of the current language into its folder ('' for English). */
+function writeLanguage(base) {
+  const write = (path, html) => {
+    mkdirSync(join(base, path), { recursive: true });
+    writeFileSync(join(base, path, 'index.html'), html);
+  };
+  write('.', homePage());
+  writeFileSync(join(base, '404.html'), notFoundPage());
+  for (const tool of ready) write(join('tools', tool.id), toolPage(tool));
+  write('privacy', textPage('privacy', sectionsHtml('privacy')));
+  write('terms', textPage('terms', sectionsHtml('terms')));
+  write('licenses', textPage('licenses', licensesHtml()));
+}
+
+/** The installable app opens in the language it was installed from. */
+function writeManifest(code) {
+  const manifest = JSON.parse(readFileSync(join(root, 'public', 'manifest.webmanifest'), 'utf8'));
+  Object.assign(manifest, { name: `tiho: ${t('site.shortTagline')}`, description: t('site.homeDescription'), lang: code, start_url: `/${code}/` });
+  writeFileSync(join(root, 'public', `manifest-${code}.webmanifest`), JSON.stringify(manifest, null, 2));
+}
+
+// Start clean, so a language that is no longer built leaves nothing behind. All generated, not committed.
+rmSync(join(root, 'tools'), { recursive: true, force: true });
+for (const { code } of languages.filter((lang) => lang.code !== 'en')) {
+  rmSync(join(root, code), { recursive: true, force: true });
+  rmSync(join(root, 'public', `manifest-${code}.webmanifest`), { force: true });
+}
+for (const { code } of built) {
+  setLanguage(code, JSON.parse(readFileSync(join(root, 'src', 'i18n', `${code}.json`), 'utf8')));
+  writeLanguage(code === 'en' ? root : join(root, code));
+  if (code !== 'en') writeManifest(code);
 }
 if (!CONTACT_EMAIL) console.warn('Note: no contact email set (config/site.js). Privacy and terms show a placeholder. Set it before publishing.');
 
 // Sitemap and robots.txt (generated into public/, not committed)
-const urls = ['/', ...tools.filter((x) => x.ready).map((x) => toolUrl(x.id)), '/privacy/', '/terms/', '/licenses/'];
+const paths = ['/', ...ready.map((tool) => `/tools/${tool.id}/`), '/privacy/', '/terms/', '/licenses/'];
+const urls = built.flatMap((lang) => paths.map((path) => localPath(path, lang.code)));
 writeFileSync(
   join(root, 'public', 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>
@@ -349,4 +397,4 @@ ${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${BUILT}</lastmod></url
 writeFileSync(join(root, 'public', '_headers'), headersFile());
 writeFileSync(join(root, 'public', 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
-console.log(`Pages written: home + ${count} tool page(s), 404, privacy, terms, licenses, sitemap (${SITE}).`);
+console.log(`Pages written: home + ${ready.length} tool page(s), 404, privacy, terms, licenses, sitemap (${SITE}). Languages: ${built.map((lang) => lang.code).join(', ')}.`);

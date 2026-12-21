@@ -1,4 +1,4 @@
-# tiho v2 plan (draft, 2026-12-21, not yet approved)
+# tiho v2 plan (approved 2026-12-21)
 
 Goal: serve Slovene and Polish users properly, keep the data correct, add nothing nobody asked for.
 

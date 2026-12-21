@@ -1,13 +1,14 @@
 import { el } from '../../core/dom.js';
 import { mountImageBatch } from '../../core/image-batch.js';
 import { outputName } from '../../core/image-math.js';
+import { getLocale } from '../../core/i18n.js';
 import { stripMetadata } from './logic.js';
 
 const TYPES = { jpeg: ['image/jpeg', 'jpg'], png: ['image/png', 'png'], webp: ['image/webp', 'webp'] };
 
 export function mount(root, { tool, t }) {
   const k = (key, vars) => t(`tools.${tool.id}.ui.${key}`, vars);
-  const list = new Intl.ListFormat('en', { type: 'conjunction' });
+  const list = new Intl.ListFormat(getLocale(), { type: 'conjunction' });
 
   mountImageBatch(root, {
     accepts: tool.accepts,

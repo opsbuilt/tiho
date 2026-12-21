@@ -1,5 +1,5 @@
 import { el } from '../../core/dom.js';
-import { getLocale } from '../../core/i18n.js';
+import { formatPercent, getLocale } from '../../core/i18n.js';
 import { parseDecimal, formatDecimal } from '../../core/numbers.js';
 import { numberField, resultLine, calcCard } from '../../core/calc-ui.js';
 import { percentOf, whatPercent, percentChange, addPercent, subtractPercent } from './logic.js';
@@ -44,7 +44,7 @@ export function mount(root, { tool, t }) {
   const b1 = numberField(k('value'));
   const b2 = numberField(k('total'));
   const bOut = resultLine(k('percentResult'));
-  wire([b1.input, b2.input], [bOut.value], (x, y) => [[bOut.value, safe(whatPercent(x, y), (n) => `${fmt(n)}%`)]]);
+  wire([b1.input, b2.input], [bOut.value], (x, y) => [[bOut.value, safe(whatPercent(x, y), (n) => formatPercent(fmt(n)))]]);
 
   // 3. % change from a to b
   const c1 = numberField(k('from'));

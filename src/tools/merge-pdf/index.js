@@ -25,7 +25,7 @@ export function mount(root, { tool, t }) {
         return { text: t(`pdf.reasons.${count.code}`), error: true };
       }
       entry.pages = count.result;
-      return { text: `${count.result === 1 ? t('pdf.page1') : t('pdf.pages', { n: count.result })} · ${formatBytes(entry.file.size)}` };
+      return { text: `${t('pdf.pages', { n: count.result })} · ${formatBytes(entry.file.size)}` };
     },
     onChange: (entries) => {
       result.hidden = true;

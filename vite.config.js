@@ -4,20 +4,23 @@ import { createHash } from 'node:crypto';
 import { HEADERS } from './config/security-headers.js';
 import { THIRD_PARTY } from './config/third-party.js';
 import { resolve } from 'node:path';
+import { languages } from './src/i18n/languages.js';
 
 // Every generated page (see scripts/build-pages.js) is its own entry point.
 function pages() {
-  const input = { home: resolve(import.meta.dirname, 'index.html') };
-  if (existsSync(resolve(import.meta.dirname, '404.html'))) input.notFound = resolve(import.meta.dirname, '404.html');
-  for (const page of ['privacy', 'terms', 'licenses']) {
-    const file = resolve(import.meta.dirname, page, 'index.html');
-    if (existsSync(file)) input[page] = file;
-  }
-  const toolsDir = resolve(import.meta.dirname, 'tools');
-  if (existsSync(toolsDir)) {
-    for (const id of readdirSync(toolsDir)) {
-      input[id] = resolve(toolsDir, id, 'index.html');
-    }
+  const input = {};
+  for (const { code } of languages) {
+    const base = code === 'en' ? import.meta.dirname : resolve(import.meta.dirname, code);
+    const prefix = code === 'en' ? '' : `${code}-`;
+    const add = (name, ...path) => {
+      const file = resolve(base, ...path);
+      if (existsSync(file)) input[prefix + name] = file;
+    };
+    add('home', 'index.html');
+    add('notFound', '404.html');
+    for (const page of ['privacy', 'terms', 'licenses']) add(page, page, 'index.html');
+    const toolsDir = resolve(base, 'tools');
+    if (existsSync(toolsDir)) for (const id of readdirSync(toolsDir)) add(id, 'tools', id, 'index.html');
   }
   return input;
 }
@@ -55,11 +58,22 @@ function serviceWorker() {
         })
         .map((item) => '/' + item.fileName.replace(/index\.html$/, ''));
       const publicFiles = ['/favicon.svg', '/theme-init.js', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/apple-touch-icon.png'];
-      const list = [...new Set([...files, ...publicFiles])].sort();
-      const version = createHash('sha256').update(list.join('\n') + Object.values(bundle).map((i) => i.fileName).join()).digest('hex').slice(0, 12);
+      const all = [...new Set([...files, ...publicFiles])].sort();
+      // Other languages are kept apart, so nobody downloads a language they do not use.
+      const codes = languages.map((lang) => lang.code).filter((code) => code !== 'en');
+      const languageOf = (file) => codes.find((code) => file.startsWith(`/${code}/`) || file.startsWith(`/assets/use-${code}-`));
+      const list = all.filter((file) => !languageOf(file));
+      const extra = Object.fromEntries(
+        codes.map((code) => [code, all.filter((file) => languageOf(file) === code)]).filter(([, own]) => own.length),
+      );
+      // The version follows the content, not only the names: a changed text also refreshes saved pages.
+      const hash = createHash('sha256').update(Object.values(bundle).map((i) => i.fileName).join());
+      for (const file of all) hash.update(readFileSync(resolve(options.dir, '.' + file.replace(/\/$/, '/index.html'))));
+      const version = hash.digest('hex').slice(0, 12);
       const source = readFileSync(resolve(import.meta.dirname, 'src/sw-template.js'), 'utf8')
         .replace('__VERSION__', version)
-        .replace('__PRECACHE__', JSON.stringify(list, null, 2));
+        .replace('__PRECACHE__', JSON.stringify(list, null, 2))
+        .replace('__LANGUAGES__', JSON.stringify(extra, null, 2));
       writeFileSync(resolve(options.dir, 'sw.js'), source);
     },
   };

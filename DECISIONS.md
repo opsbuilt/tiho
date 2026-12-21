@@ -74,3 +74,8 @@ One line per decision: date · decision · why.
 70. 2026-12-18 · Host as a Cloudflare Worker with static assets (wrangler.jsonc), like trip-splitter, instead of Pages · same account, same GitHub app, same auto-deploy from main; address https://tiho.opsbuilt.workers.dev (no real name). Supersedes the "pages.dev" part of #67 and #69.
 71. 2026-12-21 · Site address moved from a Cloudflare variable into config/site.js · it is public and settled; one less setting to get wrong. The contact email stays a build variable. Supersedes the address part of #54 and #68.
 72. 2026-12-21 · Contact email lives in config/site.js (owner's choice) · it is public on the site anyway; no Cloudflare variables needed. Supersedes the email part of #68 and #71.
+73. 2026-12-21 · Languages live under /sl/ and /pl/ with the English tool ids (/sl/tools/merge-pdf/); English addresses unchanged · one id per tool everywhere, no lost links.
+74. 2026-12-21 · Unpublished languages are built only with --drafts, and never in a release build · main can hold draft translations without them going live. Publishing = `published: true` in src/i18n/languages.js, after domain decision + proofreading.
+75. 2026-12-21 · Each page loads only its own language; plural forms are written in the text, {n|slika|sliki|slike|slik}, and chosen by the browser's Intl.PluralRules · no library, page weight stays under 250 KB.
+76. 2026-12-21 · Offline: English is saved for everyone, another language only once someone opens it · nobody downloads a language they do not use.
+77. 2026-12-21 · Default output file names (merged.pdf, -signed...) stay English in every language for now, except images.pdf → slike.pdf · revisit if the proofreader minds.

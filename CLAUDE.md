@@ -34,9 +34,11 @@ Brand: see `BRAND.md`. Decisions log: see `DECISIONS.md`.
 - Fonts self-hosted (Bricolage Grotesque, Inter).
 
 ## Code layout
-- `src/core/`: registry.js (tool list), i18n.js (`t()`), search.js (fuzzy, pure), dom.js (`el()`, no innerHTML), files.js (file checks, pure), dropzone.js, header.js (search dialog, theme toggle), theme.js, numbers.js (parseDecimal: 12,5 / 1.234,56 / 1,234.56, pure), calc-ui.js (numberField, resultLine, calcCard), clipboard.js (copyText), download.js (downloadBlob), image-math.js (sizes, names, crop maths, pure), image-worker.js + image-client.js (OffscreenCanvas re-encode in a Web Worker, one job at a time), image-batch.js (shared multi-file image page), image-options.js, zip.js (fflate), pdf-ops.js (pdf-lib: merge, extract, split, rotate, images→PDF; runs in Node for tests), pdf-worker.js + pdf-client.js (`runPdf(op, args)`), pdf-preview.js (pdf.js thumbnails, print intent, no eval), page-grid.js (lazy thumbnails), pdf-single.js (shared one-PDF start), ordered-files.js (reorderable list), page-ranges.js ("1-3, 7" parser, pure), page-picker.js (ranges box + clickable thumbnails), pdf-compress.js + pdf-image-math.js (Compress PDF, runs in the PDF worker), heic-worker.js + heic-client.js (libheif from /vendor at runtime), suggest.js (home drop suggestions, pure), handoff.js (home → tool file hand-over, IndexedDB, read once), prefs.js (favourites + recent, tool ids only), pwa.js (service worker registration, production only)
+- `src/core/`: registry.js (tool list), i18n.js (`t()`, `localPath()`, `tName()`, formatPercent; language set per page), country.js (first guess for country lists), search.js (fuzzy, pure), dom.js (`el()`, no innerHTML), files.js (file checks, pure), dropzone.js, header.js (search dialog, theme toggle), theme.js, numbers.js (parseDecimal: 12,5 / 1.234,56 / 1,234.56, pure), calc-ui.js (numberField, resultLine, calcCard), clipboard.js (copyText), download.js (downloadBlob), image-math.js (sizes, names, crop maths, pure), image-worker.js + image-client.js (OffscreenCanvas re-encode in a Web Worker, one job at a time), image-batch.js (shared multi-file image page), image-options.js, zip.js (fflate), pdf-ops.js (pdf-lib: merge, extract, split, rotate, images→PDF; runs in Node for tests), pdf-worker.js + pdf-client.js (`runPdf(op, args)`), pdf-preview.js (pdf.js thumbnails, print intent, no eval), page-grid.js (lazy thumbnails), pdf-single.js (shared one-PDF start), ordered-files.js (reorderable list), page-ranges.js ("1-3, 7" parser, pure), page-picker.js (ranges box + clickable thumbnails), pdf-compress.js + pdf-image-math.js (Compress PDF, runs in the PDF worker), heic-worker.js + heic-client.js (libheif from /vendor at runtime), suggest.js (home drop suggestions, pure), handoff.js (home → tool file hand-over, IndexedDB, read once), prefs.js (favourites + recent, tool ids only), pwa.js (service worker registration, production only)
 - `src/tools/<id>/`: logic.js (pure rules, unit-tested) + index.js (`mount(root, { tool, t })`)
-- `src/i18n/en.json`: every UI string. `src/styles/`: tokens.css (design tokens) → base → layout → components
+- `src/i18n/en.json`, `sl.json` (draft): every UI string. `languages.js`: language list, `published` switch, plural form order. `use-<lang>.js`: loads one language per page. Plurals in text: `{n} {n|page|pages}`. A new or changed text goes into every language file (tests/translations.test.js enforces it).
+- Draft languages: `npm run dev:drafts` (http://localhost:5173/sl/), `npm run check:drafts`. Never in a release build.
+- `src/styles/`: tokens.css (design tokens) → base → layout → components
 - `src/data/`: dated data files (vat-rates.json: update when a country changes rates, bump `checked`; holidays.js: 27 EU countries, rules not dates, bump `CHECKED`)
 - `scripts/copy-vendor.js`: copies libheif unchanged to `public/vendor/` (gitignored) before dev/build
 - `src/brand/symbol.js`: the logo symbol, shared by both generators
@@ -64,7 +66,7 @@ Then `npm test`, `npm run dev`, check desktop + 375 px, commit.
 - Tools: Git 2.56.1, Node.js v26.14.0, npm 11.21.3, VS Code 1.149.0, GitHub CLI 2.108.0 (installed via winget).
 
 ## Phases
-0 Setup ✅ · 1 Plan ✅ · 2 Skeleton + brand + Word counter ✅ · 3 Tools in batches ✅ · 4 Platform ✅ · 5 Security & privacy ✅ · 6 Legal ✅ · 7 Publish ✅ (live) · 8 v2 backlog
+0 Setup ✅ · 1 Plan ✅ · 2 Skeleton + brand + Word counter ✅ · 3 Tools in batches ✅ · 4 Platform ✅ · 5 Security & privacy ✅ · 6 Legal ✅ · 7 Publish ✅ (live) · 8 v2 (docs/PLAN-v2.md, approved 2026-12-21) in progress
 
 ## Status
 Phase 0:
@@ -138,5 +140,13 @@ Phase 7 (free address first, approved 2026-12-18; Cloudflare Worker with static 
 - [ ] User: confirm Web Analytics is off in the dashboard
 - [ ] Later (cost approval): domain; then HSTS, TIHO_SITE_URL change, redirect or noindex the workers.dev address
 - [ ] Repo public? (owner decision) then secret scanning + push protection
+
+Phase 8 (v2):
+- [x] Stage 2 groundwork (2026-12-21): language addresses, plurals, switcher (header; footer on phones), hreflang, per-language manifest + offline copies, translation tests. English pages unchanged.
+- [x] Slovene draft: all texts + 92 holiday names. NOT published. Checked: 25 pages at 320 + 375 px, merge PDF and working days run, offline, 188–224 KB
+- [ ] Slovene proofread by a fluent speaker (owner names one), legal texts with extra care
+- [ ] Stage 0 (owner): trademark check, then domain → then set sl `published: true`, remove "coming later" for SL
+- [ ] Stage 1: VAT + 2027 holidays check, first week of January 2027
+- [ ] Stage 3: Polish
 
 Maintenance: VAT rates must be re-checked at least twice a year (January and July: most changes start then). Holidays: re-check every January (Slovakia 8 May + 15 Sep are suspended for 2026 only; Hungary/Bulgaria bridge days are not included).

@@ -1,25 +1,17 @@
 import { el, setStatus, clearStatus } from '../../core/dom.js';
-import { getLocale } from '../../core/i18n.js';
+import { formatPercent, getLocale } from '../../core/i18n.js';
+import { guessCountry } from '../../core/country.js';
 import { parseDecimal, formatDecimal } from '../../core/numbers.js';
 import { numberField, resultLine } from '../../core/calc-ui.js';
 import data from '../../data/vat-rates.json' with { type: 'json' };
 import { addVat, removeVat, toCents, ratesFor, isValidRate } from './logic.js';
-
-/** Picks a starting country from the browser language (e.g. sl-SI → SI), else the first in the list. */
-function guessCountry(codes) {
-  for (const tag of navigator.languages ?? [navigator.language]) {
-    const region = tag.split('-')[1]?.toUpperCase();
-    if (region && codes.includes(region)) return region;
-  }
-  return null;
-}
 
 export function mount(root, { tool, t }) {
   const k = (key, vars) => t(`tools.${tool.id}.ui.${key}`, vars);
   const locale = getLocale();
   const names = new Intl.DisplayNames([locale], { type: 'region' });
   const money = new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const fmtRate = (r) => `${formatDecimal(r, locale, 1)}%`;
+  const fmtRate = (r) => formatPercent(formatDecimal(r, locale, 1));
 
   const codes = Object.keys(data.countries).sort((a, b) => names.of(a).localeCompare(names.of(b), locale));
   let country = guessCountry(codes) ?? codes[0];

@@ -1,16 +1,16 @@
 // Option controls shared by the image tools.
 import { el } from './dom.js';
-import { t } from './i18n.js';
+import { t, formatPercent } from './i18n.js';
 
 let counter = 0;
 
 /** Quality slider 10–100 %. onChange(valueBetween0and1) */
 export function qualitySlider(initial, onChange) {
   const id = `quality-${++counter}`;
-  const value = el('span', { class: 'range-value' }, `${initial}%`);
+  const value = el('span', { class: 'range-value' }, formatPercent(initial));
   const range = el('input', { id, class: 'range', type: 'range', min: 10, max: 100, step: 5, value: initial });
   range.addEventListener('input', () => {
-    value.textContent = `${range.value}%`;
+    value.textContent = formatPercent(range.value);
     onChange(Number(range.value) / 100);
   });
   const wrap = el(

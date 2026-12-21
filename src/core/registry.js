@@ -9,6 +9,8 @@
 //   related   ids of tools shown in the "Related tools" box
 //   load      imports the tool's module, which exports mount(root, context)
 
+import { localPath } from './i18n.js';
+
 export const categories = ['pdf', 'images', 'everyday', 'european'];
 
 export const tools = [
@@ -193,7 +195,7 @@ export function getTool(id) {
 }
 
 export function toolUrl(id) {
-  return `/tools/${id}/`;
+  return localPath(`/tools/${id}/`); // in the page's language
 }
 
 export function readyTools() {

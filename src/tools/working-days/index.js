@@ -1,18 +1,11 @@
 import { el } from '../../core/dom.js';
-import { getLocale } from '../../core/i18n.js';
+import { getLocale, tName } from '../../core/i18n.js';
+import { guessCountry } from '../../core/country.js';
 import { numberField, resultLine } from '../../core/calc-ui.js';
 import { HOLIDAYS, CHECKED } from '../../data/holidays.js';
 import { countries, parseIso, toIso, toDay, countWorkingDays, addWorkingDays, MIN_YEAR, MAX_YEAR } from './logic.js';
 
 const DAY = 86400000;
-
-function guessCountry(codes) {
-  for (const tag of navigator.languages ?? [navigator.language]) {
-    const region = tag.split('-')[1]?.toUpperCase();
-    if (region && codes.includes(region)) return region;
-  }
-  return null;
-}
 
 export function mount(root, { tool, t }) {
   const k = (key, vars) => t(`tools.${tool.id}.ui.${key}`, vars);
@@ -86,7 +79,7 @@ export function mount(root, { tool, t }) {
           'li',
           {},
           el('span', { class: 'holiday-list__date' }, fmtShort(h.day)),
-          el('span', {}, h.substitute ? k('inLieu', { name: h.name }) : h.name),
+          el('span', {}, h.substitute ? k('inLieu', { name: tName('holidays', h.name) }) : tName('holidays', h.name)),
         ),
       ),
     );
@@ -94,7 +87,7 @@ export function mount(root, { tool, t }) {
 
   function update() {
     const code = country.value;
-    const partial = (HOLIDAYS[code] ?? []).filter(([, , o]) => o?.partial).map(([, name]) => name);
+    const partial = (HOLIDAYS[code] ?? []).filter(([, , o]) => o?.partial).map(([, name]) => tName('holidays', name));
     partialWrap.hidden = partial.length === 0;
     partialLabel.textContent = k('countPartial', { names: new Intl.ListFormat(locale, { type: 'conjunction' }).format(partial) });
 

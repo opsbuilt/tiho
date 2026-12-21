@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "tiho", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 5173 },
+    { "name": "tiho-drafts", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev:drafts"], "port": 5173 }
+  ]
+}

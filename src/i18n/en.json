@@ -1,6 +1,7 @@
 {
   "site": {
     "name": "tiho",
+    "shortTagline": "quiet tools",
     "tagline": "Quiet tools. Your files stay with you.",
     "lead": "Everyday tools for PDFs, images, text and European paperwork. They run on your device. Nothing is uploaded.",
     "homeTitle": "tiho: quiet tools that keep your files on your device",
@@ -309,9 +310,9 @@
         "amount": "Working days to add",
         "working": "Working days",
         "resultDate": "Date",
-        "breakdown": "{calendar} calendar days: {weekend} weekend days and {holidays} public holiday(s) on weekdays. Start and end date both count.",
-        "addNote": "{n} working days after the start date. The start date itself does not count.",
-        "subtractNote": "{n} working days before the start date.",
+        "breakdown": "{calendar} calendar {calendar|day|days}: {weekend} weekend {weekend|day|days} and {holidays} public {holidays|holiday|holidays} on weekdays. Start and end date both count.",
+        "addNote": "{n} working {n|day|days} after the start date. The start date itself does not count.",
+        "subtractNote": "{n} working {n|day|days} before the start date.",
         "zeroNote": "The start date, or the next working day if it is not one.",
         "holidaysInRange": "Public holidays on weekdays",
         "holidaysSkipped": "Public holidays skipped",
@@ -343,7 +344,7 @@
         "formatSame": "Same as original",
         "kept": "Already well compressed. Original kept.",
         "pngNote": "PNG files rarely shrink as PNG. For a much smaller file, save them as JPG or WebP.",
-        "summary": "Done. {n} image(s), {percent}% smaller in total.",
+        "summary": "Done. {n} {n|image|images}, {percent}% smaller in total.",
         "summaryNone": "Done. These images are already as small as this setting allows."
       }
     },
@@ -375,7 +376,7 @@
         "invalid": "Enter whole numbers from 1 to 20000.",
         "invalidPercent": "Enter a percentage from 1 to 500.",
         "info": "{from} → {to} px",
-        "summary": "Done. {n} image(s) resized."
+        "summary": "Done. {n} {n|image|images} resized."
       }
     },
     "convert-image": {
@@ -396,7 +397,7 @@
         "action": "Convert images",
         "to": "Convert to",
         "jpgNote": "JPG has no transparency: transparent areas become white.",
-        "summary": "Done. {n} image(s) converted to {format}."
+        "summary": "Done. {n} {n|image|images} converted to {format}."
       }
     },
     "crop-image": {
@@ -450,8 +451,8 @@
         "thumbnail": "hidden preview",
         "unsupported": "Only JPG, PNG and WebP can be cleaned here.",
         "howItWorks": "For JPG, only the metadata blocks are cut out. The picture itself is not re-saved, so quality stays exactly the same. Colour profiles are kept.",
-        "summary": "Done. {n} photo(s) checked.",
-        "summaryLocation": "Done. {n} photo(s) checked. {g} had a location in it, now removed."
+        "summary": "Done. {n} {n|photo|photos} checked.",
+        "summaryLocation": "Done. {n} {n|photo|photos} checked. {g} had a location in it, now removed."
       }
     },
     "heic-to-jpg": {
@@ -470,7 +471,7 @@
       "ui": {
         "action": "Convert to JPG",
         "privacy": "The JPG gets the picture only: location, camera details and other photo data are not copied.",
-        "summary": "Done. {n} photo(s) converted."
+        "summary": "Done. {n} {n|photo|photos} converted."
       }
     },
     "jpg-to-pdf": {
@@ -497,7 +498,7 @@
         "marginNone": "None",
         "marginSmall": "Small",
         "marginLarge": "Large",
-        "done": "Done. {n} page(s), {size}.",
+        "done": "Done. {n} {n|page|pages}, {size}.",
         "needOne": "Add at least one image.",
         "fileName": "images.pdf"
       }
@@ -516,8 +517,8 @@
       "ui": {
         "action": "Merge PDF",
         "needTwo": "Add at least two PDFs that can be read.",
-        "done": "Done. {files} files, {pages} pages, {size}.",
-        "skipped": "{n} file(s) skipped: see the list."
+        "done": "Done. {files} {files|file|files}, {pages} {pages|page|pages}, {size}.",
+        "skipped": "{n} {n|file|files} skipped: see the list."
       }
     },
     "split-pdf": {
@@ -539,8 +540,8 @@
         "outputEach": "Each page as its own PDF (ZIP)",
         "action": "Split PDF",
         "another": "Choose another PDF",
-        "doneOne": "Done. {name} has {n} page(s).",
-        "doneEach": "Done. {n} separate PDFs in one ZIP."
+        "doneOne": "Done. {name} has {n} {n|page|pages}.",
+        "doneEach": "Done. {n} separate {n|PDF|PDFs} in one ZIP."
       }
     },
     "rotate-pdf": {
@@ -565,7 +566,7 @@
         "action": "Save rotated PDF",
         "another": "Choose another PDF",
         "nothing": "Turn at least one page first.",
-        "done": "Done. {name} is ready. {n} page(s) turned.",
+        "done": "Done. {name} is ready. {n} {n|page|pages} turned.",
         "hint": "Turn single pages with the buttons under each page."
       }
     },
@@ -595,7 +596,7 @@
         "level_strong": "As small as possible",
         "level_strong_hint": "Photos look softer. Fine for reading on screen.",
         "howItWorks": "Photos and scans inside the PDF are saved smaller. Text, fonts and drawings stay exactly as they are, so text stays sharp and selectable.",
-        "done": "Done. {before} → {after} ({percent}% smaller). {n} image(s) made smaller.",
+        "done": "Done. {before} → {after} ({percent}% smaller). {n} {n|image|images} made smaller.",
         "noGainImages": "This PDF is already compact: its images are already small. No smaller version was made.",
         "noGainText": "This PDF has no photos to shrink. It is mostly text and graphics, which are already compact. No smaller version was made."
       }
@@ -674,7 +675,7 @@
         "save": "Save signed PDF",
         "nothingPlaced": "Add your signature to a page first.",
         "notCertified": "This adds a picture of your signature. It is not a certified digital signature (like a qualified e-signature).",
-        "done": "Done. {name} is saved with {n} signature(s) on {pages} page(s). Your signature was not stored anywhere."
+        "done": "Done. {name} is saved with {n} {n|signature|signatures} on {pages} {pages|page|pages}. Your signature was not stored anywhere."
       }
     }
   },
@@ -708,8 +709,7 @@
     "moveUp": "Move {name} up",
     "moveDown": "Move {name} down",
     "remove": "Remove {name}",
-    "page1": "1 page",
-    "pages": "{n} pages",
+    "pages": "{n} {n|page|pages}",
     "working": "Working…",
     "download": "Download {name}",
     "downloadAll": "Download all (ZIP)",
@@ -734,7 +734,7 @@
     "ranges": {
       "empty": "Choose at least one page.",
       "invalid": "\"{part}\" is not a page or range. Use numbers like 2 or 4-6.",
-      "outOfRange": "\"{part}\" is outside this PDF. It has {total} pages."
+      "outOfRange": "\"{part}\" is outside this PDF. It has {total} {total|page|pages}."
     }
   },
   "notFound": {

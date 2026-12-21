@@ -107,6 +107,10 @@ main {
   color: var(--color-text);
 }
 
+.footer-langs a {
+  min-width: var(--target-min);
+}
+
 /* Home */
 .hero {
   display: grid;

@@ -46,7 +46,10 @@ try {
   }
   const paths = LIVE
     ? [...(await (await fetch(`${LIVE}/sitemap.xml`)).text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname).concat('/404.html')
-    : ['/', '/404.html', '/privacy/', '/terms/', '/licenses/', ...readdirSync(join(root, 'dist', 'tools')).map((d) => `/tools/${d}/`)];
+    : readdirSync(join(root, 'dist'), { recursive: true })
+        .map((file) => `/${file.replaceAll('\\', '/')}`)
+        .filter((file) => /\/(index|404)\.html$/.test(file))
+        .map((file) => file.replace(/index\.html$/, ''));
   const problems = [];
   const outside = new Set();
   let requests = 0;
@@ -99,7 +102,7 @@ try {
             if (got[name.toLowerCase()] !== value) problems.push(`${path}: header ${name} missing or different`);
           }
         }
-        if (e.method === 'Network.responseReceived' && p.response.status >= 400 && path !== '/404.html') {
+        if (e.method === 'Network.responseReceived' && p.response.status >= 400 && !path.endsWith('/404.html')) {
           problems.push(`${path}: HTTP ${p.response.status} for ${p.response.url}`);
         }
         if (e.method === 'Network.loadingFailed' && !p.canceled) problems.push(`${path}: request failed ${urls.get(p.requestId)} ${p.errorText}`);

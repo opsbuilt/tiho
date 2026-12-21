@@ -41,7 +41,7 @@ export function mountSinglePdf(root, { accepts, chooseLabel, anotherLabel, build
     const preview = await openPreview(bytes);
     if (!preview) setStatus(status, 'success', t('pdf.previewFailed'));
     const count = counted.result;
-    info.textContent = `${file.name} · ${count === 1 ? t('pdf.page1') : t('pdf.pages', { n: count })} · ${formatBytes(file.size)}`;
+    info.textContent = `${file.name} · ${t('pdf.pages', { n: count })} · ${formatBytes(file.size)}`;
     current = build({ file, bytes, count, preview, base: file.name.replace(/\.pdf$/i, '') }, status);
     body.replaceChildren(current.element);
     dropzone.hidden = true;

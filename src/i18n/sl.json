@@ -1,0 +1,841 @@
+{
+  "site": {
+    "name": "tiho",
+    "shortTagline": "tiha orodja",
+    "tagline": "Tiha orodja. Vaše datoteke ostanejo pri vas.",
+    "lead": "Vsakdanja orodja za PDF, slike, besedilo in evropsko papirologijo. Delujejo na vaši napravi. Nič se ne naloži na splet.",
+    "homeTitle": "tiho: orodja, ki datoteke pustijo na vaši napravi",
+    "homeDescription": "Brezplačna orodja za PDF, slike, besedilo, DDV in IBAN. Vse deluje v vašem brskalniku. Brez nalaganja na splet, računov in sledenja.",
+    "toolTitleSuffix": "tiho",
+    "skipLink": "Skoči na vsebino",
+    "noscript": "To orodje potrebuje JavaScript. Deluje na vaši napravi, zato se nič nikamor ne pošlje. Vklopite JavaScript in znova naložite stran."
+  },
+  "header": {
+    "home": "tiho, začetna stran",
+    "search": "Išči orodja",
+    "shortcutWin": "Ctrl K",
+    "shortcutMac": "⌘ K",
+    "searchPlaceholder": "Išči orodja, npr. združi pdf",
+    "searchClose": "Zapri iskanje",
+    "searchNoResults": "Nobeno orodje ne ustreza. Poskusite s krajšo besedo, na primer pdf ali slika.",
+    "searchResultsLabel": "Orodja",
+    "language": "Jezik",
+    "languageLater": "pride pozneje",
+    "themeToDark": "Preklopi na temni videz",
+    "themeToLight": "Preklopi na svetli videz"
+  },
+  "footer": {
+    "line": "Brez nalaganja na splet. Brez računov. Brez piškotkov. Brez sledenja.",
+    "nav": "Noga strani",
+    "allTools": "Vsa orodja",
+    "copyright": "© 2026 tiho",
+    "privacy": "Zasebnost",
+    "terms": "Pogoji uporabe",
+    "licenses": "Obvestila o odprti kodi"
+  },
+  "home": {
+    "categoriesHeading": "Vsa orodja",
+    "comingSoon": "Kmalu",
+    "dropTitle": "Spustite datoteko in poglejte, kaj lahko naredite z njo",
+    "dropHint": "PDF, fotografije, HEIC, besedilo. Datoteka ostane na vaši napravi.",
+    "dropFor": "Za: {name}",
+    "dropMany": "{n} {n|datoteka|datoteki|datoteke|datotek}",
+    "dropNote": "Izberite orodje, v katerem se takoj odpre: {names}. Prenos poteka samo znotraj tega brskalnika.",
+    "dropNone": "Za {name} tukaj še ni orodja. Tiho podpira datoteke PDF, JPG, PNG, WebP, HEIC in besedilne datoteke.",
+    "dropMixed": "Nobeno orodje ne sprejme vseh teh vrst datotek hkrati. Spustite datoteke ene vrste, na primer samo PDF.",
+    "favourites": "Vaša priljubljena orodja",
+    "recent": "Nazadnje uporabljeno",
+    "clearRecent": "Počisti seznam"
+  },
+  "categories": {
+    "pdf": "PDF",
+    "images": "Slike",
+    "everyday": "Vsakdanje",
+    "european": "Evropsko"
+  },
+  "tool": {
+    "privacyPill": "Ostane na vaši napravi",
+    "relatedHeading": "Sorodna orodja",
+    "relatedNone": "Več orodij je na poti.",
+    "verifyHeading": "Kako naj to vem?",
+    "verifyIntro": "Preverite sami. Traja minuto.",
+    "verifySteps": [
+      "Pritisnite F12 (na Macu: Cmd Option I), da odprete orodja za razvijalce.",
+      "Odprite zavihek Network (Omrežje) in počistite seznam.",
+      "Uporabite to orodje z datoteko ali besedilom.",
+      "Poglejte seznam: nobena zahteva ne vsebuje vaših podatkov. Nič se ni naložilo na splet."
+    ],
+    "verifyOffline": "Lahko pa najprej izklopite internet. Orodje bo še vedno delovalo.",
+    "favOff": "Dodaj med priljubljene",
+    "favOn": "Med priljubljenimi"
+  },
+  "files": {
+    "choose": "Izberi datoteke",
+    "chooseOne": "Izberi datoteko",
+    "dropHere": "Spustite datoteke sem",
+    "dropHereOne": "Spustite datoteko sem",
+    "maxSize": "Največ {size}",
+    "errorTooLarge": "Datoteka {name} je večja od {size}. Izberite manjšo datoteko.",
+    "errorWrongType": "Datoteke {name} tukaj ni mogoče odpreti. Izberite datoteko vrste {types}.",
+    "errorTooMany": "Izberite eno datoteko naenkrat.",
+    "errorRead": "Datoteke {name} ni bilo mogoče prebrati. Poskusite jo znova shraniti in jo nato izberite tukaj."
+  },
+  "tools": {
+    "word-counter": {
+      "name": "Štetje besed",
+      "title": "Štetje besed in znakov",
+      "description": "Preštejte besede, znake, povedi in čas branja med tipkanjem.",
+      "metaDescription": "Brezplačen števec besed in znakov. Prešteje besede, znake s presledki in brez njih, povedi, odstavke in čas branja. Besedilo ostane na vaši napravi.",
+      "keywords": ["besede", "znaki", "črke", "štetje", "števec", "besedilo", "dolžina", "čas branja", "esej", "število znakov"],
+      "ui": {
+        "textLabel": "Vaše besedilo",
+        "textPlaceholder": "Sem vpišite ali prilepite besedilo.",
+        "openFile": "Ali odprite besedilno datoteko",
+        "fileTypes": ".txt ali .md",
+        "clear": "Počisti besedilo",
+        "loaded": "Končano. Datoteka {name} je odprta.",
+        "cleared": "Besedilo je počiščeno.",
+        "words": "Besede",
+        "characters": "Znaki",
+        "charactersNoSpaces": "Znaki brez presledkov",
+        "sentences": "Povedi",
+        "paragraphs": "Odstavki",
+        "readingTime": "Čas branja",
+        "speakingTime": "Čas govora",
+        "underOneMinute": "< 1 min",
+        "minutes": "{n} min",
+        "statsHeading": "Rezultati štetja"
+      }
+    },
+    "percentage-calculator": {
+      "name": "Kalkulator odstotkov",
+      "description": "Izračunajte odstotke, povišanja in popuste.",
+      "keywords": ["odstotek", "odstotki", "procent", "procenti", "popust", "povišanje", "znižanje", "%"],
+      "title": "Kalkulator odstotkov",
+      "metaDescription": "Brezplačen kalkulator odstotkov: X % od Y, kolikšen odstotek je eno število od drugega, sprememba v odstotkih, prištevanje in odštevanje odstotka.",
+      "ui": {
+        "percentOfTitle": "Koliko je X % od Y?",
+        "whatPercentTitle": "Kolikšen odstotek od Y je X?",
+        "changeTitle": "Sprememba v odstotkih",
+        "addSubtractTitle": "Prištej ali odštej odstotek",
+        "percent": "Odstotek",
+        "of": "Od",
+        "result": "Rezultat",
+        "value": "Vrednost",
+        "total": "Celota",
+        "percentResult": "Odstotek",
+        "from": "Od",
+        "to": "Do",
+        "change": "Sprememba",
+        "increase": "Povečanje za {n} %",
+        "decrease": "Zmanjšanje za {n} %",
+        "noChange": "Brez spremembe",
+        "amount": "Znesek",
+        "plus": "Plus",
+        "minus": "Minus",
+        "notANumber": "Vpišite samo število, na primer 12,5",
+        "undefined": "Z 0 ni mogoče"
+      }
+    },
+    "password-generator": {
+      "name": "Generator gesel",
+      "description": "Ustvarite močna, naključna gesla.",
+      "keywords": ["geslo", "gesla", "naključno", "varno", "ustvari", "generator"],
+      "title": "Generator gesel",
+      "metaDescription": "Brezplačen generator gesel. Močna naključna gesla, narejena z varnim naključnim generatorjem vašega brskalnika. Nikoli shranjena ali poslana.",
+      "ui": {
+        "output": "Vaše geslo",
+        "copy": "Kopiraj",
+        "copied": "Kopirano.",
+        "copyFailed": "Kopiranje ni uspelo. Označite geslo in ga kopirajte sami.",
+        "regenerate": "Novo geslo",
+        "length": "Dolžina",
+        "lengthValue": "{n} {n|znak|znaka|znaki|znakov}",
+        "options": "Uporabljeni znaki",
+        "lower": "Male črke (a–z)",
+        "upper": "Velike črke (A–Z)",
+        "digits": "Številke (0–9)",
+        "symbols": "Simboli (!@#…)",
+        "avoidSimilar": "Brez podobnih znakov (O in 0, l in 1)",
+        "needOne": "Izberite vsaj eno vrsto znakov.",
+        "strength": "Moč",
+        "weak": "Šibko",
+        "fair": "Srednje",
+        "strong": "Močno",
+        "veryStrong": "Zelo močno",
+        "bits": "{label} · približno {n} {n|bit|bita|biti|bitov}",
+        "note": "Narejeno z varnim naključnim generatorjem vašega brskalnika. Ni shranjeno in ni poslano."
+      }
+    },
+    "qr-code": {
+      "name": "Generator kod QR",
+      "description": "Spremenite povezavo ali besedilo v kodo QR.",
+      "keywords": ["qr", "koda", "qr koda", "črtna koda", "povezava", "url", "wifi"],
+      "title": "Generator kod QR",
+      "metaDescription": "Brezplačen generator kod QR. Spremenite povezavo ali besedilo v kodo QR in jo prenesite kot PNG ali SVG. Nastane na vaši napravi, brez registracije.",
+      "ui": {
+        "textLabel": "Besedilo ali povezava",
+        "placeholder": "https://example.com",
+        "size": "Velikost PNG",
+        "downloadPng": "Prenesi PNG",
+        "downloadSvg": "Prenesi SVG",
+        "empty": "Vpišite besedilo in prikazala se bo koda QR.",
+        "tooLong": "To je predolgo za kodo QR. Skrajšajte na približno 2.000 znakov.",
+        "preview": "Koda QR za vaše besedilo",
+        "ready": "Končano. Preizkusite jo s kamero telefona.",
+        "downloaded": "Končano. Datoteka {name} je shranjena."
+      }
+    },
+    "iban-validator": {
+      "name": "Preverjanje IBAN",
+      "description": "Preverite in oblikujte IBAN.",
+      "keywords": ["iban", "banka", "račun", "trr", "številka", "preveri", "sepa"],
+      "title": "Preverjanje in oblikovanje IBAN",
+      "metaDescription": "Brezplačno preverjanje IBAN. Preveri kontrolni števki in dolžino za vse države z IBAN ter ga oblikuje za branje ali lepljenje. Deluje na vaši napravi.",
+      "ui": {
+        "label": "IBAN",
+        "placeholder": "SI56 2633 0001 2039 086",
+        "valid": "IBAN je veljaven.",
+        "country": "Država",
+        "formatted": "Oblikovano",
+        "electronic": "Elektronska oblika",
+        "checkDigits": "Kontrolni števki",
+        "bban": "Del z računom (BBAN)",
+        "copy": "Kopiraj oblikovano",
+        "copyElectronic": "Kopiraj brez presledkov",
+        "copied": "Kopirano.",
+        "copyFailed": "Kopiranje ni uspelo. Označite besedilo in ga kopirajte sami.",
+        "noCountry": "IBAN se začne z dvočrkovno kodo države, na primer SI ali DE.",
+        "unknownCountry": "{code} ni država, ki uporablja IBAN. Preverite prvi dve črki.",
+        "badChars": "IBAN vsebuje samo črke in številke. Odstranite: {chars}",
+        "tooShort": "Prekratko. Dolžina IBAN za državo {country}: {expected} {expected|znak|znaka|znaki|znakov}. Vpisano: {actual}.",
+        "tooLong": "Predolgo. Dolžina IBAN za državo {country}: {expected} {expected|znak|znaka|znaki|znakov}. Vpisano: {actual}.",
+        "checksum": "Kontrolni števki se ne ujemata. Poiščite tipkarsko napako ali zamenjana znaka.",
+        "note": "Veljaven IBAN pomeni, da je številka pravilno sestavljena. Ne dokazuje, da račun obstaja."
+      }
+    },
+    "vat-calculator": {
+      "name": "Kalkulator DDV za EU",
+      "description": "Prištejte ali odštejte DDV za katero koli državo EU.",
+      "keywords": ["ddv", "davek", "vat", "mwst", "iva", "neto", "bruto", "osnova"],
+      "title": "Kalkulator DDV za EU",
+      "metaDescription": "Brezplačen kalkulator DDV. Prištejte ali odštejte DDV po veljavnih splošnih in nižjih stopnjah za vseh 27 držav EU. Deluje na vaši napravi.",
+      "ui": {
+        "country": "Država",
+        "rate": "Stopnja DDV",
+        "customRate": "Druga stopnja",
+        "modeLegend": "Znesek je",
+        "modeNet": "Brez DDV (neto)",
+        "modeGross": "Z DDV (bruto)",
+        "amount": "Znesek",
+        "net": "Neto",
+        "vat": "DDV",
+        "gross": "Bruto",
+        "standard": "splošna",
+        "reduced": "nižja",
+        "ratesAsOf": "Stopnje preverjene: {date}. Regionalne in začasne posebne stopnje niso vključene. Kadar je pomembno, preverite pri davčnem uradu.",
+        "notANumber": "Vpišite samo število, na primer 120,50",
+        "rateInvalid": "Vpišite stopnjo od 0 do 100."
+      }
+    },
+    "working-days": {
+      "name": "Kalkulator delovnih dni",
+      "description": "Preštejte delovne dni med datumoma, z upoštevanjem praznikov.",
+      "keywords": ["delovni dnevi", "delovniki", "prazniki", "dela prosti dnevi", "datum", "rok"],
+      "title": "Kalkulator delovnih dni",
+      "metaDescription": "Brezplačen kalkulator delovnih dni za vseh 27 držav EU. Preštejte delovne dni med datumoma ali jih prištejte datumu, z državnimi prazniki.",
+      "ui": {
+        "country": "Država",
+        "mode": "Kaj potrebujete?",
+        "modeBetween": "Preštej dni med datumoma",
+        "modeAdd": "Prištej delovne dni datumu",
+        "start": "Začetni datum",
+        "end": "Končni datum",
+        "amount": "Število delovnih dni",
+        "working": "Delovni dnevi",
+        "resultDate": "Datum",
+        "breakdown": "Koledarski dnevi: {calendar}. Od tega dnevi ob koncih tedna: {weekend}, prazniki med tednom: {holidays}. Začetni in končni datum sta všteta.",
+        "addNote": "{n} {n|delovni dan|delovna dneva|delovne dni|delovnih dni} po začetnem datumu. Začetni datum ni vštet.",
+        "subtractNote": "{n} {n|delovni dan|delovna dneva|delovne dni|delovnih dni} pred začetnim datumom.",
+        "zeroNote": "Začetni datum ali prvi naslednji delovni dan, če to ni delovni dan.",
+        "holidaysInRange": "Prazniki med tednom",
+        "holidaysSkipped": "Preskočeni prazniki",
+        "inLieu": "{name} (nadomestni prosti dan)",
+        "countPartial": "Med proste dni štej tudi: {names} (niso prosti za vse)",
+        "badDate": "Vpišite datum med {min} in {max}.",
+        "badAmount": "Vpišite celo število, na primer 10 ali -5.",
+        "scope": "Sobote in nedelje štejejo kot konec tedna. Upoštevani so samo prazniki, ki veljajo v vsej državi: regionalni prazniki (na primer v Nemčiji, Španiji ali Avstriji) in prosti dnevi podjetij niso vključeni. Podatki o praznikih preverjeni: {date}."
+      }
+    },
+    "compress-image": {
+      "name": "Stisni sliko",
+      "description": "Zmanjšajte fotografije brez vidne izgube.",
+      "keywords": ["stisni", "stiskanje", "slika", "fotografija", "jpg", "png", "webp", "manjša", "zmanjšaj velikost"],
+      "title": "Stisni sliko",
+      "metaDescription": "Brezplačno stiskanje slik JPG, PNG in WebP. Zmanjšajte fotografije na svoji napravi: nič se ne naloži na splet.",
+      "ui": {
+        "action": "Stisni slike",
+        "format": "Shrani kot",
+        "formatSame": "Enako kot izvirnik",
+        "kept": "Že dobro stisnjeno. Izvirnik je ohranjen.",
+        "pngNote": "Datoteke PNG se kot PNG redko zmanjšajo. Za veliko manjšo datoteko jih shranite kot JPG ali WebP.",
+        "summary": "Končano. {n} {n|slika|sliki|slike|slik}, skupaj {percent} % manj.",
+        "summaryNone": "Končano. Te slike so že tako majhne, kot dopušča ta nastavitev."
+      }
+    },
+    "resize-image": {
+      "name": "Spremeni velikost slike",
+      "description": "Spremenite širino in višino slike.",
+      "keywords": ["velikost", "spremeni velikost", "slika", "fotografija", "povečaj", "pomanjšaj", "mere", "piksli"],
+      "title": "Spremeni velikost slike",
+      "metaDescription": "Brezplačno spreminjanje velikosti slik. Določite širino in višino v pikslih ali odstotkih za JPG, PNG in WebP, na svoji napravi.",
+      "ui": {
+        "action": "Spremeni velikost",
+        "modeLegend": "Spremeni v",
+        "modePixels": "Pikslih",
+        "modePercent": "Odstotkih",
+        "width": "Širina",
+        "height": "Višina",
+        "percent": "Velikost",
+        "auto": "samodejno",
+        "keepRatio": "Ohrani razmerje",
+        "pixelsHint": "Pustite eno polje prazno, da se razmerje ohrani. Če izpolnite obe, se slika prilagodi znotraj teh mer.",
+        "needSize": "Vpišite širino, višino ali oboje.",
+        "invalid": "Vpišite cela števila od 1 do 20000.",
+        "invalidPercent": "Vpišite odstotek od 1 do 500.",
+        "info": "{from} → {to} px",
+        "summary": "Končano. Velikost spremenjena: {n} {n|slika|sliki|slike|slik}."
+      }
+    },
+    "convert-image": {
+      "name": "Pretvori sliko",
+      "description": "Pretvarjajte med PNG, JPG in WebP.",
+      "keywords": ["pretvori", "pretvorba", "png", "jpg", "jpeg", "webp", "oblika", "slika"],
+      "title": "Pretvori sliko",
+      "metaDescription": "Brezplačna pretvorba slik med PNG, JPG in WebP. Pretvorba poteka na vaši napravi, nič se ne naloži na splet.",
+      "ui": {
+        "action": "Pretvori slike",
+        "to": "Pretvori v",
+        "jpgNote": "JPG ne pozna prosojnosti: prosojna območja postanejo bela.",
+        "summary": "Končano. Pretvorjeno v {format}: {n} {n|slika|sliki|slike|slik}."
+      }
+    },
+    "crop-image": {
+      "name": "Obreži sliko",
+      "description": "Izrežite del slike, ki ga potrebujete.",
+      "keywords": ["obreži", "obrezovanje", "izreži", "slika", "fotografija"],
+      "title": "Obreži sliko",
+      "metaDescription": "Brezplačno obrezovanje slik. Izrežite del fotografije, ki ga potrebujete, z razmerji 1 : 1, 4 : 3 in 16 : 9. Deluje na vaši napravi.",
+      "ui": {
+        "choose": "Izberite sliko za obrezovanje",
+        "ratio": "Razmerje",
+        "free": "Prosto",
+        "original": "Izvirno",
+        "action": "Obreži in prenesi",
+        "another": "Izberi drugo sliko",
+        "sizeLabel": "Velikost izreza",
+        "size": "{w} × {h} px",
+        "areaLabel": "Območje izreza. Premaknite ga z vlečenjem ali s puščičnimi tipkami. S Shift in puščicami spremenite velikost.",
+        "handle": "Spremeni velikost iz tega kota",
+        "done": "Končano. Datoteka {name} je shranjena ({w} × {h} px)."
+      }
+    },
+    "remove-metadata": {
+      "name": "Odstrani metapodatke fotografij",
+      "description": "Iz fotografij odstranite lokacijo in podatke o fotoaparatu.",
+      "keywords": ["exif", "gps", "lokacija", "metapodatki", "zasebnost", "fotografija", "odstrani"],
+      "title": "Odstrani metapodatke fotografij",
+      "metaDescription": "Iz fotografij odstranite EXIF, lokacijo GPS in podatke o fotoaparatu. Kakovost JPG ostane povsem enaka. Deluje na vaši napravi.",
+      "ui": {
+        "action": "Odstrani metapodatke",
+        "found": "Odstranjeno: {items}",
+        "nothingFound": "Metapodatkov ni. Datoteka je nespremenjena.",
+        "location": "lokacija",
+        "camera": "podatki o fotoaparatu",
+        "dates": "datumi",
+        "other": "drugi podatki",
+        "thumbnail": "skrita sličica",
+        "unsupported": "Tukaj je mogoče očistiti samo JPG, PNG in WebP.",
+        "howItWorks": "Pri JPG se izrežejo samo deli z metapodatki. Slika se ne shrani znova, zato kakovost ostane povsem enaka. Barvni profili se ohranijo.",
+        "summary": "Končano. Pregledano: {n} {n|fotografija|fotografiji|fotografije|fotografij}.",
+        "summaryLocation": "Končano. Pregledano: {n} {n|fotografija|fotografiji|fotografije|fotografij}. Z lokacijo, ki je zdaj odstranjena: {g}."
+      }
+    },
+    "heic-to-jpg": {
+      "name": "HEIC v JPG",
+      "description": "Pretvorite fotografije z iPhona v JPG.",
+      "keywords": ["heic", "heif", "iphone", "jpg", "pretvori", "fotografija"],
+      "title": "HEIC v JPG",
+      "metaDescription": "Brezplačna pretvorba HEIC v JPG za fotografije z iPhona. Pretvorite eno ali več datotek v brskalniku. Nič se ne naloži na splet, lokacija se izpusti.",
+      "ui": {
+        "action": "Pretvori v JPG",
+        "privacy": "V JPG se prenese samo slika: lokacija, podatki o fotoaparatu in drugi podatki fotografije se ne kopirajo.",
+        "summary": "Končano. Pretvorjeno: {n} {n|fotografija|fotografiji|fotografije|fotografij}."
+      }
+    },
+    "jpg-to-pdf": {
+      "name": "JPG v PDF",
+      "description": "Združite slike v en PDF.",
+      "keywords": ["jpg", "jpeg", "png", "slika", "pdf", "pretvori", "sken", "skeniranje"],
+      "title": "JPG v PDF",
+      "metaDescription": "Brezplačna pretvorba JPG v PDF. Fotografije in skene (JPG, PNG, WebP) združite v en PDF s stranmi A4, Letter ali v velikosti slike.",
+      "ui": {
+        "action": "Ustvari PDF",
+        "pageSize": "Velikost strani",
+        "sizeFit": "Enako kot slika",
+        "sizeA4": "A4",
+        "sizeLetter": "Letter",
+        "margin": "Rob",
+        "marginNone": "Brez",
+        "marginSmall": "Majhen",
+        "marginLarge": "Velik",
+        "done": "Končano. {n} {n|stran|strani|strani|strani}, {size}.",
+        "needOne": "Dodajte vsaj eno sliko.",
+        "fileName": "slike.pdf"
+      }
+    },
+    "merge-pdf": {
+      "name": "Združi PDF",
+      "description": "Združite več datotek PDF v eno.",
+      "keywords": ["združi", "združevanje", "spoji", "pdf"],
+      "title": "Združi PDF",
+      "metaDescription": "Brezplačno združevanje PDF. Združite več datotek PDF v eno in izberite vrstni red. Deluje na vaši napravi: datoteke se ne naložijo na splet.",
+      "ui": {
+        "action": "Združi PDF",
+        "needTwo": "Dodajte vsaj dve berljivi datoteki PDF.",
+        "done": "Končano. {files} {files|datoteka|datoteki|datoteke|datotek}, {pages} {pages|stran|strani|strani|strani}, {size}.",
+        "skipped": "Preskočeno: {n} {n|datoteka|datoteki|datoteke|datotek}, glejte seznam."
+      }
+    },
+    "split-pdf": {
+      "name": "Razdeli PDF",
+      "description": "Razdelite PDF ali izberite strani, ki jih potrebujete.",
+      "keywords": ["razdeli", "izvleci", "strani", "loči", "pdf"],
+      "title": "Razdeli PDF",
+      "metaDescription": "Brezplačno razdeljevanje PDF. Izberite strani s klikom ali vpišite obsege, kot je 1-3, 7, in jih shranite kot en PDF ali kot ločene datoteke.",
+      "ui": {
+        "choose": "Izberite PDF za razdelitev",
+        "outputLegend": "Shrani kot",
+        "outputOne": "En PDF s temi stranmi",
+        "outputEach": "Vsaka stran kot svoj PDF (ZIP)",
+        "action": "Razdeli PDF",
+        "another": "Izberi drug PDF",
+        "doneOne": "Končano. {name} ima {n} {n|stran|strani|strani|strani}.",
+        "doneEach": "Končano. {n} {n|ločen PDF|ločena PDF-ja|ločeni PDF-ji|ločenih PDF-jev} v eni datoteki ZIP."
+      }
+    },
+    "rotate-pdf": {
+      "name": "Zavrti PDF",
+      "description": "Obrnite strani PDF v pravo smer.",
+      "keywords": ["zavrti", "obrni", "usmerjenost", "pdf", "strani"],
+      "title": "Zavrti PDF",
+      "metaDescription": "Brezplačno vrtenje PDF. Vse ali posamezne strani obrnite v pravo smer, s predogledom strani. Deluje na vaši napravi.",
+      "ui": {
+        "choose": "Izberite PDF za vrtenje",
+        "allLeft": "Vse v levo",
+        "allRight": "Vse v desno",
+        "reset": "Razveljavi vse",
+        "left": "Zavrti stran {n} v levo",
+        "right": "Zavrti stran {n} v desno",
+        "action": "Shrani zavrteni PDF",
+        "another": "Izberi drug PDF",
+        "nothing": "Najprej zavrtite vsaj eno stran.",
+        "done": "Končano. Datoteka {name} je pripravljena. Zavrteno: {n} {n|stran|strani|strani|strani}.",
+        "hint": "Posamezne strani zavrtite z gumboma pod vsako stranjo."
+      }
+    },
+    "compress-pdf": {
+      "name": "Stisni PDF",
+      "description": "Zmanjšajte datoteko PDF.",
+      "keywords": ["stisni", "stiskanje", "zmanjšaj", "manjši", "velikost", "pdf"],
+      "title": "Stisni PDF",
+      "metaDescription": "Brezplačno stiskanje PDF. Zmanjšajte skenirane PDF in PDF s fotografijami, besedilo pa ostane ostro in označljivo. Nič se ne naloži na splet.",
+      "ui": {
+        "choose": "Izberite PDF za stiskanje",
+        "another": "Izberi drug PDF",
+        "action": "Stisni PDF",
+        "working": "Stiskanje… Velike datoteke lahko trajajo minuto.",
+        "level": "Koliko manjši?",
+        "level_light": "Malo",
+        "level_light_hint": "Najboljša kakovost. Primerno za tiskanje.",
+        "level_recommended": "Priporočeno",
+        "level_recommended_hint": "Dobro razmerje za e-pošto in oddajo na spletu.",
+        "level_strong": "Čim manjši",
+        "level_strong_hint": "Fotografije so mehkejše. Dovolj dobro za branje na zaslonu.",
+        "howItWorks": "Fotografije in skeni v PDF se shranijo manjši. Besedilo, pisave in risbe ostanejo točno takšni, kot so, zato je besedilo ostro in označljivo.",
+        "done": "Končano. {before} → {after} ({percent} % manj). Zmanjšano: {n} {n|slika|sliki|slike|slik}.",
+        "noGainImages": "Ta PDF je že stisnjen: slike v njem so že majhne. Manjša različica ni bila ustvarjena.",
+        "noGainText": "V tem PDF ni fotografij, ki bi jih bilo mogoče zmanjšati. Vsebuje večinoma besedilo in grafiko, ki sta že stisnjena. Manjša različica ni bila ustvarjena."
+      }
+    },
+    "pdf-to-jpg": {
+      "name": "PDF v JPG",
+      "description": "Shranite strani PDF kot slike.",
+      "keywords": ["pdf", "jpg", "slika", "pretvori", "strani", "png"],
+      "title": "PDF v JPG",
+      "metaDescription": "Brezplačna pretvorba PDF v JPG. Vse ali izbrane strani shranite kot slike JPG ali PNG v želeni ločljivosti. Nič se ne naloži na splet.",
+      "ui": {
+        "choose": "Izberite PDF",
+        "another": "Izberi drug PDF",
+        "action": "Shrani kot slike",
+        "format": "Vrsta slike",
+        "resolution": "Ločljivost",
+        "dpi72": "Zaslon (72 dpi)",
+        "dpi150": "Običajno (150 dpi)",
+        "dpi300": "Tisk (300 dpi)",
+        "progress": "Stran {i} od {n}…",
+        "doneOne": "Končano. Datoteka {name} je shranjena.",
+        "doneMany": "Končano. {n} {n|slika|sliki|slike|slik} v eni datoteki ZIP.",
+        "limited": "Nekatere strani so bile zelo velike, zato so shranjene v nižji ločljivosti.",
+        "noPreview": "Tega PDF v tem brskalniku ni mogoče izrisati. Poskusite z drugim brskalnikom."
+      }
+    },
+    "sign-pdf": {
+      "name": "Podpiši PDF",
+      "description": "Narišite ali vpišite podpis in ga postavite na stran.",
+      "keywords": ["podpiši", "podpis", "pdf", "izpolni", "pogodba"],
+      "title": "Podpiši PDF",
+      "metaDescription": "Brezplačno podpisovanje PDF. Podpis narišite, vpišite ali dodajte kot sliko in ga postavite na stran. Dokument in podpis ostaneta na vaši napravi.",
+      "ui": {
+        "choose": "Izberite PDF za podpis",
+        "another": "Izberi drug PDF",
+        "noPreview": "Tega PDF v tem brskalniku ni mogoče prikazati. Poskusite z drugim brskalnikom.",
+        "step1": "1. Vaš podpis",
+        "step2": "2. Postavite ga na stran",
+        "method": "Kako želite podpisati?",
+        "method_draw": "Riši",
+        "method_type": "Vpiši",
+        "method_upload": "Dodaj sliko",
+        "drawHint": "Podpišite se z miško, prstom ali pisalom.",
+        "clear": "Počisti",
+        "typeLabel": "Vaše ime",
+        "uploadHint": "Fotografija ali sken podpisa na belem papirju. Belina se odstrani.",
+        "uploadButton": "Izberi sliko",
+        "ink": "Barva",
+        "ink_black": "Črna",
+        "ink_blue": "Modra",
+        "use": "Uporabi ta podpis",
+        "empty_draw": "Najprej narišite svoj podpis.",
+        "empty_type": "Najprej vpišite svoje ime.",
+        "empty_upload": "Najprej izberite sliko svojega podpisa.",
+        "placeHint": "Podpis premaknete z vlečenjem, velikost spremenite z vlečenjem kota. S tipkovnico: puščice premikajo, Shift + puščice spremenijo velikost, Delete odstrani.",
+        "prev": "Prejšnja stran",
+        "next": "Naslednja stran",
+        "pageOf": "Stran {n} od {total}",
+        "addHere": "Dodaj podpis na to stran",
+        "change": "Spremeni podpis",
+        "remove": "Odstrani ta podpis",
+        "boxLabel": "Podpis na strani {n}",
+        "save": "Shrani podpisani PDF",
+        "nothingPlaced": "Najprej dodajte podpis na stran.",
+        "notCertified": "To doda sliko vašega podpisa. Ni potrjen digitalni podpis (kot je kvalificirani elektronski podpis).",
+        "done": "Končano. Datoteka {name} je shranjena. Dodano: {n} {n|podpis|podpisa|podpisi|podpisov} na {pages} {pages|strani|straneh|straneh|straneh}. Vaš podpis ni bil nikjer shranjen."
+      }
+    }
+  },
+  "images": {
+    "listLabel": "Izbrane slike",
+    "remove": "Odstrani {name}",
+    "clear": "Počisti seznam",
+    "download": "Prenesi",
+    "downloadName": "Prenesi {name}",
+    "downloadAll": "Prenesi vse (ZIP)",
+    "working": "Obdelava slike {done} od {total}…",
+    "busy": "Obdelava…",
+    "maxFiles": "Največje število slik naenkrat: {n}. Ostale niso bile dodane.",
+    "noneDone": "Nobene slike ni bilo mogoče obdelati. Glejte opombe na seznamu.",
+    "someFailed": "Neuspešno: {n} {n|slika|sliki|slike|slik}, glejte seznam.",
+    "smaller": "{n} % manj",
+    "larger": "{n} % več",
+    "sameSize": "enaka velikost",
+    "quality": "Kakovost",
+    "qualityHint": "Nižja = manjša datoteka. Pri 70–80 % večina ljudi ne opazi razlike.",
+    "reasons": {
+      "unreadable": "Te slike ni mogoče prebrati. Morda je poškodovana ali v obliki, ki je ta brskalnik ne odpre.",
+      "tooManyPixels": "Preveč pikslov za to napravo. Najprej jo pomanjšajte.",
+      "formatUnsupported": "Ta brskalnik ne more shraniti v tej obliki. Izberite JPG ali PNG.",
+      "failed": "Nekaj je šlo narobe. Poskusite znova ali uporabite drug brskalnik.",
+      "notSupported": "Ta vrsta datoteke tukaj ni podprta."
+    }
+  },
+  "pdf": {
+    "listLabel": "Izbrane datoteke po vrstnem redu",
+    "moveUp": "Premakni {name} navzgor",
+    "moveDown": "Premakni {name} navzdol",
+    "remove": "Odstrani {name}",
+    "pages": "{n} {n|stran|strani|strani|strani}",
+    "working": "Obdelava…",
+    "download": "Prenesi {name}",
+    "downloadAll": "Prenesi vse (ZIP)",
+    "maxFiles": "Največje število datotek naenkrat: {n}. Ostale niso bile dodane.",
+    "stillReading": "Datoteke se še berejo. Poskusite znova čez trenutek.",
+    "loadingPages": "Nalaganje strani…",
+    "pageLabel": "Stran {n}",
+    "previewFailed": "Predogled za to datoteko ni na voljo, orodje pa vseeno deluje.",
+    "reasons": {
+      "encrypted": "Ta PDF je zaščiten z geslom. Odstranite geslo v svojem programu za PDF in poskusite znova.",
+      "unreadable": "Tega PDF ni mogoče prebrati. Morda je poškodovan ali ni pravi PDF.",
+      "failed": "Nekaj je šlo narobe. Poskusite znova ali uporabite drug brskalnik.",
+      "tooManyPixels": "Ta slika ima preveč pikslov za to napravo. Najprej jo pomanjšajte.",
+      "formatUnsupported": "Ta brskalnik te slike ne more pripraviti. Najprej jo pretvorite v JPG."
+    },
+    "rangesLabel": "Strani",
+    "rangesHint": "Kliknite strani spodaj ali vpišite obsege, na primer 1-3, 7, 10-",
+    "all": "Izberi vse",
+    "none": "Počisti izbiro",
+    "selected": "Izbrane strani: {n} od {total}",
+    "pageToggle": "Stran {n}",
+    "ranges": {
+      "empty": "Izberite vsaj eno stran.",
+      "invalid": "»{part}« ni stran ali obseg. Uporabite številke, na primer 2 ali 4-6.",
+      "outOfRange": "»{part}« je zunaj tega PDF, ki ima {total} {total|stran|strani|strani|strani}."
+    }
+  },
+  "notFound": {
+    "title": "Strani ni mogoče najti",
+    "text": "Ta stran ne obstaja ali pa je bila premaknjena. Poiščite orodje zgoraj ali pojdite na začetno stran.",
+    "home": "Na vsa orodja"
+  },
+  "legal": {
+    "updated": "Zadnja sprememba: {date}",
+    "emailPending": "kontaktni naslov, ki bo na tej strani objavljen pred zagonom",
+    "contents": "Na tej strani",
+    "privacy": {
+      "title": "Zasebnost",
+      "metaDescription": "Kako tiho ravna z vašimi podatki: datoteke in besedilo nikoli ne zapustijo vaše naprave. Brez piškotkov, analitike in računov.",
+      "lead": "Vaše datoteke in vse, kar vpišete, ostane na vaši napravi. tiho ne zbira osebnih podatkov, ne nastavlja piškotkov in ne uporablja analitike.",
+      "sections": [
+        {
+          "heading": "Kdo upravlja tiho",
+          "body": [
+            "tiho je brezplačno spletno mesto, ki ga upravlja {operator}, brez oglasov in plačljivih funkcij. Za vsa vprašanja o zasebnosti pišite na {email}."
+          ]
+        },
+        {
+          "heading": "Vaše datoteke in besedilo",
+          "body": [
+            "Vsa orodja delujejo v vašem brskalniku. Ko odprete datoteko, jo brskalnik prebere v pomnilnik te naprave in orodje jo obdela tam. Datoteke, besedilo, podpisi in rezultati se nikoli ne pošljejo nam ali komur koli drugemu.",
+            "To lahko preverite sami: odprite orodje in nato izklopite internetno povezavo. Orodje deluje naprej. Na strani vsakega orodja je opisano, kako v orodjih za razvijalce v brskalniku spremljate omrežje.",
+            "Spletno mesto brskalniku z varnostnim pravilom, imenovanim Content Security Policy, tudi pove, da se sme povezovati samo s tiho. To pravilo uveljavlja vaš brskalnik."
+          ]
+        },
+        {
+          "heading": "Kaj se shrani na vaši napravi",
+          "body": [
+            "V brskalniku se shrani nekaj stvari, da funkcije, ki jih uporabljate, delujejo. Ostanejo na vaši napravi in se nam nikoli ne pošljejo:",
+            {
+              "list": [
+                "vaša izbira svetlega ali temnega videza;",
+                "orodja, ki jih označite kot priljubljena, in zadnjih šest uporabljenih orodij (samo imena orodij, nikoli imena ali vsebina datotek);",
+                "datoteke, ki jih spustite na začetno stran, za kratek čas, da se predajo izbranemu orodju. Orodje jih prevzame in takoj se izbrišejo. Datoteka, ki je orodje ne prevzame, se po 10 minutah ne upošteva več in se izbriše, ko naslednjič odprete začetno stran ali orodje;",
+                "kopija datotek samega spletnega mesta, da se odpre hitro in deluje brez povezave."
+              ]
+            },
+            "To je potrebno za funkcije, ki jih zahtevate, in nič od tega vam ne sledi, zato spletno mesto ne prikazuje obvestila o soglasju. Če želite to odstraniti, v nastavitvah brskalnika izbrišite podatke tega spletnega mesta."
+          ]
+        },
+        {
+          "heading": "Gostovanje in strežniški dnevniki",
+          "body": [
+            "Spletno mesto dostavlja družba Cloudflare, Inc. Kot vsak spletni strežnik tudi Cloudflare obdeluje tehnične podatke o vsaki zahtevi, kot so vaš naslov IP, vrsta brskalnika in zahtevana stran, da dostavi stran in zaščiti spletno mesto pred napadi. Cloudflarove analitike ne uporabljamo in ne spremljamo posameznih obiskovalcev.",
+            "Pravna podlaga je naš zakoniti interes za delovanje varnega spletnega mesta (člen 6(1)(f) Splošne uredbe o varstvu podatkov, GDPR). Cloudflare lahko te podatke obdeluje zunaj EU; kako so zaščiteni, opisuje [Cloudflarova politika zasebnosti](https://www.cloudflare.com/privacypolicy/)."
+          ]
+        },
+        {
+          "heading": "Če nam pišete",
+          "body": [
+            "Če nam pišete, vaš e-poštni naslov in sporočilo uporabimo samo za odgovor in ju izbrišemo, ko je pogovor končan. Pravna podlaga je vaša zahteva (člen 6(1)(b) GDPR)."
+          ]
+        },
+        {
+          "heading": "Vaše pravice",
+          "body": [
+            "Po GDPR lahko vprašate, katere podatke imamo o vas, zahtevate njihov popravek ali izbris, ugovarjate njihovi uporabi in vložite pritožbo pri organu za varstvo podatkov v svoji državi. Ker tiho ne zbira osebnih podatkov, običajno ni ničesar, kar bi lahko pokazali ali izbrisali, vseeno pa nas lahko vprašate."
+          ]
+        },
+        {
+          "heading": "Spremembe",
+          "body": [
+            "Če se ta stran pomembno spremeni, se spremeni tudi datum na vrhu."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Pogoji uporabe",
+      "metaDescription": "Pogoji uporabe spletnega mesta tiho: brezplačna orodja, ki delujejo na vaši napravi, na voljo takšna, kot so, z informativnimi rezultati.",
+      "lead": "Uporaba tiho je brezplačna. Računa ni in ni se vam treba registrirati. Z uporabo spletnega mesta sprejemate te pogoje.",
+      "sections": [
+        {
+          "heading": "Orodja",
+          "body": [
+            "Orodja delujejo na vaši napravi in so na voljo takšna, kot so. Trudimo se, da so pravilna in zanesljiva, ne moremo pa obljubiti, da so brez napak ali vedno na voljo. Izvirne datoteke obdržite, dokler ne preverite rezultatov."
+          ]
+        },
+        {
+          "heading": "Rezultati so informativni",
+          "body": [
+            "Kalkulatorji in preverjanja (DDV, IBAN, odstotki, delovni dnevi in prazniki) dajejo informativne rezultate. Stopnje DDV in prazniki so preverjeni na datum, ki je naveden pri vsakem orodju; zakoni se spreminjajo, regionalni prazniki pa niso vključeni. Pri odločitvah o davkih, plačah, pravnih zadevah ali plačilih podatke preverite pri uradnem viru."
+          ]
+        },
+        {
+          "heading": "Podpisi",
+          "body": [
+            "Orodje Podpiši PDF na dokument postavi sliko vašega podpisa. To ni napredni ali kvalificirani elektronski podpis po uredbi EU eIDAS. Ali bo podpisani dokument sprejet, odloči oseba ali organizacija, ki ga prejme."
+          ]
+        },
+        {
+          "heading": "Vaše datoteke",
+          "body": [
+            "Odgovorni ste za datoteke, ki jih obdelujete, in za to, da jih smete spreminjati. Mi jih nikoli ne vidimo."
+          ]
+        },
+        {
+          "heading": "Poštena uporaba",
+          "body": [
+            "Spletnega mesta ne poskušajte napadati, preobremeniti ali motiti in ga ne uporabljajte za škodovanje drugim."
+          ]
+        },
+        {
+          "heading": "Odgovornost",
+          "body": [
+            "V obsegu, ki ga dovoljuje zakon, ne odgovarjamo za škodo zaradi uporabe orodij, na primer za izgubljene ali poškodovane datoteke ali odločitve na podlagi rezultatov. Nič od tega ne omejuje odgovornosti, ki je po zakonu ni mogoče omejiti, in vaše potrošniške pravice po pravu vaše države ostanejo v veljavi."
+          ]
+        },
+        {
+          "heading": "Odprta koda",
+          "body": [
+            "tiho je zgrajen z odprtokodno programsko opremo. V [obvestilih o odprti kodi](/licenses/) so navedene vse knjižnice in pisave z licencami."
+          ]
+        },
+        {
+          "heading": "Spremembe in stik",
+          "body": [
+            "Te pogoje lahko posodobimo; datum na vrhu kaže zadnjo različico. Vprašanja: {email}."
+          ]
+        }
+      ]
+    },
+    "licenses": {
+      "title": "Obvestila o odprti kodi",
+      "metaDescription": "Odprtokodne knjižnice in pisave, s katerimi je zgrajen tiho, in njihove licence.",
+      "lead": "tiho je zgrajen s temi odprtokodnimi knjižnicami in pisavami. Hvala vsem, ki jih ustvarjajo.",
+      "tableName": "Komponenta",
+      "tableUse": "Namen",
+      "tableLicense": "Licenca",
+      "fullTexts": "Celotna besedila licenc za vse, kar je del spletnega mesta, so v datoteki [third-party-licenses.txt](/third-party-licenses.txt) (v angleščini).",
+      "lgplHeading": "Dekodirnik HEIC (LGPL)",
+      "lgpl": [
+        "Orodje HEIC v JPG uporablja libheif-js, ki vsebuje libheif in libde265, pod licenco GNU Lesser General Public License, različica 3. Ni vgrajen v lastno kodo tiho: brskalnik ga naloži kot ločeno, nespremenjeno datoteko [/vendor/libheif/libheif-bundle.mjs](/vendor/libheif/libheif-bundle.mjs), in to samo, ko uporabite HEIC v JPG.",
+        "To datoteko lahko zamenjate s svojo združljivo različico. Besedili licenc (LGPL in GPL) sta na [/vendor/libheif/LICENSE](/vendor/libheif/LICENSE), izvorna koda pa na [github.com/catdad-experiments/libheif-js](https://github.com/catdad-experiments/libheif-js) in [github.com/strukturag/libheif](https://github.com/strukturag/libheif)."
+      ],
+      "ownHeading": "Sam tiho",
+      "own": "Ime tiho, logotip in besedilo spletnega mesta so last {operator}."
+    }
+  },
+  "noticeUses": {
+    "Creating and editing PDFs": "Ustvarjanje in urejanje PDF",
+    "Showing and rendering PDF pages": "Prikaz in izris strani PDF",
+    "ZIP files and compression": "Datoteke ZIP in stiskanje",
+    "QR codes": "Kode QR",
+    "Headings font": "Pisava za naslove",
+    "Text font": "Pisava za besedilo",
+    "Typed signatures": "Vpisani podpisi",
+    "HEIC photos, loaded separately": "Fotografije HEIC, naloženo ločeno"
+  },
+  "holidays": {
+    "New Year's Day": "novo leto",
+    "Epiphany": "sveti trije kralji",
+    "Easter Monday": "velikonočni ponedeljek",
+    "National Holiday": "državni praznik",
+    "Ascension Day": "Kristusov vnebohod",
+    "Whit Monday": "binkoštni ponedeljek",
+    "Corpus Christi": "sveto rešnje telo in kri",
+    "Assumption Day": "Marijino vnebovzetje",
+    "National Day": "dan državnosti",
+    "All Saints' Day": "vsi sveti",
+    "Immaculate Conception": "brezmadežno spočetje Device Marije",
+    "Christmas Day": "božič",
+    "St Stephen's Day": "sveti Štefan",
+    "Labour Day": "praznik dela",
+    "Armistice Day": "dan premirja",
+    "Liberation Day": "dan osvoboditve",
+    "Good Friday": "veliki petek",
+    "Holy Saturday": "velika sobota",
+    "Easter Sunday": "velikonočna nedelja",
+    "St George's Day": "sveti Jurij",
+    "Education and Culture Day": "dan izobraževanja in kulture",
+    "Unification Day": "dan združitve",
+    "Independence Day": "dan neodvisnosti",
+    "Christmas Eve": "sveti večer",
+    "Christmas (second day)": "božič (drugi dan)",
+    "Statehood Day": "dan državnosti",
+    "Anti-Fascist Struggle Day": "dan antifašističnega boja",
+    "Victory and Homeland Thanksgiving Day": "dan zmage in domovinske hvaležnosti",
+    "Remembrance Day": "dan spomina",
+    "Green Monday": "zeleni ponedeljek",
+    "Greek Independence Day": "dan grške neodvisnosti",
+    "Cyprus National Day": "ciprski državni praznik",
+    "Easter Tuesday": "velikonočni torek",
+    "Whit Monday (Kataklysmos)": "binkoštni ponedeljek (Kataklysmos)",
+    "Ochi Day": "dan Ohi",
+    "Boxing Day": "drugi božični dan",
+    "Saints Cyril and Methodius Day": "sveta Ciril in Metod",
+    "Jan Hus Day": "dan Jana Husa",
+    "Independent Czechoslovak State Day": "dan samostojne češkoslovaške države",
+    "Struggle for Freedom and Democracy Day": "dan boja za svobodo in demokracijo",
+    "Maundy Thursday": "veliki četrtek",
+    "General Prayer Day": "veliki molitveni dan",
+    "Constitution Day": "dan ustave",
+    "Second Day of Christmas": "drugi božični dan",
+    "New Year's Eve": "silvestrovo",
+    "Spring Day": "praznik pomladi",
+    "Pentecost": "binkošti",
+    "Victory Day": "dan zmage",
+    "Midsummer Day": "kresni dan",
+    "Restoration of Independence Day": "dan obnovitve neodvisnosti",
+    "May Day": "prvi maj",
+    "Midsummer Eve": "kresni večer",
+    "Victory in Europe Day": "dan zmage v Evropi",
+    "Bastille Day": "dan Bastilje",
+    "German Unity Day": "dan nemške enotnosti",
+    "Clean Monday": "čisti ponedeljek",
+    "Synaxis of the Mother of God": "praznik Matere božje",
+    "St Brigid's Day": "sveta Brigita",
+    "St Patrick's Day": "sveti Patrik",
+    "May Bank Holiday": "majski dela prosti dan",
+    "June Bank Holiday": "junijski dela prosti dan",
+    "August Bank Holiday": "avgustovski dela prosti dan",
+    "October Bank Holiday": "oktobrski dela prosti dan",
+    "Republic Day": "dan republike",
+    "St Francis of Assisi": "sveti Frančišek Asiški",
+    "Midsummer Eve (Līgo)": "kresni večer (Līgo)",
+    "Midsummer Day (Jāņi)": "kresni dan (Jāņi)",
+    "Proclamation Day": "dan razglasitve republike",
+    "Restoration of the State Day": "dan obnovitve države",
+    "All Souls' Day": "verne duše",
+    "Europe Day": "dan Evrope",
+    "St Paul's Shipwreck": "brodolom svetega Pavla",
+    "St Joseph's Day": "sveti Jožef",
+    "Freedom Day": "dan svobode",
+    "Workers' Day": "praznik delavcev",
+    "Sette Giugno": "Sette Giugno",
+    "St Peter and St Paul": "sveta Peter in Pavel",
+    "King's Day": "kraljev dan",
+    "Portugal Day": "dan Portugalske",
+    "Restoration of Independence": "obnovitev neodvisnosti",
+    "New Year's Day (second day)": "novo leto (drugi dan)",
+    "St John the Baptist": "sveti Janez Krstnik",
+    "Union Day": "dan združitve",
+    "Children's Day": "dan otrok",
+    "St Andrew's Day": "sveti Andrej",
+    "Victory over Fascism Day": "dan zmage nad fašizmom",
+    "Slovak National Uprising Day": "dan slovaške narodne vstaje",
+    "Our Lady of Sorrows": "Žalostna Mati božja",
+    "Prešeren Day": "Prešernov dan",
+    "Day of Uprising Against Occupation": "dan upora proti okupatorju",
+    "Labour Day (second day)": "praznik dela (drugi dan)",
+    "Reformation Day": "dan reformacije",
+    "Independence and Unity Day": "dan samostojnosti in enotnosti"
+  }
+}

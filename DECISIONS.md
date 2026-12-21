@@ -73,3 +73,4 @@ One line per decision: date · decision · why.
 69. 2026-12-18 · Deploy via Cloudflare's GitHub connection: each push to main publishes · matches commit-and-push workflow. HTTPS-only is automatic on *.pages.dev (.dev is HSTS-preloaded); set HSTS when a custom domain is added.
 70. 2026-12-18 · Host as a Cloudflare Worker with static assets (wrangler.jsonc), like trip-splitter, instead of Pages · same account, same GitHub app, same auto-deploy from main; address https://tiho.opsbuilt.workers.dev (no real name). Supersedes the "pages.dev" part of #67 and #69.
 71. 2026-12-21 · Site address moved from a Cloudflare variable into config/site.js · it is public and settled; one less setting to get wrong. The contact email stays a build variable. Supersedes the address part of #54 and #68.
+72. 2026-12-21 · Contact email lives in config/site.js (owner's choice) · it is public on the site anyway; no Cloudflare variables needed. Supersedes the email part of #68 and #71.

@@ -64,7 +64,7 @@ Then `npm test`, `npm run dev`, check desktop + 375 px, commit.
 - Tools: Git 2.56.1, Node.js v26.14.0, npm 11.21.3, VS Code 1.149.0, GitHub CLI 2.108.0 (installed via winget).
 
 ## Phases
-0 Setup ✅ · 1 Plan ✅ · 2 Skeleton + brand + Word counter ✅ · 3 Tools in batches ✅ · 4 Platform ✅ · 5 Security & privacy ✅ · 6 Legal ✅ · 7 Publish (← next) · 6 Legal (EU) · 7 Publish · 8 v2 backlog
+0 Setup ✅ · 1 Plan ✅ · 2 Skeleton + brand + Word counter ✅ · 3 Tools in batches ✅ · 4 Platform ✅ · 5 Security & privacy ✅ · 6 Legal ✅ · 7 Publish (live; phone check open) · 8 v2 backlog
 
 ## Status
 Phase 0:
@@ -124,16 +124,18 @@ Phase 5:
 Phase 6:
 - [x] /privacy/, /terms/, /licenses/ (texts in en.json under legal.*), footer links, in sitemap; full texts at /third-party-licenses.txt
 - [x] Browser-checked 375 px light + dark; npm run check: 25 pages clean
-- [ ] Before publishing: set CONTACT_EMAIL in config/site.js (owner creates the mailbox); optional lawyer review
+- [x] Contact email set in config/site.js (2026-12-21)
+- [ ] Optional lawyer review
 **Phase 6 COMPLETE (2026-12-18).**
 
 Phase 7 (free address first, approved 2026-12-18; Cloudflare Worker with static assets like trip-splitter, see wrangler.jsonc):
-- [x] Release guard: Cloudflare builds (WORKERS_CI=1 or CF_PAGES=1) or TIHO_RELEASE=1 stop without TIHO_CONTACT_EMAIL; .node-version = 26
+- [x] Release guard: Cloudflare builds (WORKERS_CI=1 or CF_PAGES=1) or TIHO_RELEASE=1 stop without a contact email (now in config/site.js); .node-version = 26
 - [x] Live check: `node scripts/check-site.js --url https://tiho.opsbuilt.workers.dev`
 - [x] Cloudflare account exists (from trip-splitter, account subdomain opsbuilt.workers.dev)
-- [ ] User: add opsbuilt/tiho to the "Cloudflare Workers and Pages" GitHub app; Import repository; build `npm run build`, deploy `npx wrangler deploy`; build variable TIHO_CONTACT_EMAIL (repo connected 2026-12-21; builds fail until it is set); Web Analytics off
-- [ ] First deploy, live check, user phone check (install + offline)
-- [ ] Later (cost approval): domain; then HSTS, TIHO_SITE_URL change, noindex on pages.dev
+- [x] Repo connected to Cloudflare (2026-12-21): build `npm run build`, deploy `npx wrangler deploy`, no variables needed
+- [x] **LIVE 2026-12-21: https://tiho.opsbuilt.workers.dev** Every push to main publishes. Live check: 25 pages, 581 requests, none to other sites, headers sent, 404s real, repo files not exposed, offline works, Merge PDF run live
+- [ ] User phone check (tools, install, offline); confirm Web Analytics is off in the dashboard
+- [ ] Later (cost approval): domain; then HSTS, TIHO_SITE_URL change, redirect or noindex the workers.dev address
 - [ ] Repo public? (owner decision) then secret scanning + push protection
 
 Maintenance: VAT rates must be re-checked at least twice a year (January and July: most changes start then). Holidays: re-check every January (Slovakia 8 May + 15 Sep are suspended for 2026 only; Hungary/Bulgaria bridge days are not included).

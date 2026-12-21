@@ -143,7 +143,7 @@ Phase 7 (free address first, approved 2026-12-18; Cloudflare Worker with static 
 
 Phase 8 (v2):
 - [x] Stage 2 groundwork (2026-12-21): language addresses, plurals, switcher (header; footer on phones), hreflang, per-language manifest + offline copies, translation tests. English pages unchanged.
-- [x] Slovene draft: all texts + 92 holiday names. NOT published. Checked: 25 pages at 320 + 375 px, merge PDF and working days run, offline, 188–224 KB
+- [x] Slovene draft: all texts + 93 holiday names. NOT published. Checked: 25 pages at 320 + 375 px, merge PDF and working days run, offline, 188–224 KB
 - [ ] Slovene proofread by a fluent speaker (owner names one), legal texts with extra care
 - [ ] Stage 0 (owner): trademark check, then domain → then set sl `published: true`, remove "coming later" for SL
 - [ ] Stage 1: VAT + 2027 holidays check, first week of January 2027

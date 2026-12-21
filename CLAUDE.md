@@ -64,7 +64,7 @@ Then `npm test`, `npm run dev`, check desktop + 375 px, commit.
 - Tools: Git 2.56.1, Node.js v26.14.0, npm 11.21.3, VS Code 1.149.0, GitHub CLI 2.108.0 (installed via winget).
 
 ## Phases
-0 Setup ✅ · 1 Plan ✅ · 2 Skeleton + brand + Word counter ✅ · 3 Tools in batches ✅ · 4 Platform ✅ · 5 Security & privacy ✅ · 6 Legal ✅ · 7 Publish (live; phone check open) · 8 v2 backlog
+0 Setup ✅ · 1 Plan ✅ · 2 Skeleton + brand + Word counter ✅ · 3 Tools in batches ✅ · 4 Platform ✅ · 5 Security & privacy ✅ · 6 Legal ✅ · 7 Publish ✅ (live) · 8 v2 backlog
 
 ## Status
 Phase 0:
@@ -134,7 +134,8 @@ Phase 7 (free address first, approved 2026-12-18; Cloudflare Worker with static 
 - [x] Cloudflare account exists (from trip-splitter, account subdomain opsbuilt.workers.dev)
 - [x] Repo connected to Cloudflare (2026-12-21): build `npm run build`, deploy `npx wrangler deploy`, no variables needed
 - [x] **LIVE 2026-12-21: https://tiho.opsbuilt.workers.dev** Every push to main publishes. Live check: 25 pages, 581 requests, none to other sites, headers sent, 404s real, repo files not exposed, offline works, Merge PDF run live
-- [ ] User phone check (tools, install, offline); confirm Web Analytics is off in the dashboard
+- [x] User phone check: works fine (2026-12-21)
+- [ ] User: confirm Web Analytics is off in the dashboard
 - [ ] Later (cost approval): domain; then HSTS, TIHO_SITE_URL change, redirect or noindex the workers.dev address
 - [ ] Repo public? (owner decision) then secret scanning + push protection
 

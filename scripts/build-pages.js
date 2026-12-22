@@ -331,7 +331,9 @@ function textPage(id, content) {
 function sectionsHtml(id) {
   const sections = tRaw(`legal.${id}.sections`);
   const updated = `<p class="text-page__date">${esc(t('legal.updated', { date: LEGAL_UPDATED }))}</p>`;
-  return updated + sections.map((s) => `<section><h2>${esc(s.heading)}</h2>${s.body.map(block).join('')}</section>`).join('');
+  // Translated legal pages point to the English original.
+  const original = getLocale() === 'en' ? '' : `<p class="text-page__date">${esc(t('legal.translation'))} <a href="/${id}/" lang="en" hreflang="en">English</a></p>`;
+  return updated + original + sections.map((s) => `<section><h2>${esc(s.heading)}</h2>${s.body.map(block).join('')}</section>`).join('');
 }
 
 function licensesHtml() {

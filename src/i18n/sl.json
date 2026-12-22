@@ -598,6 +598,7 @@
   },
   "legal": {
     "updated": "Zadnja sprememba: {date}",
+    "translation": "To je prevod. Če se razlikuje od angleške različice, velja angleška različica:",
     "emailPending": "kontaktni naslov, ki bo na tej strani objavljen pred zagonom",
     "contents": "Na tej strani",
     "privacy": {

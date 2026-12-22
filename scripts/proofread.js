@@ -69,7 +69,7 @@ add('Shared messages: images and PDF', group('images', 'pdf'));
 add('Holiday names', group('holidays'));
 add('Privacy page', collect(target.legal.privacy, 'legal/privacy', []), 'Legal text: check the meaning with extra care.');
 add('Terms of use', collect(target.legal.terms, 'legal/terms', []), 'Legal text: check the meaning with extra care.');
-add('Open-source notices', [...collect(target.legal.licenses, 'legal/licenses', []), 'legal/updated', 'legal/emailPending', 'legal/contents', ...group('noticeUses')]);
+add('Open-source notices', [...collect(target.legal.licenses, 'legal/licenses', []), 'legal/updated', 'legal/translation', 'legal/emailPending', 'legal/contents', ...group('noticeUses')]);
 
 const data = JSON.stringify({ code: lang.code, name: lang.name, forms: lang.forms, sections }).replace(/</g, '\\u003c');
 

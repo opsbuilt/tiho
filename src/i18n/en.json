@@ -744,6 +744,7 @@
   },
   "legal": {
     "updated": "Last updated: {date}",
+    "translation": "This is a translation. If it differs from the English version, the English version applies:",
     "emailPending": "the contact address published on this page before launch",
     "contents": "On this page",
     "privacy": {

@@ -146,7 +146,9 @@ Phase 8 (v2):
 - [x] Slovene draft: all texts + 93 holiday names. NOT published. Checked: 25 pages at 320 + 375 px, merge PDF and working days run, offline, 188–224 KB
 - [ ] Slovene proofread by the owner (decided 2026-12-22), legal texts with extra care. Page: `node scripts/proofread.js sl` → proofread/sl.html (gitignored); pasted corrections go in with `--apply file.json`, then `npm test` + `npm run check:drafts`
 - [ ] Stage 0 (owner): trademark check, then domain → then set sl `published: true`, remove "coming later" for SL
-- [ ] Stage 1: VAT + 2027 holidays check, first week of January 2027
+- [x] Stage 1 (done early, 2026-12-22): VAT matches the Commission's TEDB for all 27 countries, no changes. 2027 holidays match the EMA list; one new law: Hungary 24 December, from 2026
+- [ ] Short second look in the first week of January 2027, for laws passed at year end: Belgium (VAT reform to 22%/9% stalled), Bulgaria (extra days off), Slovenia (proposal to move weekend holidays)
+- [ ] July 2027 VAT check: Denmark zero-rates books from 1 July 2027; Latvia's 12% food rate ends 30 June
 - [ ] Stage 3: Polish
 
 Maintenance: VAT rates must be re-checked at least twice a year (January and July: most changes start then). Holidays: re-check every January (Slovakia 8 May + 15 Sep are suspended for 2026 only; Hungary/Bulgaria bridge days are not included).

@@ -43,6 +43,8 @@ test('moving holidays: Midsummer, St Brigid, King\'s Day, Ascension', () => {
 test('law changes by year', () => {
   assert.ok(!names('PL', 2024).some((n) => n.includes('Christmas Eve')));
   assert.ok(names('PL', 2025).includes('2025-12-24 Christmas Eve'));
+  assert.ok(!names('HU', 2025).some((n) => n.includes('Christmas Eve')));
+  assert.ok(names('HU', 2026).includes('2026-12-24 Christmas Eve'));
   assert.ok(!names('IT', 2025).some((n) => n.includes('Francis')));
   assert.ok(names('IT', 2027).includes('2027-10-04 St Francis of Assisi'));
   assert.ok(!names('SK', 2026).some((n) => n.includes('Victory over Fascism')));

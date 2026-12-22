@@ -2,7 +2,8 @@
 // Own data, written from each country's holiday law. Not included: regional holidays
 // (Germany, Spain, Austria...), one-off bridge days decreed each year, company days off.
 //
-// CHECKED: 2026-12-18. Re-check every January (bridge days, new laws).
+// CHECKED: 2026-12-22 for 2027, against the European Medicines Agency's list of member-state holidays
+// (EMA/167500/2026), Spain's BOE-A-2026-21254 and Hungary's Act LXXII of 2026. Re-check every January (new laws).
 // Known temporary rules: Slovakia 8 May and 15 September are not days off in 2026 only.
 //
 // Rule format: [when, name, options]
@@ -15,7 +16,7 @@
 //   options: from / to (years, inclusive), except: [years], partial: true (official, but not a day off
 //            for everyone), substitute: true (if it falls on a weekend, the next working day is off)
 
-export const CHECKED = '2026-12-18';
+export const CHECKED = '2026-12-22';
 
 const EASTER = (n) => ({ easter: n });
 const ORTHODOX = (n) => ({ orthodox: n });
@@ -94,7 +95,7 @@ export const HOLIDAYS = {
   HU: [
     ['01-01', "New Year's Day"], ['03-15', 'National Day'], [EASTER(-2), 'Good Friday'], [EASTER(1), 'Easter Monday'],
     ['05-01', 'Labour Day'], [EASTER(50), 'Whit Monday'], ['08-20', "St Stephen's Day"], ['10-23', 'National Day'],
-    ['11-01', "All Saints' Day"], ['12-25', 'Christmas Day'], ['12-26', 'Second Day of Christmas'],
+    ['11-01', "All Saints' Day"], ['12-24', 'Christmas Eve', { from: 2026 }], ['12-25', 'Christmas Day'], ['12-26', 'Second Day of Christmas'],
   ],
   IE: [
     ['01-01', "New Year's Day"], [{ custom: 'stBrigid' }, "St Brigid's Day", { from: 2023 }], ['03-17', "St Patrick's Day"],

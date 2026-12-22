@@ -138,14 +138,15 @@ Phase 7 (free address first, approved 2026-12-18; Cloudflare Worker with static 
 - [x] **LIVE 2026-12-21: https://tiho.opsbuilt.workers.dev** Every push to main publishes. Live check: 25 pages, 581 requests, none to other sites, headers sent, 404s real, repo files not exposed, offline works, Merge PDF run live
 - [x] User phone check: works fine (2026-12-21)
 - [ ] User: confirm Web Analytics is off in the dashboard
-- [ ] Later (cost approval): domain; then HSTS, TIHO_SITE_URL change, redirect or noindex the workers.dev address
+- [x] No separate domain (owner, 2026-12-22): stays on tiho.opsbuilt.workers.dev, like trip-splitter
 - [ ] Repo public? (owner decision) then secret scanning + push protection
 
 Phase 8 (v2):
 - [x] Stage 2 groundwork (2026-12-21): language addresses, plurals, switcher (header; footer on phones), hreflang, per-language manifest + offline copies, translation tests. English pages unchanged.
 - [x] Slovene draft: all texts + 93 holiday names. NOT published. Checked: 25 pages at 320 + 375 px, merge PDF and working days run, offline, 188–224 KB
 - [ ] Slovene proofread by the owner (decided 2026-12-22), legal texts with extra care. Page: `node scripts/proofread.js sl` → proofread/sl.html (gitignored); pasted corrections go in with `--apply file.json`, then `npm test` + `npm run check:drafts`
-- [ ] Stage 0 (owner): trademark check, then domain → then set sl `published: true`, remove "coming later" for SL
+- [x] Stage 0: no domain, so nothing to buy. Trademark check is optional now
+- [ ] Publish Slovene once proofread: set sl `published: true` in languages.js, run all checks, push
 - [x] Stage 1 (done early, 2026-12-22): VAT matches the Commission's TEDB for all 27 countries, no changes. 2027 holidays match the EMA list; one new law: Hungary 24 December, from 2026
 - [ ] Short second look in the first week of January 2027, for laws passed at year end: Belgium (VAT reform to 22%/9% stalled), Bulgaria (extra days off), Slovenia (proposal to move weekend holidays)
 - [ ] July 2027 VAT check: Denmark zero-rates books from 1 July 2027; Latvia's 12% food rate ends 30 June

@@ -81,3 +81,4 @@ One line per decision: date · decision · why.
 77. 2026-12-21 · Default output file names (merged.pdf, -signed...) stay English in every language for now, except images.pdf → slike.pdf · revisit if the proofreader minds.
 78. 2026-12-22 · The owner proofreads Slovene, on a local side-by-side page (scripts/proofread.js) · no accounts or outside service; broken placeholders are flagged while typing; reusable for Polish.
 79. 2026-12-22 · Zero rates (Portugal's food basket, Denmark's books from July 2027) stay out of the VAT calculator · at 0% there is nothing to calculate. Weekend holidays in Ireland, Belgium, Luxembourg and Malta get no fixed replacement day, because the law leaves the date to the employer.
+80. 2026-12-22 · No separate domain; tiho stays on the free tiho.opsbuilt.workers.dev, like trip-splitter (owner's choice) · no cost, nothing to renew. Slovene no longer waits for a domain, only for proofreading. Supersedes the domain part of #11, #67 and #74.

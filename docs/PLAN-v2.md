@@ -3,6 +3,8 @@
 Goal: serve Slovene and Polish users properly, keep the data correct, add nothing nobody asked for.
 
 ## Stage 0: Name and address (owner)
+**Decided 2026-12-22: no separate domain. The site stays on tiho.opsbuilt.workers.dev; the rest of this stage is dropped.**
+
 - Trademark check: TMview + WIPO, classes 9 and 42.
 - Clean → decide on the domain (cost approval), before stage 2. Why first: every language adds a full set
   of addresses, and moving them later means redirects and lost search ranking.

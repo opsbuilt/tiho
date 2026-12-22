@@ -144,7 +144,7 @@ Phase 7 (free address first, approved 2026-12-18; Cloudflare Worker with static 
 Phase 8 (v2):
 - [x] Stage 2 groundwork (2026-12-21): language addresses, plurals, switcher (header; footer on phones), hreflang, per-language manifest + offline copies, translation tests. English pages unchanged.
 - [x] Slovene draft: all texts + 93 holiday names. NOT published. Checked: 25 pages at 320 + 375 px, merge PDF and working days run, offline, 188–224 KB
-- [ ] Slovene proofread by a fluent speaker (owner names one), legal texts with extra care
+- [ ] Slovene proofread by the owner (decided 2026-12-22), legal texts with extra care. Page: `node scripts/proofread.js sl` → proofread/sl.html (gitignored); pasted corrections go in with `--apply file.json`, then `npm test` + `npm run check:drafts`
 - [ ] Stage 0 (owner): trademark check, then domain → then set sl `published: true`, remove "coming later" for SL
 - [ ] Stage 1: VAT + 2027 holidays check, first week of January 2027
 - [ ] Stage 3: Polish

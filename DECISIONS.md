@@ -79,3 +79,4 @@ One line per decision: date · decision · why.
 75. 2026-12-21 · Each page loads only its own language; plural forms are written in the text, {n|slika|sliki|slike|slik}, and chosen by the browser's Intl.PluralRules · no library, page weight stays under 250 KB.
 76. 2026-12-21 · Offline: English is saved for everyone, another language only once someone opens it · nobody downloads a language they do not use.
 77. 2026-12-21 · Default output file names (merged.pdf, -signed...) stay English in every language for now, except images.pdf → slike.pdf · revisit if the proofreader minds.
+78. 2026-12-22 · The owner proofreads Slovene, on a local side-by-side page (scripts/proofread.js) · no accounts or outside service; broken placeholders are flagged while typing; reusable for Polish.

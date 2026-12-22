@@ -61,7 +61,7 @@ Brand: see `BRAND.md`. Decisions log: see `DECISIONS.md`.
 Then `npm test`, `npm run dev`, check desktop + 375 px, commit.
 
 ## Environment
-- Folder: `~\Projects\tiho` (outside OneDrive). Repo: `opsbuilt/tiho` (private until Phase 7).
+- Folder: `~\Projects\tiho` (outside OneDrive). Repo: `opsbuilt/tiho` (public since 2026-12-22, MIT).
 - Git author `opsbuilt`, GitHub no-reply email, branch `main`, HTTPS + Git Credential Manager.
 - Tools: Git 2.56.1, Node.js v26.14.0, npm 11.21.3, VS Code 1.149.0, GitHub CLI 2.108.0 (installed via winget).
 
@@ -75,7 +75,7 @@ Phase 0:
 - [x] Folder + starter files
 - [x] First commit `2c5e62b`, private repo https://github.com/opsbuilt/tiho, pushed
 - [x] Dependabot alerts + security updates on (2026-12-18)
-- [ ] Carried to Phase 7: secret scanning + push protection on the repo (free once public)
+- [x] Secret scanning + push protection on (2026-12-22)
 **Phase 0 COMPLETE (2026-12-18).**
 
 Phase 1 (plan in `docs/PLAN.md`):
@@ -120,7 +120,7 @@ Phase 5:
 - [x] `npm run check`: 22 pages, 501 requests, none to other websites, no errors; proven to catch a planted outside image
 - [x] npm audit: 0 vulnerabilities. `npm run licenses`: 42 shipped packages, all permissive except approved libheif-js
 - [x] Hardening: images over 60 MP refused from the header before decoding; Compress PDF unpacking capped (zip-bomb test); Sign PDF upload capped at 20 MB
-- [ ] Phase 7: turn on secret scanning + push protection; HSTS on Cloudflare
+- [x] Secret scanning + push protection on (2026-12-22). HSTS dropped: no own domain
 **Phase 5 COMPLETE (2026-12-18).**
 
 Phase 6:
@@ -139,7 +139,7 @@ Phase 7 (free address first, approved 2026-12-18; Cloudflare Worker with static 
 - [x] User phone check: works fine (2026-12-21)
 - [ ] User: confirm Web Analytics is off in the dashboard
 - [x] No separate domain (owner, 2026-12-22): stays on tiho.opsbuilt.workers.dev, like trip-splitter
-- [ ] Repo public? (owner decision) then secret scanning + push protection
+- [x] Repo public with MIT license (owner, 2026-12-22); secret scanning + push protection on. Everything committed is visible to anyone
 
 Phase 8 (v2):
 - [x] Stage 2 groundwork (2026-12-21): language addresses, plurals, switcher (header; footer on phones), hreflang, per-language manifest + offline copies, translation tests. English pages unchanged.

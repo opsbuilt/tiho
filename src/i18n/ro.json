@@ -1,0 +1,842 @@
+{
+  "site": {
+    "name": "tiho",
+    "shortTagline": "instrumente discrete",
+    "tagline": "Instrumente discrete. Fișierele tale rămân la tine.",
+    "lead": "Instrumente de zi cu zi pentru PDF, fotografii, text și formalități europene. Funcționează pe dispozitivul tău. Nimic nu este încărcat.",
+    "homeTitle": "tiho: instrumente care nu îți încarcă fișierele",
+    "homeDescription": "Instrumente gratuite pentru PDF, fotografii, text, TVA și IBAN. Totul rulează în browserul tău. Fără încărcare de fișiere, conturi sau urmărire.",
+    "toolTitleSuffix": "tiho",
+    "skipLink": "Sari la conținut",
+    "noscript": "Acest instrument are nevoie de JavaScript. Rulează pe dispozitivul tău, deci nimic nu este trimis nicăieri. Activează JavaScript și reîncarcă pagina."
+  },
+  "header": {
+    "home": "tiho, pagina principală",
+    "search": "Caută instrumente",
+    "shortcutWin": "Ctrl K",
+    "shortcutMac": "⌘ K",
+    "searchPlaceholder": "Caută instrumente, de ex. unește pdf",
+    "searchClose": "Închide căutarea",
+    "searchNoResults": "Niciun instrument potrivit. Încearcă un cuvânt mai scurt, de ex. pdf sau foto.",
+    "searchResultsLabel": "Instrumente",
+    "language": "Limbă",
+    "languageLater": "în curând",
+    "themeToDark": "Activează tema întunecată",
+    "themeToLight": "Activează tema luminoasă"
+  },
+  "footer": {
+    "line": "Fără încărcare de fișiere. Fără conturi. Fără cookie-uri. Fără urmărire.",
+    "nav": "Subsol",
+    "allTools": "Toate instrumentele",
+    "copyright": "© 2026 tiho",
+    "privacy": "Confidențialitate",
+    "terms": "Termeni",
+    "licenses": "Informații open source"
+  },
+  "home": {
+    "categoriesHeading": "Toate instrumentele",
+    "comingSoon": "În curând",
+    "dropTitle": "Trage aici orice fișier și vezi ce poți face cu el",
+    "dropHint": "PDF, fotografii, HEIC, text. Fișierul rămâne pe dispozitivul tău.",
+    "dropFor": "Pentru {name}",
+    "dropMany": "{n} {n|fișier|fișiere|de fișiere}",
+    "dropNote": "Alege un instrument și se deschide direct cu: {names}. Transferul are loc doar în interiorul acestui browser.",
+    "dropNone": "Încă nu există aici un instrument pentru {name}. Tiho lucrează cu fișiere PDF, JPG, PNG, WebP, HEIC și text.",
+    "dropMixed": "Niciun instrument nu acceptă toate aceste tipuri de fișiere deodată. Trage fișiere de un singur tip, de exemplu doar PDF-uri.",
+    "favourites": "Favoritele tale",
+    "recent": "Folosite recent",
+    "clearRecent": "Golește lista"
+  },
+  "categories": {
+    "pdf": "PDF",
+    "images": "Imagini",
+    "everyday": "De zi cu zi",
+    "european": "Europene"
+  },
+  "tool": {
+    "privacyPill": "Rămâne pe dispozitivul tău",
+    "relatedHeading": "Instrumente similare",
+    "relatedNone": "Mai multe instrumente sunt pe drum.",
+    "verifyHeading": "De unde știu?",
+    "verifyIntro": "Verifică pe cont propriu. Durează un minut.",
+    "verifySteps": [
+      "Apasă F12 (pe Mac: Cmd Option I) pentru a deschide instrumentele pentru dezvoltatori.",
+      "Deschide fila Network (Rețea) și golește lista.",
+      "Folosește acest instrument cu un fișier sau un text.",
+      "Uită-te la listă: nicio solicitare nu conține datele tale. Nimic nu a fost încărcat."
+    ],
+    "verifyOffline": "Poți și să oprești mai întâi internetul. Instrumentul funcționează în continuare.",
+    "favOff": "Adaugă la favorite",
+    "favOn": "În favorite"
+  },
+  "files": {
+    "choose": "Alege fișiere",
+    "chooseOne": "Alege un fișier",
+    "dropHere": "Trage fișierele aici",
+    "dropHereOne": "Trage fișierul aici",
+    "maxSize": "Cel mult {size}",
+    "errorTooLarge": "{name} depășește {size}. Alege un fișier mai mic.",
+    "errorWrongType": "{name} nu poate fi deschis aici. Alege un fișier de tip {types}.",
+    "errorTooMany": "Alege câte un fișier pe rând.",
+    "errorRead": "{name} nu a putut fi citit. Salvează-l din nou, apoi alege-l aici."
+  },
+  "tools": {
+    "word-counter": {
+      "name": "Contor de cuvinte",
+      "title": "Contor de cuvinte și caractere",
+      "description": "Numără cuvinte, caractere, propoziții și timpul de citire în timp ce scrii.",
+      "metaDescription": "Contor gratuit de cuvinte și caractere: cu și fără spații, propoziții, paragrafe și timp de citire. Textul tău nu părăsește dispozitivul.",
+      "keywords": ["cuvinte", "caractere", "litere", "contor", "numără", "text", "lungime", "timp de citire", "eseu", "număr de caractere"],
+      "ui": {
+        "textLabel": "Textul tău",
+        "textPlaceholder": "Scrie sau lipește textul.",
+        "openFile": "Sau deschide un fișier text",
+        "fileTypes": ".txt sau .md",
+        "clear": "Șterge textul",
+        "loaded": "Gata. {name} este încărcat aici, pe dispozitivul tău.",
+        "cleared": "Text șters.",
+        "words": "Cuvinte",
+        "characters": "Caractere",
+        "charactersNoSpaces": "Caractere fără spații",
+        "sentences": "Propoziții",
+        "paragraphs": "Paragrafe",
+        "readingTime": "Timp de citire",
+        "speakingTime": "Timp de vorbire",
+        "underOneMinute": "< 1 min",
+        "minutes": "{n} min",
+        "statsHeading": "Rezultate"
+      }
+    },
+    "percentage-calculator": {
+      "name": "Calculator de procente",
+      "description": "Calculează procente, creșteri și reduceri.",
+      "keywords": ["procent", "procente", "reducere", "discount", "creștere", "scădere", "%"],
+      "title": "Calculator de procente",
+      "metaDescription": "Calculator gratuit de procente: cât înseamnă X% din Y, cât la sută este un număr din altul, variația procentuală, adăugarea sau scăderea unui procent.",
+      "ui": {
+        "percentOfTitle": "Cât înseamnă X% din Y?",
+        "whatPercentTitle": "Cât la sută din Y este X?",
+        "changeTitle": "Variație procentuală",
+        "addSubtractTitle": "Adaugă sau scade un procent",
+        "percent": "Procent",
+        "of": "Din",
+        "result": "Rezultat",
+        "value": "Valoare",
+        "total": "Total",
+        "percentResult": "Procent",
+        "from": "De la",
+        "to": "La",
+        "change": "Variație",
+        "increase": "Creștere de {n}%",
+        "decrease": "Scădere de {n}%",
+        "noChange": "Nicio schimbare",
+        "amount": "Sumă",
+        "plus": "Plus",
+        "minus": "Minus",
+        "notANumber": "Scrie doar un număr, de ex. 12,5",
+        "undefined": "Imposibil cu 0"
+      }
+    },
+    "password-generator": {
+      "name": "Generator de parole",
+      "description": "Creează parole puternice, aleatorii.",
+      "keywords": ["parolă", "parole", "aleatoriu", "sigur", "generează", "generator"],
+      "title": "Generator de parole",
+      "metaDescription": "Generator gratuit de parole. Parole puternice, create aleatoriu de generatorul securizat al browserului tău. Nu sunt niciodată salvate sau trimise.",
+      "ui": {
+        "output": "Parola ta",
+        "copy": "Copiază",
+        "copied": "Copiat.",
+        "copyFailed": "Copierea nu a reușit. Selectează parola și copiaz-o manual.",
+        "regenerate": "Parolă nouă",
+        "length": "Lungime",
+        "lengthValue": "{n} {n|caracter|caractere|de caractere}",
+        "options": "Caractere folosite",
+        "lower": "Litere mici (a–z)",
+        "upper": "Litere mari (A–Z)",
+        "digits": "Cifre (0–9)",
+        "symbols": "Simboluri (!@#…)",
+        "avoidSimilar": "Fără caractere asemănătoare (O și 0, l și 1)",
+        "needOne": "Alege cel puțin un tip de caractere.",
+        "strength": "Putere",
+        "weak": "Slabă",
+        "fair": "Medie",
+        "strong": "Puternică",
+        "veryStrong": "Foarte puternică",
+        "bits": "{label} · aproximativ {n} {n|bit|biți|de biți}",
+        "note": "Creată de generatorul aleatoriu securizat al browserului tău. Nu este salvată sau trimisă."
+      }
+    },
+    "qr-code": {
+      "name": "Generator de coduri QR",
+      "description": "Transformă un link sau un text în cod QR.",
+      "keywords": ["qr", "cod", "cod qr", "cod de bare", "link", "url", "wifi"],
+      "title": "Generator de coduri QR",
+      "metaDescription": "Generator gratuit de coduri QR. Transformă un link sau un text în cod QR și descarcă-l ca PNG sau SVG. Creat pe dispozitivul tău, fără cont.",
+      "ui": {
+        "textLabel": "Text sau link",
+        "placeholder": "https://example.com",
+        "size": "Dimensiune PNG",
+        "downloadPng": "Descarcă PNG",
+        "downloadSvg": "Descarcă SVG",
+        "empty": "Scrie ceva pentru a vedea codul QR.",
+        "tooLong": "Textul este prea lung pentru un cod QR. Scurtează-l la aproximativ 2000 de caractere.",
+        "preview": "Cod QR pentru textul tău",
+        "ready": "Gata. Scanează-l cu camera telefonului pentru a-l verifica.",
+        "downloaded": "Gata. {name} este salvat."
+      }
+    },
+    "iban-validator": {
+      "name": "Verificare IBAN",
+      "description": "Verifică și formatează un IBAN.",
+      "keywords": ["iban", "bancă", "cont", "cont bancar", "număr", "verifică", "sepa"],
+      "title": "Verificare și formatare IBAN",
+      "metaDescription": "Verificare gratuită a IBAN-ului. Controlează cifrele de control și lungimea pentru fiecare țară cu IBAN și formatează numărul pentru citit sau lipit.",
+      "ui": {
+        "label": "IBAN",
+        "placeholder": "SI56 2633 0001 2039 086",
+        "valid": "IBAN-ul este valid.",
+        "country": "Țară",
+        "formatted": "Formatat",
+        "electronic": "Format electronic",
+        "checkDigits": "Cifre de control",
+        "bban": "Partea cu numărul contului (BBAN)",
+        "copy": "Copiază formatat",
+        "copyElectronic": "Copiază fără spații",
+        "copied": "Copiat.",
+        "copyFailed": "Copierea nu a reușit. Selectează textul și copiază-l manual.",
+        "noCountry": "Un IBAN începe cu un cod de țară din două litere, de ex. RO sau DE.",
+        "unknownCountry": "{code} nu este o țară care folosește IBAN. Verifică primele două litere.",
+        "badChars": "Un IBAN conține doar litere și cifre. Elimină: {chars}",
+        "tooShort": "Prea scurt. Lungimea unui IBAN pentru {country}: {expected} {expected|caracter|caractere|de caractere}. Ai introdus: {actual}.",
+        "tooLong": "Prea lung. Lungimea unui IBAN pentru {country}: {expected} {expected|caracter|caractere|de caractere}. Ai introdus: {actual}.",
+        "checksum": "Cifrele de control nu se potrivesc. Caută o greșeală de scriere sau două caractere inversate.",
+        "note": "Un IBAN valid înseamnă că numărul este construit corect. Nu dovedește că există contul."
+      }
+    },
+    "vat-calculator": {
+      "name": "Calculator TVA pentru UE",
+      "description": "Adaugă sau scade TVA pentru orice țară din UE.",
+      "keywords": ["tva", "vat", "taxă", "impozit", "net", "brut", "factură"],
+      "title": "Calculator TVA pentru UE",
+      "metaDescription": "Calculator gratuit de TVA. Adaugă sau scade TVA cu cotele standard și reduse actuale din toate cele 27 de țări ale UE.",
+      "ui": {
+        "country": "Țară",
+        "rate": "Cota TVA",
+        "customRate": "Altă cotă",
+        "modeLegend": "Suma este",
+        "modeNet": "Fără TVA (net)",
+        "modeGross": "Cu TVA (brut)",
+        "amount": "Sumă",
+        "net": "Net",
+        "vat": "TVA",
+        "gross": "Brut",
+        "standard": "standard",
+        "reduced": "redusă",
+        "ratesAsOf": "Cote verificate: {date}. Cotele speciale regionale și temporare nu sunt incluse. Pentru situații importante, confirmă la autoritatea fiscală.",
+        "notANumber": "Scrie doar un număr, de ex. 120,50",
+        "rateInvalid": "Scrie o cotă între 0 și 100."
+      }
+    },
+    "working-days": {
+      "name": "Calculator zile lucrătoare",
+      "description": "Numără zilele lucrătoare dintre două date, cu sărbătorile legale.",
+      "keywords": ["zile lucrătoare", "zile de lucru", "sărbători", "sărbători legale", "zile libere", "date", "termen"],
+      "title": "Calculator de zile lucrătoare",
+      "metaDescription": "Calculator gratuit de zile lucrătoare pentru toate cele 27 de țări UE. Numără zilele dintre două date sau adaugă-le la o dată, cu sărbătorile legale.",
+      "ui": {
+        "country": "Țară",
+        "mode": "Ce ai nevoie?",
+        "modeBetween": "Numără zilele dintre două date",
+        "modeAdd": "Adaugă zile lucrătoare la o dată",
+        "start": "Data de început",
+        "end": "Data de sfârșit",
+        "amount": "Numărul de zile lucrătoare",
+        "working": "Zile lucrătoare",
+        "resultDate": "Data",
+        "breakdown": "Zile calendaristice: {calendar}. Dintre acestea, zile de weekend: {weekend}, sărbători legale în zile lucrătoare: {holidays}. Data de început și cea de sfârșit sunt incluse.",
+        "addNote": "{n} {n|zi lucrătoare|zile lucrătoare|de zile lucrătoare} după data de început. Data de început nu se numără.",
+        "subtractNote": "{n} {n|zi lucrătoare|zile lucrătoare|de zile lucrătoare} înainte de data de început.",
+        "zeroNote": "Data de început sau, dacă nu este zi lucrătoare, următoarea zi lucrătoare.",
+        "holidaysInRange": "Sărbători legale în zile lucrătoare",
+        "holidaysSkipped": "Sărbători legale sărite",
+        "inLieu": "{name} (zi liberă în schimb)",
+        "countPartial": "Consideră libere și: {names} (nu toată lumea le are)",
+        "badDate": "Scrie o dată între {min} și {max}.",
+        "badAmount": "Scrie un număr întreg, de ex. 10 sau -5.",
+        "scope": "Sâmbăta și duminica sunt weekend. Sunt incluse doar sărbătorile naționale: sărbătorile regionale (de ex. în Germania, Spania sau Austria) și zilele libere ale firmelor nu sunt incluse. Date despre sărbători verificate: {date}."
+      }
+    },
+    "compress-image": {
+      "name": "Comprimă imagini",
+      "description": "Micșorează fotografiile fără pierdere vizibilă de calitate.",
+      "keywords": ["comprimă", "comprimare", "imagine", "fotografie", "poză", "jpg", "png", "webp", "micșorează"],
+      "title": "Comprimă imagini",
+      "metaDescription": "Comprimare gratuită de imagini JPG, PNG și WebP. Micșorează fotografiile pe dispozitivul tău: nimic nu este încărcat.",
+      "ui": {
+        "action": "Comprimă imaginile",
+        "format": "Salvează ca",
+        "formatSame": "La fel ca originalul",
+        "kept": "Deja bine comprimată. Originalul a fost păstrat.",
+        "pngNote": "Fișierele PNG se micșorează rar ca PNG. Pentru un fișier mult mai mic, salvează-le ca JPG sau WebP.",
+        "summary": "Gata. {n} {n|imagine|imagini|de imagini}, în total cu {percent}% mai puțin.",
+        "summaryNone": "Gata. Aceste imagini sunt deja cât de mici le poate face această setare."
+      }
+    },
+    "resize-image": {
+      "name": "Redimensionează imagini",
+      "description": "Schimbă lățimea și înălțimea unei imagini.",
+      "keywords": ["redimensionează", "dimensiune", "imagine", "fotografie", "poză", "scalare", "pixeli"],
+      "title": "Redimensionează imagini",
+      "metaDescription": "Redimensionare gratuită de imagini. Setează lățimea și înălțimea în pixeli sau procente pentru JPG, PNG și WebP, pe dispozitivul tău.",
+      "ui": {
+        "action": "Redimensionează",
+        "modeLegend": "Redimensionează în",
+        "modePixels": "Pixeli",
+        "modePercent": "Procente",
+        "width": "Lățime",
+        "height": "Înălțime",
+        "percent": "Dimensiune",
+        "auto": "auto",
+        "keepRatio": "Păstrează proporțiile",
+        "pixelsHint": "Lasă un câmp gol pentru a păstra proporțiile. Dacă le completezi pe ambele, imaginea se încadrează în acele dimensiuni.",
+        "needSize": "Scrie o lățime, o înălțime sau ambele.",
+        "invalid": "Scrie numere întregi între 1 și 20000.",
+        "invalidPercent": "Scrie un procent între 1 și 500.",
+        "info": "{from} → {to} px",
+        "summary": "Gata. {n} {n|imagine redimensionată|imagini redimensionate|de imagini redimensionate}."
+      }
+    },
+    "convert-image": {
+      "name": "Convertește imagini",
+      "description": "Convertește între PNG, JPG și WebP.",
+      "keywords": ["convertește", "conversie", "transformă", "png", "jpg", "jpeg", "webp", "format", "imagine"],
+      "title": "Convertește imagini",
+      "metaDescription": "Conversie gratuită de imagini între PNG, JPG și WebP. Rulează pe dispozitivul tău, nimic nu este încărcat.",
+      "ui": {
+        "action": "Convertește imaginile",
+        "to": "Convertește în",
+        "jpgNote": "JPG nu are transparență: zonele transparente devin albe.",
+        "summary": "Gata. {n} {n|imagine convertită|imagini convertite|de imagini convertite} în {format}."
+      }
+    },
+    "crop-image": {
+      "name": "Decupează o imagine",
+      "description": "Decupează dintr-o imagine partea de care ai nevoie.",
+      "keywords": ["decupează", "taie", "decupare", "imagine", "fotografie", "poză"],
+      "title": "Decupează o imagine",
+      "metaDescription": "Decupare gratuită de imagini. Decupează partea de care ai nevoie, cu proporțiile 1:1, 4:3 și 16:9. Rulează pe dispozitivul tău.",
+      "ui": {
+        "choose": "Alege o imagine de decupat",
+        "ratio": "Proporții",
+        "free": "Libere",
+        "original": "Originale",
+        "action": "Decupează și descarcă",
+        "another": "Alege altă imagine",
+        "sizeLabel": "Dimensiunea decupajului",
+        "size": "{w} × {h} px",
+        "areaLabel": "Zona de decupare. Trage pentru a o muta sau folosește săgețile. Shift cu săgeți o redimensionează.",
+        "handle": "Redimensionează din acest colț",
+        "done": "Gata. {name} este salvat ({w} × {h} px)."
+      }
+    },
+    "remove-metadata": {
+      "name": "Elimină metadatele",
+      "description": "Elimină din fotografii locația și datele camerei.",
+      "keywords": ["exif", "gps", "locație", "metadate", "confidențialitate", "fotografie", "poză", "elimină"],
+      "title": "Elimină metadatele fotografiilor",
+      "metaDescription": "Elimină din fotografii datele EXIF, locația GPS și datele camerei. Calitatea JPG rămâne exact aceeași. Rulează pe dispozitivul tău.",
+      "ui": {
+        "action": "Elimină metadatele",
+        "found": "Eliminat: {items}",
+        "nothingFound": "Nu s-au găsit metadate. Fișier neschimbat.",
+        "location": "locație",
+        "camera": "date despre cameră",
+        "dates": "date calendaristice",
+        "other": "alte date",
+        "thumbnail": "miniatură ascunsă",
+        "unsupported": "Aici pot fi curățate doar fișiere JPG, PNG și WebP.",
+        "howItWorks": "La fișierele JPG se elimină doar blocurile de metadate. Fotografia în sine nu este salvată din nou, deci calitatea rămâne exact aceeași. Profilurile de culoare sunt păstrate.",
+        "summary": "Gata. {n} {n|fotografie verificată|fotografii verificate|de fotografii verificate}.",
+        "summaryLocation": "Gata. {n} {n|fotografie verificată|fotografii verificate|de fotografii verificate}. Cu locație, acum eliminată: {g}."
+      }
+    },
+    "heic-to-jpg": {
+      "name": "HEIC în JPG",
+      "description": "Convertește fotografiile de pe iPhone în JPG.",
+      "keywords": ["heic", "heif", "iphone", "jpg", "convertește", "fotografie", "poză"],
+      "title": "HEIC în JPG",
+      "metaDescription": "Conversie gratuită din HEIC în JPG pentru fotografii de pe iPhone. Unul sau mai multe fișiere, în browser. Nimic nu este încărcat, iar locația este omisă.",
+      "ui": {
+        "action": "Convertește în JPG",
+        "privacy": "În JPG ajunge doar imaginea: locația, datele camerei și alte date ale fotografiei nu sunt copiate.",
+        "summary": "Gata. {n} {n|fotografie convertită|fotografii convertite|de fotografii convertite}."
+      }
+    },
+    "jpg-to-pdf": {
+      "name": "JPG în PDF",
+      "description": "Pune fotografiile într-un singur PDF.",
+      "keywords": ["jpg", "jpeg", "png", "imagine", "fotografie", "pdf", "convertește", "scanare"],
+      "title": "JPG în PDF",
+      "metaDescription": "Conversie gratuită din JPG în PDF. Pune fotografii și scanări (JPG, PNG, WebP) într-un singur PDF cu pagini A4, Letter sau cât fotografia.",
+      "ui": {
+        "action": "Creează PDF",
+        "pageSize": "Dimensiunea paginii",
+        "sizeFit": "Cât fotografia",
+        "sizeA4": "A4",
+        "sizeLetter": "Letter",
+        "margin": "Margine",
+        "marginNone": "Fără",
+        "marginSmall": "Mică",
+        "marginLarge": "Mare",
+        "done": "Gata. {n} {n|pagină|pagini|de pagini}, {size}.",
+        "needOne": "Adaugă cel puțin o fotografie.",
+        "fileName": "fotografii.pdf"
+      }
+    },
+    "merge-pdf": {
+      "name": "Unește PDF",
+      "description": "Unește mai multe fișiere PDF într-unul singur.",
+      "keywords": ["unește", "unire", "combină", "îmbină", "pdf"],
+      "title": "Unește PDF",
+      "metaDescription": "Unire gratuită de PDF-uri. Combină mai multe fișiere PDF într-unul singur, în ordinea dorită. Rulează pe dispozitivul tău: fișierele nu sunt încărcate.",
+      "ui": {
+        "action": "Unește PDF-urile",
+        "needTwo": "Adaugă cel puțin două fișiere PDF care pot fi citite.",
+        "done": "Gata. {files} {files|fișier|fișiere|de fișiere}, {pages} {pages|pagină|pagini|de pagini}, {size}.",
+        "skipped": "{n} {n|fișier a fost omis|fișiere au fost omise|de fișiere au fost omise}, vezi lista."
+      }
+    },
+    "split-pdf": {
+      "name": "Împarte PDF",
+      "description": "Împarte un PDF sau alege paginile de care ai nevoie.",
+      "keywords": ["împarte", "separă", "extrage", "pagini", "divide", "pdf"],
+      "title": "Împarte PDF",
+      "metaDescription": "Împărțire gratuită de PDF-uri. Alege paginile cu un clic sau scrie intervale, de ex. 1-3, 7, și salvează-le ca un singur PDF sau ca fișiere separate.",
+      "ui": {
+        "choose": "Alege un PDF de împărțit",
+        "outputLegend": "Salvează ca",
+        "outputOne": "Un singur PDF cu aceste pagini",
+        "outputEach": "Fiecare pagină ca PDF separat (ZIP)",
+        "action": "Împarte PDF",
+        "another": "Alege alt PDF",
+        "doneOne": "Gata. {name} are {n} {n|pagină|pagini|de pagini}.",
+        "doneEach": "Gata. {n} {n|PDF separat|PDF-uri separate|de PDF-uri separate} într-un singur fișier ZIP."
+      }
+    },
+    "rotate-pdf": {
+      "name": "Rotește PDF",
+      "description": "Rotește paginile PDF în poziția corectă.",
+      "keywords": ["rotește", "rotire", "întoarce", "orientare", "pdf", "pagini"],
+      "title": "Rotește PDF",
+      "metaDescription": "Rotire gratuită de PDF-uri. Rotește toate paginile sau doar unele în poziția corectă, cu previzualizare. Rulează pe dispozitivul tău.",
+      "ui": {
+        "choose": "Alege un PDF de rotit",
+        "allLeft": "Toate la stânga",
+        "allRight": "Toate la dreapta",
+        "reset": "Anulează tot",
+        "left": "Rotește pagina {n} la stânga",
+        "right": "Rotește pagina {n} la dreapta",
+        "action": "Salvează PDF-ul rotit",
+        "another": "Alege alt PDF",
+        "nothing": "Rotește mai întâi cel puțin o pagină.",
+        "done": "Gata. {name} este pregătit, cu {n} {n|pagină rotită|pagini rotite|de pagini rotite}.",
+        "hint": "Paginile individuale se rotesc cu butoanele de sub fiecare pagină."
+      }
+    },
+    "compress-pdf": {
+      "name": "Comprimă PDF",
+      "description": "Micșorează un fișier PDF.",
+      "keywords": ["comprimă", "comprimare", "micșorează", "mai mic", "dimensiune", "pdf"],
+      "title": "Comprimă PDF",
+      "metaDescription": "Comprimare gratuită de PDF-uri. Micșorează scanările și PDF-urile cu fotografii, iar textul rămâne clar și selectabil. Nimic nu este încărcat.",
+      "ui": {
+        "choose": "Alege un PDF de comprimat",
+        "another": "Alege alt PDF",
+        "action": "Comprimă PDF",
+        "working": "Se comprimă… Fișierele mari pot dura un minut.",
+        "level": "Cât de mic?",
+        "level_light": "Puțin mai mic",
+        "level_light_hint": "Cea mai bună calitate. Potrivit pentru tipărire.",
+        "level_recommended": "Recomandat",
+        "level_recommended_hint": "Un echilibru bun pentru e-mail și formulare online.",
+        "level_strong": "Cât mai mic",
+        "level_strong_hint": "Fotografiile sunt mai puțin clare. Potrivit pentru citit pe ecran.",
+        "howItWorks": "Fotografiile și scanările din PDF sunt salvate la o dimensiune mai mică. Textul, fonturile și desenele rămân neschimbate, deci textul este clar și poate fi selectat.",
+        "done": "Gata. {before} → {after} (cu {percent}% mai puțin). {n} {n|imagine micșorată|imagini micșorate|de imagini micșorate}.",
+        "noGainImages": "Acest PDF este deja mic: imaginile lui nu pot fi micșorate mai mult. Nu a fost creată o versiune mai mică.",
+        "noGainText": "Acest PDF nu are fotografii de micșorat. Conține mai ales text și grafică, care ocupă deja puțin spațiu. Nu a fost creată o versiune mai mică."
+      }
+    },
+    "pdf-to-jpg": {
+      "name": "PDF în JPG",
+      "description": "Salvează paginile PDF ca imagini.",
+      "keywords": ["pdf", "jpg", "imagine", "fotografie", "convertește", "pagini", "png"],
+      "title": "PDF în JPG",
+      "metaDescription": "Conversie gratuită din PDF în JPG. Salvează toate paginile sau doar unele ca imagini JPG sau PNG, la rezoluția dorită. Nimic nu este încărcat.",
+      "ui": {
+        "choose": "Alege un PDF",
+        "another": "Alege alt PDF",
+        "action": "Salvează ca imagini",
+        "format": "Tipul imaginii",
+        "resolution": "Rezoluție",
+        "dpi72": "Ecran (72 dpi)",
+        "dpi150": "Standard (150 dpi)",
+        "dpi300": "Tipărire (300 dpi)",
+        "progress": "Pagina {i} din {n}…",
+        "doneOne": "Gata. {name} este salvat.",
+        "doneMany": "Gata. {n} {n|imagine|imagini|de imagini} într-un singur fișier ZIP.",
+        "limited": "Unele pagini erau foarte mari, așa că au fost salvate la o rezoluție mai mică.",
+        "noPreview": "Acest PDF nu poate fi desenat în acest browser. Încearcă altul."
+      }
+    },
+    "sign-pdf": {
+      "name": "Semnează PDF",
+      "description": "Desenează sau scrie semnătura și așaz-o pe pagină.",
+      "keywords": ["semnează", "semnătură", "pdf", "completează", "contract"],
+      "title": "Semnează PDF",
+      "metaDescription": "Semnare gratuită de PDF-uri. Desenează, scrie sau adaugă semnătura și așaz-o pe orice pagină. Documentul și semnătura nu sunt încărcate niciodată.",
+      "ui": {
+        "choose": "Alege un PDF de semnat",
+        "another": "Alege alt PDF",
+        "noPreview": "Acest PDF nu poate fi afișat în acest browser. Încearcă altul.",
+        "step1": "1. Semnătura ta",
+        "step2": "2. Așaz-o pe pagină",
+        "method": "Cum vrei să semnezi?",
+        "method_draw": "Desenează",
+        "method_type": "Scrie",
+        "method_upload": "Adaugă o imagine",
+        "drawHint": "Semnează cu mouse-ul, degetul sau stylusul.",
+        "clear": "Șterge",
+        "typeLabel": "Numele tău",
+        "uploadHint": "O fotografie sau o scanare a semnăturii pe hârtie albă. Fundalul alb este eliminat.",
+        "uploadButton": "Alege o imagine",
+        "ink": "Culoare",
+        "ink_black": "Negru",
+        "ink_blue": "Albastru",
+        "use": "Folosește această semnătură",
+        "empty_draw": "Desenează mai întâi semnătura.",
+        "empty_type": "Scrie mai întâi numele.",
+        "empty_upload": "Alege mai întâi o imagine a semnăturii.",
+        "placeHint": "Trage semnătura pentru a o muta. Trage de colț pentru a o redimensiona. De la tastatură: săgețile o mută, Shift + săgeți o redimensionează, Delete o elimină.",
+        "prev": "Pagina anterioară",
+        "next": "Pagina următoare",
+        "pageOf": "Pagina {n} din {total}",
+        "addHere": "Adaugă semnătura pe această pagină",
+        "change": "Schimbă semnătura",
+        "remove": "Elimină această semnătură",
+        "boxLabel": "Semnătură pe pagina {n}",
+        "save": "Salvează PDF-ul semnat",
+        "nothingPlaced": "Adaugă mai întâi semnătura pe o pagină.",
+        "notCertified": "Instrumentul adaugă o imagine a semnăturii tale. Nu este o semnătură digitală certificată (precum semnătura electronică calificată).",
+        "done": "Gata. {name} este salvat cu {n} {n|semnătură|semnături|de semnături} pe {pages} {pages|pagină|pagini|de pagini}. Semnătura ta nu a fost păstrată nicăieri."
+      }
+    }
+  },
+  "images": {
+    "listLabel": "Imagini alese",
+    "remove": "Elimină {name}",
+    "clear": "Golește lista",
+    "download": "Descarcă",
+    "downloadName": "Descarcă {name}",
+    "downloadAll": "Descarcă tot (ZIP)",
+    "working": "Se procesează imaginea {done} din {total}…",
+    "busy": "Se procesează…",
+    "maxFiles": "Numărul maxim de imagini o dată: {n}. Restul nu au fost adăugate.",
+    "noneDone": "Nicio imagine nu a putut fi procesată. Vezi observațiile din listă.",
+    "someFailed": "{n} {n|imagine nu a reușit|imagini nu au reușit|de imagini nu au reușit}, vezi lista.",
+    "smaller": "cu {n}% mai puțin",
+    "larger": "cu {n}% mai mult",
+    "sameSize": "aceeași dimensiune",
+    "quality": "Calitate",
+    "qualityHint": "Mai mică = fișier mai mic. La 70–80% majoritatea oamenilor nu văd diferența.",
+    "reasons": {
+      "unreadable": "Această imagine nu poate fi citită. Poate fi deteriorată sau într-un format pe care acest browser nu îl deschide.",
+      "tooManyPixels": "Prea mulți pixeli pentru acest dispozitiv. Redimensionează mai întâi imaginea.",
+      "formatUnsupported": "Acest browser nu poate salva în acest format. Alege JPG sau PNG.",
+      "failed": "Ceva nu a mers. Încearcă din nou sau folosește alt browser.",
+      "notSupported": "Acest tip de fișier nu este acceptat aici."
+    }
+  },
+  "pdf": {
+    "listLabel": "Fișiere alese, în ordine",
+    "moveUp": "Mută {name} mai sus",
+    "moveDown": "Mută {name} mai jos",
+    "remove": "Elimină {name}",
+    "pages": "{n} {n|pagină|pagini|de pagini}",
+    "working": "Se procesează…",
+    "download": "Descarcă {name}",
+    "downloadAll": "Descarcă tot (ZIP)",
+    "maxFiles": "Numărul maxim de fișiere o dată: {n}. Restul nu au fost adăugate.",
+    "stillReading": "Fișierele încă se citesc. Încearcă din nou peste o clipă.",
+    "loadingPages": "Se încarcă paginile…",
+    "pageLabel": "Pagina {n}",
+    "previewFailed": "Previzualizarea nu este disponibilă pentru acest fișier, dar instrumentul funcționează în continuare.",
+    "reasons": {
+      "encrypted": "Acest PDF este protejat cu parolă. Elimină parola în programul tău PDF, apoi încearcă din nou.",
+      "unreadable": "Acest PDF nu poate fi citit. Poate fi deteriorat sau poate nu este un PDF adevărat.",
+      "failed": "Ceva nu a mers. Încearcă din nou sau folosește alt browser.",
+      "tooManyPixels": "Această fotografie are prea mulți pixeli pentru acest dispozitiv. Redimensioneaz-o mai întâi.",
+      "formatUnsupported": "Acest browser nu poate pregăti această fotografie. Convertește-o mai întâi în JPG."
+    },
+    "rangesLabel": "Pagini",
+    "rangesHint": "Dă clic pe paginile de mai jos sau scrie intervale, de ex. 1-3, 7, 10-",
+    "all": "Selectează tot",
+    "none": "Deselectează tot",
+    "selected": "Pagini selectate: {n} din {total}",
+    "pageToggle": "Pagina {n}",
+    "ranges": {
+      "empty": "Alege cel puțin o pagină.",
+      "invalid": "„{part}” nu este o pagină sau un interval. Folosește numere, de ex. 2 sau 4-6.",
+      "outOfRange": "„{part}” este în afara acestui PDF. Are {total} {total|pagină|pagini|de pagini}."
+    }
+  },
+  "notFound": {
+    "title": "Pagina nu a fost găsită",
+    "text": "Această pagină nu există sau a fost mutată. Caută mai sus un instrument sau mergi la pagina principală.",
+    "home": "Vezi toate instrumentele"
+  },
+  "legal": {
+    "updated": "Ultima actualizare: {date}",
+    "translation": "Aceasta este o traducere. Dacă diferă de versiunea în engleză, se aplică versiunea în engleză:",
+    "emailPending": "o adresă de contact care va apărea pe această pagină înainte de lansare",
+    "contents": "Pe această pagină",
+    "privacy": {
+      "title": "Confidențialitate",
+      "metaDescription": "Cum tratează tiho datele tale: fișierele și textul nu părăsesc niciodată dispozitivul tău. Fără cookie-uri, fără analiză de trafic, fără conturi.",
+      "lead": "Fișierele tale și tot ce scrii rămân pe dispozitivul tău. tiho nu colectează date cu caracter personal, nu setează cookie-uri și nu folosește instrumente de analiză a traficului.",
+      "sections": [
+        {
+          "heading": "Cine administrează tiho",
+          "body": [
+            "tiho este un site gratuit administrat de {operator}, fără reclame și fără funcții cu plată. Pentru întrebări despre confidențialitate, scrie la {email}."
+          ]
+        },
+        {
+          "heading": "Fișierele și textul tău",
+          "body": [
+            "Fiecare instrument rulează în browserul tău. Când deschizi un fișier, browserul îl citește în memoria acestui dispozitiv, iar instrumentul lucrează cu el acolo. Fișierele, textul, semnăturile și rezultatele nu ne sunt trimise niciodată nici nouă, nici altcuiva.",
+            "Poți verifica asta: deschide un instrument, apoi oprește conexiunea la internet. Instrumentul funcționează în continuare. Pe pagina fiecărui instrument explicăm cum poți urmări traficul de rețea în instrumentele pentru dezvoltatori ale browserului.",
+            "Site-ul îi spune browserului tău, printr-o regulă de securitate numită Content Security Policy, că se poate conecta doar la tiho. Browserul tău aplică această regulă."
+          ]
+        },
+        {
+          "heading": "Ce se păstrează pe dispozitivul tău",
+          "body": [
+            "Câteva lucruri se păstrează în browserul tău, ca să funcționeze ceea ce folosești. Ele rămân pe dispozitivul tău și nu ne sunt trimise niciodată:",
+            {
+              "list": [
+                "alegerea ta între tema luminoasă și cea întunecată;",
+                "instrumentele marcate ca favorite și ultimele șase instrumente folosite (doar numele instrumentelor, niciodată numele sau conținutul fișierelor);",
+                "fișierele trase pe pagina principală, pentru o clipă, ca să fie predate instrumentului ales. Instrumentul le preia și sunt șterse imediat. Un fișier care nu este preluat este ignorat după 10 minute și se șterge la următoarea deschidere a paginii principale sau a unui instrument;",
+                "o copie a fișierelor site-ului însuși, ca să se deschidă repede și să funcționeze fără internet."
+              ]
+            },
+            "Acestea sunt necesare pentru funcțiile pe care le ceri și nimic din ele nu te urmărește, de aceea nu există un banner de consimțământ. Pentru a le elimina, șterge datele acestui site din setările browserului."
+          ]
+        },
+        {
+          "heading": "Găzduire și jurnale de server",
+          "body": [
+            "Site-ul este livrat de Cloudflare, Inc. Ca orice server web, Cloudflare prelucrează datele tehnice ale fiecărei solicitări, cum ar fi adresa IP, tipul browserului și pagina cerută, pentru a livra site-ul și a-l proteja împotriva atacurilor. Nu folosim analiza de trafic Cloudflare și nu urmărim vizitatorii individuali.",
+            "Temeiul juridic este interesul nostru legitim de a administra un site sigur (art. 6 alin. (1) lit. (f) din RGPD). Cloudflare poate prelucra aceste date în afara UE; [politica de confidențialitate Cloudflare](https://www.cloudflare.com/privacypolicy/) descrie cum sunt protejate."
+          ]
+        },
+        {
+          "heading": "Dacă ne scrii",
+          "body": [
+            "Dacă ne scrii un e-mail, folosim adresa și mesajul tău doar pentru a răspunde și le ștergem când conversația s-a încheiat. Temeiul juridic este solicitarea ta (art. 6 alin. (1) lit. (b) din RGPD)."
+          ]
+        },
+        {
+          "heading": "Drepturile tale",
+          "body": [
+            "Conform RGPD, poți întreba ce date avem despre tine, poți cere corectarea sau ștergerea lor, te poți opune utilizării lor și poți depune o plângere la autoritatea pentru protecția datelor din țara ta. Deoarece tiho nu colectează date cu caracter personal, de obicei nu există nimic de arătat sau de șters, dar poți întreba oricând."
+          ]
+        },
+        {
+          "heading": "Modificări",
+          "body": [
+            "Dacă această pagină se modifică în mod semnificativ, se schimbă și data de sus."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Termeni de utilizare",
+      "metaDescription": "Termenii de utilizare a tiho: instrumente gratuite care rulează pe dispozitivul tău, oferite ca atare, cu rezultate cu titlu informativ.",
+      "lead": "tiho se folosește gratuit. Nu există cont și nu trebuie să te înregistrezi. Prin folosirea site-ului, accepți acești termeni.",
+      "sections": [
+        {
+          "heading": "Instrumentele",
+          "body": [
+            "Instrumentele rulează pe dispozitivul tău și sunt oferite ca atare. Avem grijă să fie corecte și fiabile, dar nu putem promite că nu au erori sau că sunt mereu disponibile. Păstrează fișierele originale până când ai verificat rezultatele."
+          ]
+        },
+        {
+          "heading": "Rezultatele au caracter informativ",
+          "body": [
+            "Calculatoarele și instrumentele de verificare (TVA, IBAN, procente, zile lucrătoare și sărbători legale) dau rezultate cu titlu informativ. Cotele TVA și sărbătorile sunt verificate la data afișată la fiecare instrument; regulile se schimbă, iar sărbătorile regionale nu sunt incluse. Pentru decizii fiscale, salariale, juridice sau de plată, confirmă la sursa oficială."
+          ]
+        },
+        {
+          "heading": "Semnături",
+          "body": [
+            "Instrumentul Semnează PDF pune pe document o imagine a semnăturii tale. Nu este o semnătură electronică avansată sau calificată în sensul regulamentului UE eIDAS. Acceptarea unui document semnat depinde de persoana sau organizația care îl primește."
+          ]
+        },
+        {
+          "heading": "Fișierele tale",
+          "body": [
+            "Ești responsabil pentru fișierele cu care lucrezi și pentru faptul că ai dreptul să le modifici. Noi nu le vedem niciodată."
+          ]
+        },
+        {
+          "heading": "Utilizare corectă",
+          "body": [
+            "Nu încerca să ataci, să supraîncarci sau să perturbi site-ul și nu îl folosi pentru a face rău altora."
+          ]
+        },
+        {
+          "heading": "Răspundere",
+          "body": [
+            "În măsura permisă de lege, nu răspundem pentru pierderi rezultate din folosirea instrumentelor, cum ar fi fișiere pierdute sau deteriorate ori decizii luate pe baza rezultatelor. Nimic din acești termeni nu limitează o răspundere care nu poate fi limitată prin lege, iar drepturile tale de consumator conform legislației țării tale rămân neschimbate."
+          ]
+        },
+        {
+          "heading": "Open source",
+          "body": [
+            "tiho este construit cu software open source. [Informațiile open source](/licenses/) enumeră toate bibliotecile și fonturile, împreună cu licențele lor."
+          ]
+        },
+        {
+          "heading": "Modificări și contact",
+          "body": [
+            "Putem actualiza acești termeni; data de sus arată cea mai recentă versiune. Întrebări: {email}."
+          ]
+        }
+      ]
+    },
+    "licenses": {
+      "title": "Informații open source",
+      "metaDescription": "Bibliotecile și fonturile open source din care este construit tiho, împreună cu licențele lor.",
+      "lead": "tiho este construit cu aceste biblioteci și fonturi open source. Mulțumim tuturor celor care le întrețin.",
+      "tableName": "Componentă",
+      "tableUse": "Folosită pentru",
+      "tableLicense": "Licență",
+      "fullTexts": "Textele complete ale licențelor pentru tot ce este livrat cu site-ul se găsesc în [third-party-licenses.txt](/third-party-licenses.txt) (în engleză).",
+      "lgplHeading": "Decodorul HEIC (LGPL)",
+      "lgpl": [
+        "Instrumentul HEIC în JPG folosește libheif-js, care conține libheif și libde265, sub licența GNU Lesser General Public License versiunea 3. Nu este inclus în codul propriu al tiho: browserul îl încarcă drept fișier separat, nemodificat, [/vendor/libheif/libheif-bundle.mjs](/vendor/libheif/libheif-bundle.mjs), și doar când folosești HEIC în JPG.",
+        "Poți înlocui acel fișier cu propria versiune compatibilă. Textele licențelor (LGPL și GPL) sunt la [/vendor/libheif/LICENSE](/vendor/libheif/LICENSE), iar codul sursă la [github.com/catdad-experiments/libheif-js](https://github.com/catdad-experiments/libheif-js) și [github.com/strukturag/libheif](https://github.com/strukturag/libheif)."
+      ],
+      "ownHeading": "tiho însuși",
+      "own": "Numele tiho, logoul și textele site-ului aparțin {operator}."
+    }
+  },
+  "noticeUses": {
+    "Creating and editing PDFs": "Crearea și editarea fișierelor PDF",
+    "Showing and rendering PDF pages": "Afișarea și desenarea paginilor PDF",
+    "ZIP files and compression": "Fișiere ZIP și comprimare",
+    "QR codes": "Coduri QR",
+    "Headings font": "Font pentru titluri",
+    "Text font": "Font pentru text",
+    "Typed signatures": "Semnături scrise",
+    "HEIC photos, loaded separately": "Fotografii HEIC, încărcate separat"
+  },
+  "holidays": {
+    "New Year's Day": "Anul Nou",
+    "Epiphany": "Boboteaza",
+    "Easter Monday": "A doua zi de Paști",
+    "National Holiday": "Sărbătoare națională",
+    "Ascension Day": "Înălțarea Domnului",
+    "Whit Monday": "A doua zi de Rusalii",
+    "Corpus Christi": "Corpus Christi (Joia Verde)",
+    "Assumption Day": "Adormirea Maicii Domnului",
+    "National Day": "Ziua Națională",
+    "All Saints' Day": "Ziua Tuturor Sfinților",
+    "Immaculate Conception": "Imaculata Concepție",
+    "Christmas Day": "Crăciunul",
+    "St Stephen's Day": "Sfântul Ștefan",
+    "Labour Day": "Ziua Muncii",
+    "Armistice Day": "Ziua Armistițiului",
+    "Liberation Day": "Ziua Eliberării",
+    "Good Friday": "Vinerea Mare",
+    "Holy Saturday": "Sâmbăta Mare",
+    "Easter Sunday": "Duminica Paștelui",
+    "St George's Day": "Sfântul Gheorghe",
+    "Education and Culture Day": "Ziua Educației și Culturii",
+    "Unification Day": "Ziua Unificării",
+    "Independence Day": "Ziua Independenței",
+    "Christmas Eve": "Ajunul Crăciunului",
+    "Christmas (second day)": "A doua zi de Crăciun",
+    "Statehood Day": "Ziua Statalității",
+    "Anti-Fascist Struggle Day": "Ziua Luptei Antifasciste",
+    "Victory and Homeland Thanksgiving Day": "Ziua Victoriei și a Recunoștinței față de Patrie",
+    "Remembrance Day": "Ziua Comemorării",
+    "Green Monday": "Lunea Verde",
+    "Greek Independence Day": "Ziua Independenței Greciei",
+    "Cyprus National Day": "Ziua Națională a Ciprului",
+    "Easter Tuesday": "A treia zi de Paști",
+    "Whit Monday (Kataklysmos)": "A doua zi de Rusalii (Kataklysmos)",
+    "Ochi Day": "Ziua Ochi",
+    "Boxing Day": "A doua zi de Crăciun",
+    "Saints Cyril and Methodius Day": "Sfinții Chiril și Metodiu",
+    "Jan Hus Day": "Ziua lui Jan Hus",
+    "Independent Czechoslovak State Day": "Ziua Statului Cehoslovac Independent",
+    "Struggle for Freedom and Democracy Day": "Ziua Luptei pentru Libertate și Democrație",
+    "Maundy Thursday": "Joia Mare",
+    "General Prayer Day": "Ziua Mare a Rugăciunii",
+    "Constitution Day": "Ziua Constituției",
+    "Second Day of Christmas": "A doua zi de Crăciun",
+    "New Year's Eve": "Ajunul Anului Nou",
+    "Spring Day": "Ziua Primăverii",
+    "Pentecost": "Rusaliile",
+    "Victory Day": "Ziua Victoriei",
+    "Midsummer Day": "Ziua Solstițiului de Vară",
+    "Restoration of Independence Day": "Ziua Restaurării Independenței",
+    "May Day": "1 Mai",
+    "Midsummer Eve": "Ajunul Solstițiului de Vară",
+    "Victory in Europe Day": "Ziua Victoriei în Europa",
+    "Bastille Day": "Ziua Națională a Franței",
+    "German Unity Day": "Ziua Unității Germane",
+    "Clean Monday": "Lunea Curată",
+    "Synaxis of the Mother of God": "Soborul Maicii Domnului",
+    "St Brigid's Day": "Sfânta Brigid",
+    "St Patrick's Day": "Sfântul Patrick",
+    "May Bank Holiday": "Zi liberă în mai",
+    "June Bank Holiday": "Zi liberă în iunie",
+    "August Bank Holiday": "Zi liberă în august",
+    "October Bank Holiday": "Zi liberă în octombrie",
+    "Republic Day": "Ziua Republicii",
+    "St Francis of Assisi": "Sfântul Francisc de Assisi",
+    "Midsummer Eve (Līgo)": "Ajunul Solstițiului de Vară (Līgo)",
+    "Midsummer Day (Jāņi)": "Ziua Sfântului Ioan (Jāņi)",
+    "Proclamation Day": "Ziua Proclamării Republicii",
+    "Restoration of the State Day": "Ziua Restaurării Statului",
+    "All Souls' Day": "Ziua Morților",
+    "Europe Day": "Ziua Europei",
+    "St Paul's Shipwreck": "Naufragiul Sfântului Pavel",
+    "St Joseph's Day": "Sfântul Iosif",
+    "Freedom Day": "Ziua Libertății",
+    "Workers' Day": "Ziua Muncitorilor",
+    "Sette Giugno": "Sette Giugno",
+    "St Peter and St Paul": "Sfinții Petru și Pavel",
+    "King's Day": "Ziua Regelui",
+    "Portugal Day": "Ziua Portugaliei",
+    "Restoration of Independence": "Restaurarea Independenței",
+    "New Year's Day (second day)": "A doua zi de Anul Nou",
+    "St John the Baptist": "Sfântul Ioan Botezătorul",
+    "Union Day": "Ziua Unirii Principatelor Române",
+    "Children's Day": "Ziua Copilului",
+    "St Andrew's Day": "Sfântul Andrei",
+    "Victory over Fascism Day": "Ziua Victoriei asupra Fascismului",
+    "Slovak National Uprising Day": "Ziua Insurecției Naționale Slovace",
+    "Our Lady of Sorrows": "Maica Domnului a Durerilor",
+    "Prešeren Day": "Ziua lui Prešeren",
+    "Day of Uprising Against Occupation": "Ziua Rezistenței împotriva Ocupației",
+    "Labour Day (second day)": "Ziua Muncii (a doua zi)",
+    "Reformation Day": "Ziua Reformei",
+    "Independence and Unity Day": "Ziua Independenței și Unității"
+  }
+}

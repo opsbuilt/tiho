@@ -13,6 +13,10 @@ Tiho is a free browser toolbox: 20 everyday tools for PDFs, images, text and Eur
 - **Everyday:** word counter, QR codes, passwords, percentages
 - **European:** VAT calculator, IBAN check, working days with public holidays (27 EU countries)
 
+## Languages
+
+English, Slovene, Polish and Romanian. The translations have not been proofread yet: corrections are welcome as an issue.
+
 ## Run it on your computer
 
 Needs [Node.js](https://nodejs.org/) 26.

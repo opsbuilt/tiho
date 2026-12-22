@@ -4,5 +4,6 @@
 export const languages = [
   { code: 'en', label: 'EN', name: 'English', published: true, forms: ['one', 'other'] },
   { code: 'sl', label: 'SL', name: 'Slovenščina', published: true, country: 'SI', forms: ['one', 'two', 'few', 'other'] },
-  { code: 'pl', label: 'PL', name: 'Polski', published: false, country: 'PL', forms: ['one', 'few', 'many'] },
+  { code: 'pl', label: 'PL', name: 'Polski', published: true, country: 'PL', forms: ['one', 'few', 'many'] },
+  { code: 'ro', label: 'RO', name: 'Română', published: true, country: 'RO', forms: ['one', 'few', 'other'] },
 ];

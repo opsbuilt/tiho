@@ -77,6 +77,11 @@ test('plural forms follow each language', () => {
   assert.deepEqual([1, 2, 4, 5, 12, 22, 0].map((n) => t('a', { n })), ['strona', 'strony', 'strony', 'stron', 'stron', 'strony', 'stron']);
 });
 
+test('Romanian plurals: "de" from 20', () => {
+  setLanguage('ro', { a: '{n} {n|pagină|pagini|de pagini}' });
+  assert.deepEqual([1, 2, 19, 20, 101, 120].map((n) => t('a', { n })), ['1 pagină', '2 pagini', '19 pagini', '20 de pagini', '101 pagini', '120 de pagini']);
+});
+
 test('addresses and data names follow the language', () => {
   setLanguage('en', en);
   assert.equal(toolUrl('merge-pdf'), '/tools/merge-pdf/');

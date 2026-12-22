@@ -18,6 +18,7 @@ Thumbs.db
 /licenses/
 /sl/
 /pl/
+/ro/
 /public/manifest-*.webmanifest
 
 # Copied from node_modules by scripts/copy-vendor.js

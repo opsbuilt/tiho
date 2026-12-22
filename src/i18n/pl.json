@@ -1,0 +1,842 @@
+{
+  "site": {
+    "name": "tiho",
+    "shortTagline": "ciche narzędzia",
+    "tagline": "Ciche narzędzia. Twoje pliki zostają u Ciebie.",
+    "lead": "Codzienne narzędzia do PDF, zdjęć, tekstu i europejskich formalności. Działają na Twoim urządzeniu. Nic nie jest wysyłane.",
+    "homeTitle": "tiho: narzędzia, które nie wysyłają Twoich plików",
+    "homeDescription": "Bezpłatne narzędzia do PDF, zdjęć, tekstu, VAT i IBAN. Wszystko działa w Twojej przeglądarce. Bez wysyłania plików, bez kont, bez śledzenia.",
+    "toolTitleSuffix": "tiho",
+    "skipLink": "Przejdź do treści",
+    "noscript": "To narzędzie wymaga JavaScriptu. Działa na Twoim urządzeniu, więc nic nie jest nigdzie wysyłane. Włącz JavaScript i odśwież stronę."
+  },
+  "header": {
+    "home": "tiho, strona główna",
+    "search": "Szukaj narzędzi",
+    "shortcutWin": "Ctrl K",
+    "shortcutMac": "⌘ K",
+    "searchPlaceholder": "Szukaj narzędzi, np. połącz pdf",
+    "searchClose": "Zamknij wyszukiwanie",
+    "searchNoResults": "Brak pasujących narzędzi. Spróbuj krótszego słowa, np. pdf lub zdjęcie.",
+    "searchResultsLabel": "Narzędzia",
+    "language": "Język",
+    "languageLater": "wkrótce",
+    "themeToDark": "Włącz ciemny motyw",
+    "themeToLight": "Włącz jasny motyw"
+  },
+  "footer": {
+    "line": "Bez wysyłania plików. Bez kont. Bez plików cookie. Bez śledzenia.",
+    "nav": "Stopka",
+    "allTools": "Wszystkie narzędzia",
+    "copyright": "© 2026 tiho",
+    "privacy": "Prywatność",
+    "terms": "Warunki",
+    "licenses": "Informacje o open source"
+  },
+  "home": {
+    "categoriesHeading": "Wszystkie narzędzia",
+    "comingSoon": "Wkrótce",
+    "dropTitle": "Upuść dowolny plik i zobacz, co możesz z nim zrobić",
+    "dropHint": "PDF, zdjęcia, HEIC, tekst. Plik zostaje na Twoim urządzeniu.",
+    "dropFor": "Dla: {name}",
+    "dropMany": "{n} {n|plik|pliki|plików}",
+    "dropNote": "Wybierz narzędzie, a od razu otworzy się w nim: {names}. Plik jest przekazywany tylko wewnątrz tej przeglądarki.",
+    "dropNone": "Nie ma tu jeszcze narzędzia dla {name}. Tiho obsługuje pliki PDF, JPG, PNG, WebP, HEIC i tekstowe.",
+    "dropMixed": "Żadne narzędzie nie przyjmuje wszystkich tych typów plików naraz. Upuść pliki jednego typu, na przykład same PDF.",
+    "favourites": "Twoje ulubione",
+    "recent": "Ostatnio używane",
+    "clearRecent": "Wyczyść listę"
+  },
+  "categories": {
+    "pdf": "PDF",
+    "images": "Zdjęcia",
+    "everyday": "Na co dzień",
+    "european": "Europejskie"
+  },
+  "tool": {
+    "privacyPill": "Zostaje na Twoim urządzeniu",
+    "relatedHeading": "Podobne narzędzia",
+    "relatedNone": "Kolejne narzędzia są w drodze.",
+    "verifyHeading": "Skąd mam to wiedzieć?",
+    "verifyIntro": "Sprawdź samodzielnie. Zajmie to minutę.",
+    "verifySteps": [
+      "Naciśnij F12 (na Macu: Cmd Option I), aby otworzyć narzędzia deweloperskie.",
+      "Otwórz kartę Network (Sieć) i wyczyść listę.",
+      "Użyj tego narzędzia z plikiem lub tekstem.",
+      "Spójrz na listę: żadne żądanie nie zawiera Twoich danych. Nic nie zostało wysłane."
+    ],
+    "verifyOffline": "Możesz też najpierw wyłączyć internet. Narzędzie nadal działa.",
+    "favOff": "Dodaj do ulubionych",
+    "favOn": "W ulubionych"
+  },
+  "files": {
+    "choose": "Wybierz pliki",
+    "chooseOne": "Wybierz plik",
+    "dropHere": "Upuść pliki tutaj",
+    "dropHereOne": "Upuść plik tutaj",
+    "maxSize": "Maksymalnie {size}",
+    "errorTooLarge": "Plik {name} jest większy niż {size}. Wybierz mniejszy plik.",
+    "errorWrongType": "Pliku {name} nie można tu otworzyć. Wybierz plik typu {types}.",
+    "errorTooMany": "Wybieraj po jednym pliku.",
+    "errorRead": "Nie udało się odczytać pliku {name}. Zapisz go ponownie, a potem wybierz tutaj."
+  },
+  "tools": {
+    "word-counter": {
+      "name": "Licznik słów",
+      "title": "Licznik słów i znaków",
+      "description": "Licz słowa, znaki, zdania i czas czytania podczas pisania.",
+      "metaDescription": "Bezpłatny licznik słów i znaków. Liczy słowa, znaki ze spacjami i bez, zdania, akapity i czas czytania. Tekst nie opuszcza Twojego urządzenia.",
+      "keywords": ["słowa", "znaki", "litery", "licznik", "liczenie", "tekst", "długość", "czas czytania", "wypracowanie", "liczba znaków"],
+      "ui": {
+        "textLabel": "Twój tekst",
+        "textPlaceholder": "Wpisz lub wklej tekst.",
+        "openFile": "Albo otwórz plik tekstowy",
+        "fileTypes": ".txt lub .md",
+        "clear": "Wyczyść tekst",
+        "loaded": "Gotowe. Plik {name} jest wczytany.",
+        "cleared": "Tekst wyczyszczony.",
+        "words": "Słowa",
+        "characters": "Znaki",
+        "charactersNoSpaces": "Znaki bez spacji",
+        "sentences": "Zdania",
+        "paragraphs": "Akapity",
+        "readingTime": "Czas czytania",
+        "speakingTime": "Czas mówienia",
+        "underOneMinute": "< 1 min",
+        "minutes": "{n} min",
+        "statsHeading": "Wyniki"
+      }
+    },
+    "percentage-calculator": {
+      "name": "Kalkulator procentów",
+      "description": "Obliczaj procenty, podwyżki i rabaty.",
+      "keywords": ["procent", "procenty", "rabat", "zniżka", "podwyżka", "obniżka", "%"],
+      "title": "Kalkulator procentów",
+      "metaDescription": "Bezpłatny kalkulator procentów: X% z Y, jakim procentem jednej liczby jest druga, zmiana procentowa, dodawanie i odejmowanie procentu.",
+      "ui": {
+        "percentOfTitle": "Ile to jest X% z Y?",
+        "whatPercentTitle": "Jakim procentem Y jest X?",
+        "changeTitle": "Zmiana procentowa",
+        "addSubtractTitle": "Dodaj lub odejmij procent",
+        "percent": "Procent",
+        "of": "Z",
+        "result": "Wynik",
+        "value": "Wartość",
+        "total": "Całość",
+        "percentResult": "Procent",
+        "from": "Od",
+        "to": "Do",
+        "change": "Zmiana",
+        "increase": "Wzrost o {n}%",
+        "decrease": "Spadek o {n}%",
+        "noChange": "Bez zmian",
+        "amount": "Kwota",
+        "plus": "Plus",
+        "minus": "Minus",
+        "notANumber": "Wpisz samą liczbę, np. 12,5",
+        "undefined": "Niemożliwe przy 0"
+      }
+    },
+    "password-generator": {
+      "name": "Generator haseł",
+      "description": "Twórz silne, losowe hasła.",
+      "keywords": ["hasło", "hasła", "losowe", "bezpieczne", "generuj", "generator"],
+      "title": "Generator haseł",
+      "metaDescription": "Bezpłatny generator haseł. Silne losowe hasła z bezpiecznego generatora Twojej przeglądarki. Nigdy nie są zapisywane ani wysyłane.",
+      "ui": {
+        "output": "Twoje hasło",
+        "copy": "Kopiuj",
+        "copied": "Skopiowano.",
+        "copyFailed": "Kopiowanie się nie udało. Zaznacz hasło i skopiuj je ręcznie.",
+        "regenerate": "Nowe hasło",
+        "length": "Długość",
+        "lengthValue": "{n} {n|znak|znaki|znaków}",
+        "options": "Używane znaki",
+        "lower": "Małe litery (a–z)",
+        "upper": "Wielkie litery (A–Z)",
+        "digits": "Cyfry (0–9)",
+        "symbols": "Symbole (!@#…)",
+        "avoidSimilar": "Bez podobnych znaków (O i 0, l i 1)",
+        "needOne": "Wybierz co najmniej jeden rodzaj znaków.",
+        "strength": "Siła",
+        "weak": "Słabe",
+        "fair": "Średnie",
+        "strong": "Silne",
+        "veryStrong": "Bardzo silne",
+        "bits": "{label} · około {n} {n|bit|bity|bitów}",
+        "note": "Utworzone przez bezpieczny generator losowy Twojej przeglądarki. Nie jest zapisywane ani wysyłane."
+      }
+    },
+    "qr-code": {
+      "name": "Generator kodów QR",
+      "description": "Zamień link lub tekst w kod QR.",
+      "keywords": ["qr", "kod", "kod qr", "kod kreskowy", "link", "url", "wifi"],
+      "title": "Generator kodów QR",
+      "metaDescription": "Bezpłatny generator kodów QR. Zamień link lub tekst w kod QR i pobierz go jako PNG lub SVG. Powstaje na Twoim urządzeniu, bez rejestracji.",
+      "ui": {
+        "textLabel": "Tekst lub link",
+        "placeholder": "https://example.com",
+        "size": "Rozmiar PNG",
+        "downloadPng": "Pobierz PNG",
+        "downloadSvg": "Pobierz SVG",
+        "empty": "Wpisz coś, aby zobaczyć kod QR.",
+        "tooLong": "To za długi tekst na kod QR. Skróć go do około 2000 znaków.",
+        "preview": "Kod QR dla Twojego tekstu",
+        "ready": "Gotowe. Zeskanuj go aparatem telefonu, aby go sprawdzić.",
+        "downloaded": "Gotowe. Plik {name} jest zapisany."
+      }
+    },
+    "iban-validator": {
+      "name": "Sprawdzanie IBAN",
+      "description": "Sprawdź i sformatuj IBAN.",
+      "keywords": ["iban", "bank", "konto", "rachunek", "numer", "sprawdź", "sepa", "nrb"],
+      "title": "Sprawdzanie i formatowanie IBAN",
+      "metaDescription": "Bezpłatne sprawdzanie IBAN. Weryfikuje cyfry kontrolne i długość dla każdego kraju z IBAN oraz formatuje numer do czytania lub wklejenia.",
+      "ui": {
+        "label": "IBAN",
+        "placeholder": "SI56 2633 0001 2039 086",
+        "valid": "IBAN jest poprawny.",
+        "country": "Kraj",
+        "formatted": "Sformatowany",
+        "electronic": "Format elektroniczny",
+        "checkDigits": "Cyfry kontrolne",
+        "bban": "Część z numerem konta (BBAN)",
+        "copy": "Kopiuj sformatowany",
+        "copyElectronic": "Kopiuj bez spacji",
+        "copied": "Skopiowano.",
+        "copyFailed": "Kopiowanie się nie udało. Zaznacz tekst i skopiuj go ręcznie.",
+        "noCountry": "IBAN zaczyna się od dwuliterowego kodu kraju, np. PL lub DE.",
+        "unknownCountry": "{code} nie jest krajem używającym IBAN. Sprawdź dwie pierwsze litery.",
+        "badChars": "IBAN zawiera tylko litery i cyfry. Usuń: {chars}",
+        "tooShort": "Za krótki. Długość IBAN dla kraju {country}: {expected} {expected|znak|znaki|znaków}. Wpisano: {actual}.",
+        "tooLong": "Za długi. Długość IBAN dla kraju {country}: {expected} {expected|znak|znaki|znaków}. Wpisano: {actual}.",
+        "checksum": "Cyfry kontrolne się nie zgadzają. Poszukaj literówki lub dwóch zamienionych znaków.",
+        "note": "Poprawny IBAN oznacza, że numer jest prawidłowo zbudowany. Nie dowodzi, że konto istnieje."
+      }
+    },
+    "vat-calculator": {
+      "name": "Kalkulator VAT dla UE",
+      "description": "Dolicz lub odlicz VAT dla dowolnego kraju UE.",
+      "keywords": ["vat", "podatek", "ptu", "netto", "brutto", "mwst", "faktura"],
+      "title": "Kalkulator VAT dla UE",
+      "metaDescription": "Bezpłatny kalkulator VAT. Dolicz lub odlicz VAT według aktualnych stawek podstawowych i obniżonych we wszystkich 27 krajach UE.",
+      "ui": {
+        "country": "Kraj",
+        "rate": "Stawka VAT",
+        "customRate": "Inna stawka",
+        "modeLegend": "Kwota jest",
+        "modeNet": "Bez VAT (netto)",
+        "modeGross": "Z VAT (brutto)",
+        "amount": "Kwota",
+        "net": "Netto",
+        "vat": "VAT",
+        "gross": "Brutto",
+        "standard": "podstawowa",
+        "reduced": "obniżona",
+        "ratesAsOf": "Stawki sprawdzone: {date}. Regionalne i tymczasowe stawki specjalne nie są uwzględnione. W ważnych sprawach upewnij się w urzędzie skarbowym.",
+        "notANumber": "Wpisz samą liczbę, np. 120,50",
+        "rateInvalid": "Wpisz stawkę od 0 do 100."
+      }
+    },
+    "working-days": {
+      "name": "Kalkulator dni roboczych",
+      "description": "Policz dni robocze między datami, z uwzględnieniem świąt.",
+      "keywords": ["dni robocze", "dni pracy", "święta", "dni wolne", "daty", "termin"],
+      "title": "Kalkulator dni roboczych",
+      "metaDescription": "Bezpłatny kalkulator dni roboczych dla wszystkich 27 krajów UE. Policz dni robocze między datami lub dodaj je do daty, z uwzględnieniem świąt.",
+      "ui": {
+        "country": "Kraj",
+        "mode": "Czego potrzebujesz?",
+        "modeBetween": "Policz dni między dwiema datami",
+        "modeAdd": "Dodaj dni robocze do daty",
+        "start": "Data początkowa",
+        "end": "Data końcowa",
+        "amount": "Liczba dni roboczych",
+        "working": "Dni robocze",
+        "resultDate": "Data",
+        "breakdown": "Dni kalendarzowe: {calendar}. W tym dni weekendowe: {weekend}, święta w dni powszednie: {holidays}. Data początkowa i końcowa są wliczone.",
+        "addNote": "{n} {n|dzień roboczy|dni robocze|dni roboczych} po dacie początkowej. Sama data początkowa się nie liczy.",
+        "subtractNote": "{n} {n|dzień roboczy|dni robocze|dni roboczych} przed datą początkową.",
+        "zeroNote": "Data początkowa lub najbliższy kolejny dzień roboczy, jeśli nim nie jest.",
+        "holidaysInRange": "Święta w dni powszednie",
+        "holidaysSkipped": "Pominięte święta",
+        "inLieu": "{name} (dzień wolny w zamian)",
+        "countPartial": "Licz też jako dni wolne: {names} (nie wszyscy je mają)",
+        "badDate": "Wpisz datę między {min} a {max}.",
+        "badAmount": "Wpisz liczbę całkowitą, np. 10 lub -5.",
+        "scope": "Soboty i niedziele to weekend. Uwzględnione są tylko święta ogólnokrajowe: święta regionalne (np. w Niemczech, Hiszpanii czy Austrii) i dni wolne w firmach nie są wliczone. Dane o świętach sprawdzone: {date}."
+      }
+    },
+    "compress-image": {
+      "name": "Kompresuj zdjęcie",
+      "description": "Zmniejsz zdjęcia bez widocznej utraty jakości.",
+      "keywords": ["kompresja", "kompresuj", "zdjęcie", "obraz", "jpg", "png", "webp", "mniejsze", "zmniejsz rozmiar"],
+      "title": "Kompresuj zdjęcie",
+      "metaDescription": "Bezpłatna kompresja zdjęć JPG, PNG i WebP. Zmniejsz zdjęcia na swoim urządzeniu: nic nie jest wysyłane.",
+      "ui": {
+        "action": "Kompresuj zdjęcia",
+        "format": "Zapisz jako",
+        "formatSame": "Tak jak oryginał",
+        "kept": "Już dobrze skompresowane. Zachowano oryginał.",
+        "pngNote": "Pliki PNG rzadko maleją jako PNG. Aby uzyskać znacznie mniejszy plik, zapisz je jako JPG lub WebP.",
+        "summary": "Gotowe. {n} {n|zdjęcie|zdjęcia|zdjęć}, łącznie o {percent}% mniej.",
+        "summaryNone": "Gotowe. Te zdjęcia są już tak małe, jak pozwala to ustawienie."
+      }
+    },
+    "resize-image": {
+      "name": "Zmień rozmiar zdjęcia",
+      "description": "Zmień szerokość i wysokość zdjęcia.",
+      "keywords": ["rozmiar", "zmień rozmiar", "zdjęcie", "obraz", "skaluj", "wymiary", "piksele"],
+      "title": "Zmień rozmiar zdjęcia",
+      "metaDescription": "Bezpłatna zmiana rozmiaru zdjęć. Ustaw szerokość i wysokość w pikselach lub procentach dla JPG, PNG i WebP, na swoim urządzeniu.",
+      "ui": {
+        "action": "Zmień rozmiar",
+        "modeLegend": "Zmień według",
+        "modePixels": "Pikseli",
+        "modePercent": "Procentów",
+        "width": "Szerokość",
+        "height": "Wysokość",
+        "percent": "Rozmiar",
+        "auto": "auto",
+        "keepRatio": "Zachowaj proporcje",
+        "pixelsHint": "Zostaw jedno pole puste, aby zachować proporcje. Gdy wypełnisz oba, zdjęcie zmieści się w tych wymiarach.",
+        "needSize": "Wpisz szerokość, wysokość lub obie wartości.",
+        "invalid": "Wpisz liczby całkowite od 1 do 20000.",
+        "invalidPercent": "Wpisz procent od 1 do 500.",
+        "info": "{from} → {to} px",
+        "summary": "Gotowe. Zmieniono rozmiar: {n} {n|zdjęcie|zdjęcia|zdjęć}."
+      }
+    },
+    "convert-image": {
+      "name": "Konwertuj zdjęcie",
+      "description": "Konwertuj między PNG, JPG i WebP.",
+      "keywords": ["konwertuj", "konwersja", "zamień", "png", "jpg", "jpeg", "webp", "format", "zdjęcie"],
+      "title": "Konwertuj zdjęcie",
+      "metaDescription": "Bezpłatna konwersja zdjęć między PNG, JPG i WebP. Działa na Twoim urządzeniu, nic nie jest wysyłane.",
+      "ui": {
+        "action": "Konwertuj zdjęcia",
+        "to": "Konwertuj na",
+        "jpgNote": "JPG nie obsługuje przezroczystości: przezroczyste obszary staną się białe.",
+        "summary": "Gotowe. Przekonwertowano na {format}: {n} {n|zdjęcie|zdjęcia|zdjęć}."
+      }
+    },
+    "crop-image": {
+      "name": "Przytnij zdjęcie",
+      "description": "Wytnij ze zdjęcia potrzebny fragment.",
+      "keywords": ["przytnij", "kadruj", "wytnij", "zdjęcie", "obraz"],
+      "title": "Przytnij zdjęcie",
+      "metaDescription": "Bezpłatne przycinanie zdjęć. Wytnij potrzebny fragment, z proporcjami 1:1, 4:3 i 16:9. Działa na Twoim urządzeniu.",
+      "ui": {
+        "choose": "Wybierz zdjęcie do przycięcia",
+        "ratio": "Proporcje",
+        "free": "Dowolne",
+        "original": "Oryginalne",
+        "action": "Przytnij i pobierz",
+        "another": "Wybierz inne zdjęcie",
+        "sizeLabel": "Rozmiar kadru",
+        "size": "{w} × {h} px",
+        "areaLabel": "Obszar kadru. Przeciągnij, aby przesunąć, lub użyj strzałek. Shift ze strzałkami zmienia rozmiar.",
+        "handle": "Zmień rozmiar z tego rogu",
+        "done": "Gotowe. Plik {name} jest zapisany ({w} × {h} px)."
+      }
+    },
+    "remove-metadata": {
+      "name": "Usuń metadane zdjęć",
+      "description": "Usuń ze zdjęć lokalizację i dane aparatu.",
+      "keywords": ["exif", "gps", "lokalizacja", "metadane", "prywatność", "zdjęcie", "usuń"],
+      "title": "Usuń metadane zdjęć",
+      "metaDescription": "Usuń ze zdjęć EXIF, lokalizację GPS i dane aparatu. Jakość JPG pozostaje dokładnie taka sama. Działa na Twoim urządzeniu.",
+      "ui": {
+        "action": "Usuń metadane",
+        "found": "Usunięto: {items}",
+        "nothingFound": "Nie znaleziono metadanych. Plik bez zmian.",
+        "location": "lokalizacja",
+        "camera": "dane aparatu",
+        "dates": "daty",
+        "other": "inne dane",
+        "thumbnail": "ukryta miniatura",
+        "unsupported": "Tutaj można wyczyścić tylko JPG, PNG i WebP.",
+        "howItWorks": "W plikach JPG wycinane są tylko bloki metadanych. Samo zdjęcie nie jest zapisywane ponownie, więc jakość pozostaje dokładnie taka sama. Profile kolorów są zachowane.",
+        "summary": "Gotowe. Sprawdzono: {n} {n|zdjęcie|zdjęcia|zdjęć}.",
+        "summaryLocation": "Gotowe. Sprawdzono: {n} {n|zdjęcie|zdjęcia|zdjęć}. Z lokalizacją, która jest już usunięta: {g}."
+      }
+    },
+    "heic-to-jpg": {
+      "name": "HEIC na JPG",
+      "description": "Konwertuj zdjęcia z iPhone'a na JPG.",
+      "keywords": ["heic", "heif", "iphone", "jpg", "konwertuj", "zdjęcie"],
+      "title": "HEIC na JPG",
+      "metaDescription": "Bezpłatna konwersja HEIC na JPG dla zdjęć z iPhone'a. Jeden lub wiele plików, w przeglądarce. Nic nie jest wysyłane, a lokalizacja jest pomijana.",
+      "ui": {
+        "action": "Konwertuj na JPG",
+        "privacy": "Do JPG trafia tylko obraz: lokalizacja, dane aparatu i inne dane zdjęcia nie są kopiowane.",
+        "summary": "Gotowe. Przekonwertowano: {n} {n|zdjęcie|zdjęcia|zdjęć}."
+      }
+    },
+    "jpg-to-pdf": {
+      "name": "JPG na PDF",
+      "description": "Połącz zdjęcia w jeden PDF.",
+      "keywords": ["jpg", "jpeg", "png", "zdjęcie", "pdf", "konwertuj", "skan"],
+      "title": "JPG na PDF",
+      "metaDescription": "Bezpłatna konwersja JPG na PDF. Połącz zdjęcia i skany (JPG, PNG, WebP) w jeden PDF ze stronami A4, Letter lub w rozmiarze zdjęcia.",
+      "ui": {
+        "action": "Utwórz PDF",
+        "pageSize": "Rozmiar strony",
+        "sizeFit": "Taki jak zdjęcie",
+        "sizeA4": "A4",
+        "sizeLetter": "Letter",
+        "margin": "Margines",
+        "marginNone": "Brak",
+        "marginSmall": "Mały",
+        "marginLarge": "Duży",
+        "done": "Gotowe. {n} {n|strona|strony|stron}, {size}.",
+        "needOne": "Dodaj co najmniej jedno zdjęcie.",
+        "fileName": "zdjecia.pdf"
+      }
+    },
+    "merge-pdf": {
+      "name": "Połącz PDF",
+      "description": "Połącz kilka plików PDF w jeden.",
+      "keywords": ["połącz", "łączenie", "scal", "scalanie", "pdf"],
+      "title": "Połącz PDF",
+      "metaDescription": "Bezpłatne łączenie PDF. Połącz kilka plików PDF w jeden i wybierz kolejność. Działa na Twoim urządzeniu: pliki nie są wysyłane.",
+      "ui": {
+        "action": "Połącz PDF",
+        "needTwo": "Dodaj co najmniej dwa pliki PDF, które da się odczytać.",
+        "done": "Gotowe. {files} {files|plik|pliki|plików}, {pages} {pages|strona|strony|stron}, {size}.",
+        "skipped": "Pominięto: {n} {n|plik|pliki|plików}, zobacz listę."
+      }
+    },
+    "split-pdf": {
+      "name": "Podziel PDF",
+      "description": "Podziel PDF lub wybierz potrzebne strony.",
+      "keywords": ["podziel", "dzielenie", "wyodrębnij", "strony", "rozdziel", "pdf"],
+      "title": "Podziel PDF",
+      "metaDescription": "Bezpłatne dzielenie PDF. Wybierz strony kliknięciem lub wpisz zakresy, np. 1-3, 7, i zapisz je jako jeden PDF lub osobne pliki.",
+      "ui": {
+        "choose": "Wybierz PDF do podzielenia",
+        "outputLegend": "Zapisz jako",
+        "outputOne": "Jeden PDF z tymi stronami",
+        "outputEach": "Każda strona jako osobny PDF (ZIP)",
+        "action": "Podziel PDF",
+        "another": "Wybierz inny PDF",
+        "doneOne": "Gotowe. {name} ma {n} {n|stronę|strony|stron}.",
+        "doneEach": "Gotowe. {n} {n|osobny PDF|osobne pliki PDF|osobnych plików PDF} w jednym pliku ZIP."
+      }
+    },
+    "rotate-pdf": {
+      "name": "Obróć PDF",
+      "description": "Obróć strony PDF we właściwą stronę.",
+      "keywords": ["obróć", "obracanie", "orientacja", "pdf", "strony"],
+      "title": "Obróć PDF",
+      "metaDescription": "Bezpłatne obracanie PDF. Obróć wszystkie lub pojedyncze strony we właściwą stronę, z podglądem. Działa na Twoim urządzeniu.",
+      "ui": {
+        "choose": "Wybierz PDF do obrócenia",
+        "allLeft": "Wszystkie w lewo",
+        "allRight": "Wszystkie w prawo",
+        "reset": "Cofnij wszystko",
+        "left": "Obróć stronę {n} w lewo",
+        "right": "Obróć stronę {n} w prawo",
+        "action": "Zapisz obrócony PDF",
+        "another": "Wybierz inny PDF",
+        "nothing": "Najpierw obróć co najmniej jedną stronę.",
+        "done": "Gotowe. Plik {name} jest gotowy. Obrócono: {n} {n|stronę|strony|stron}.",
+        "hint": "Pojedyncze strony obrócisz przyciskami pod każdą stroną."
+      }
+    },
+    "compress-pdf": {
+      "name": "Kompresuj PDF",
+      "description": "Zmniejsz plik PDF.",
+      "keywords": ["kompresuj", "kompresja", "zmniejsz", "mniejszy", "rozmiar", "pdf"],
+      "title": "Kompresuj PDF",
+      "metaDescription": "Bezpłatna kompresja PDF. Zmniejsz skany i pliki PDF ze zdjęciami, a tekst pozostanie ostry i możliwy do zaznaczenia. Nic nie jest wysyłane.",
+      "ui": {
+        "choose": "Wybierz PDF do kompresji",
+        "another": "Wybierz inny PDF",
+        "action": "Kompresuj PDF",
+        "working": "Kompresowanie… Duże pliki mogą zająć minutę.",
+        "level": "O ile mniejszy?",
+        "level_light": "Trochę",
+        "level_light_hint": "Najlepsza jakość. Dobre do druku.",
+        "level_recommended": "Zalecane",
+        "level_recommended_hint": "Dobry kompromis do e-maili i formularzy online.",
+        "level_strong": "Jak najmniejszy",
+        "level_strong_hint": "Zdjęcia są mniej ostre. Wystarczy do czytania na ekranie.",
+        "howItWorks": "Zdjęcia i skany w pliku PDF są zapisywane w mniejszym rozmiarze. Tekst, czcionki i rysunki pozostają bez zmian, więc tekst jest ostry i można go zaznaczać.",
+        "done": "Gotowe. {before} → {after} (o {percent}% mniej). Zmniejszono: {n} {n|obraz|obrazy|obrazów}.",
+        "noGainImages": "Ten PDF jest już mały: jego obrazy nie dadzą się bardziej zmniejszyć. Nie utworzono mniejszej wersji.",
+        "noGainText": "W tym pliku PDF nie ma zdjęć do zmniejszenia. To głównie tekst i grafika, które już zajmują mało miejsca. Nie utworzono mniejszej wersji."
+      }
+    },
+    "pdf-to-jpg": {
+      "name": "PDF na JPG",
+      "description": "Zapisz strony PDF jako obrazy.",
+      "keywords": ["pdf", "jpg", "obraz", "zdjęcie", "konwertuj", "strony", "png"],
+      "title": "PDF na JPG",
+      "metaDescription": "Bezpłatna konwersja PDF na JPG. Zapisz wszystkie lub wybrane strony jako obrazy JPG lub PNG w potrzebnej rozdzielczości. Nic nie jest wysyłane.",
+      "ui": {
+        "choose": "Wybierz PDF",
+        "another": "Wybierz inny PDF",
+        "action": "Zapisz jako obrazy",
+        "format": "Typ obrazu",
+        "resolution": "Rozdzielczość",
+        "dpi72": "Ekran (72 dpi)",
+        "dpi150": "Standard (150 dpi)",
+        "dpi300": "Druk (300 dpi)",
+        "progress": "Strona {i} z {n}…",
+        "doneOne": "Gotowe. Plik {name} jest zapisany.",
+        "doneMany": "Gotowe. {n} {n|obraz|obrazy|obrazów} w jednym pliku ZIP.",
+        "limited": "Niektóre strony były bardzo duże, więc zapisano je w niższej rozdzielczości.",
+        "noPreview": "Tego pliku PDF nie da się narysować w tej przeglądarce. Spróbuj w innej."
+      }
+    },
+    "sign-pdf": {
+      "name": "Podpisz PDF",
+      "description": "Narysuj lub wpisz podpis i umieść go na stronie.",
+      "keywords": ["podpisz", "podpis", "pdf", "wypełnij", "umowa"],
+      "title": "Podpisz PDF",
+      "metaDescription": "Bezpłatne podpisywanie PDF. Narysuj, wpisz lub dodaj podpis i umieść go na dowolnej stronie. Dokument i podpis nigdy nie są wysyłane.",
+      "ui": {
+        "choose": "Wybierz PDF do podpisania",
+        "another": "Wybierz inny PDF",
+        "noPreview": "Tego pliku PDF nie da się wyświetlić w tej przeglądarce. Spróbuj w innej.",
+        "step1": "1. Twój podpis",
+        "step2": "2. Umieść go na stronie",
+        "method": "Jak chcesz podpisać?",
+        "method_draw": "Narysuj",
+        "method_type": "Wpisz",
+        "method_upload": "Dodaj obraz",
+        "drawHint": "Podpisz się myszą, palcem lub rysikiem.",
+        "clear": "Wyczyść",
+        "typeLabel": "Imię i nazwisko",
+        "uploadHint": "Zdjęcie lub skan podpisu na białym papierze. Białe tło zostanie usunięte.",
+        "uploadButton": "Wybierz obraz",
+        "ink": "Kolor",
+        "ink_black": "Czarny",
+        "ink_blue": "Niebieski",
+        "use": "Użyj tego podpisu",
+        "empty_draw": "Najpierw narysuj podpis.",
+        "empty_type": "Najpierw wpisz imię i nazwisko.",
+        "empty_upload": "Najpierw wybierz obraz podpisu.",
+        "placeHint": "Przeciągnij podpis, aby go przesunąć. Przeciągnij róg, aby zmienić rozmiar. Z klawiatury: strzałki przesuwają, Shift + strzałki zmieniają rozmiar, Delete usuwa.",
+        "prev": "Poprzednia strona",
+        "next": "Następna strona",
+        "pageOf": "Strona {n} z {total}",
+        "addHere": "Dodaj podpis na tej stronie",
+        "change": "Zmień podpis",
+        "remove": "Usuń ten podpis",
+        "boxLabel": "Podpis na stronie {n}",
+        "save": "Zapisz podpisany PDF",
+        "nothingPlaced": "Najpierw dodaj podpis na stronie.",
+        "notCertified": "Narzędzie dodaje obraz Twojego podpisu. Nie jest to certyfikowany podpis cyfrowy (taki jak kwalifikowany podpis elektroniczny).",
+        "done": "Gotowe. Plik {name} jest zapisany. Dodano: {n} {n|podpis|podpisy|podpisów} na {pages} {pages|stronie|stronach|stronach}. Twój podpis nie został nigdzie zapisany."
+      }
+    }
+  },
+  "images": {
+    "listLabel": "Wybrane zdjęcia",
+    "remove": "Usuń {name}",
+    "clear": "Wyczyść listę",
+    "download": "Pobierz",
+    "downloadName": "Pobierz {name}",
+    "downloadAll": "Pobierz wszystko (ZIP)",
+    "working": "Przetwarzanie zdjęcia {done} z {total}…",
+    "busy": "Przetwarzanie…",
+    "maxFiles": "Maksymalna liczba zdjęć naraz: {n}. Pozostałych nie dodano.",
+    "noneDone": "Nie udało się przetworzyć żadnego zdjęcia. Zobacz uwagi na liście.",
+    "someFailed": "Nie udało się: {n} {n|zdjęcie|zdjęcia|zdjęć}, zobacz listę.",
+    "smaller": "o {n}% mniej",
+    "larger": "o {n}% więcej",
+    "sameSize": "ten sam rozmiar",
+    "quality": "Jakość",
+    "qualityHint": "Niższa = mniejszy plik. Przy 70–80% większość osób nie widzi różnicy.",
+    "reasons": {
+      "unreadable": "Nie można odczytać tego zdjęcia. Może być uszkodzone lub w formacie, którego ta przeglądarka nie otwiera.",
+      "tooManyPixels": "Za dużo pikseli dla tego urządzenia. Najpierw zmniejsz rozmiar zdjęcia.",
+      "formatUnsupported": "Ta przeglądarka nie potrafi zapisać w tym formacie. Wybierz JPG lub PNG.",
+      "failed": "Coś poszło nie tak. Spróbuj ponownie lub użyj innej przeglądarki.",
+      "notSupported": "Ten typ pliku nie jest tu obsługiwany."
+    }
+  },
+  "pdf": {
+    "listLabel": "Wybrane pliki w kolejności",
+    "moveUp": "Przesuń {name} w górę",
+    "moveDown": "Przesuń {name} w dół",
+    "remove": "Usuń {name}",
+    "pages": "{n} {n|strona|strony|stron}",
+    "working": "Przetwarzanie…",
+    "download": "Pobierz {name}",
+    "downloadAll": "Pobierz wszystko (ZIP)",
+    "maxFiles": "Maksymalna liczba plików naraz: {n}. Pozostałych nie dodano.",
+    "stillReading": "Pliki są jeszcze wczytywane. Spróbuj ponownie za chwilę.",
+    "loadingPages": "Wczytywanie stron…",
+    "pageLabel": "Strona {n}",
+    "previewFailed": "Podgląd tego pliku nie jest dostępny, ale narzędzie nadal działa.",
+    "reasons": {
+      "encrypted": "Ten PDF jest chroniony hasłem. Usuń hasło w swoim programie do PDF i spróbuj ponownie.",
+      "unreadable": "Nie można odczytać tego pliku PDF. Może być uszkodzony lub nie być prawdziwym plikiem PDF.",
+      "failed": "Coś poszło nie tak. Spróbuj ponownie lub użyj innej przeglądarki.",
+      "tooManyPixels": "To zdjęcie ma za dużo pikseli dla tego urządzenia. Najpierw zmniejsz jego rozmiar.",
+      "formatUnsupported": "Ta przeglądarka nie potrafi przygotować tego zdjęcia. Najpierw przekonwertuj je na JPG."
+    },
+    "rangesLabel": "Strony",
+    "rangesHint": "Kliknij strony poniżej lub wpisz zakresy, np. 1-3, 7, 10-",
+    "all": "Zaznacz wszystkie",
+    "none": "Odznacz wszystkie",
+    "selected": "Wybrane strony: {n} z {total}",
+    "pageToggle": "Strona {n}",
+    "ranges": {
+      "empty": "Wybierz co najmniej jedną stronę.",
+      "invalid": "„{part}” nie jest stroną ani zakresem. Użyj liczb, np. 2 lub 4-6.",
+      "outOfRange": "„{part}” wykracza poza ten PDF. Ma on {total} {total|stronę|strony|stron}."
+    }
+  },
+  "notFound": {
+    "title": "Nie znaleziono strony",
+    "text": "Ta strona nie istnieje lub została przeniesiona. Wyszukaj narzędzie powyżej lub przejdź na stronę główną.",
+    "home": "Przejdź do wszystkich narzędzi"
+  },
+  "legal": {
+    "updated": "Ostatnia aktualizacja: {date}",
+    "translation": "To jest tłumaczenie. W razie różnic obowiązuje wersja angielska:",
+    "emailPending": "adres kontaktowy, który pojawi się na tej stronie przed uruchomieniem",
+    "contents": "Na tej stronie",
+    "privacy": {
+      "title": "Prywatność",
+      "metaDescription": "Jak tiho traktuje Twoje dane: pliki i tekst nigdy nie opuszczają Twojego urządzenia. Bez plików cookie, bez analityki, bez kont.",
+      "lead": "Twoje pliki i wszystko, co wpisujesz, zostaje na Twoim urządzeniu. tiho nie zbiera danych osobowych, nie ustawia plików cookie i nie prowadzi analityki.",
+      "sections": [
+        {
+          "heading": "Kto prowadzi tiho",
+          "body": [
+            "tiho to bezpłatna strona internetowa prowadzona przez {operator}, bez reklam i płatnych funkcji. W sprawach prywatności napisz na adres {email}."
+          ]
+        },
+        {
+          "heading": "Twoje pliki i tekst",
+          "body": [
+            "Każde narzędzie działa w Twojej przeglądarce. Gdy otwierasz plik, przeglądarka wczytuje go do pamięci tego urządzenia i tam narzędzie go przetwarza. Pliki, tekst, podpisy i wyniki nigdy nie są wysyłane do nas ani do nikogo innego.",
+            "Możesz to sprawdzić: otwórz narzędzie, a potem wyłącz połączenie z internetem. Narzędzie nadal działa. Na stronie każdego narzędzia opisujemy, jak obserwować ruch sieciowy w narzędziach deweloperskich przeglądarki.",
+            "Strona informuje też przeglądarkę za pomocą reguły bezpieczeństwa o nazwie Content Security Policy, że może łączyć się wyłącznie z tiho. Tej reguły pilnuje Twoja przeglądarka."
+          ]
+        },
+        {
+          "heading": "Co jest zapisywane na Twoim urządzeniu",
+          "body": [
+            "W przeglądarce zapisuje się kilka rzeczy, aby używane przez Ciebie funkcje działały. Zostają one na Twoim urządzeniu i nigdy nie są do nas wysyłane:",
+            {
+              "list": [
+                "wybór jasnego lub ciemnego motywu;",
+                "narzędzia oznaczone jako ulubione oraz sześć ostatnio używanych narzędzi (tylko nazwy narzędzi, nigdy nazwy ani treść plików);",
+                "pliki upuszczone na stronie głównej, przez chwilę, aby przekazać je wybranemu narzędziu. Narzędzie je odbiera i są od razu usuwane. Plik, który nie zostanie odebrany, po 10 minutach jest ignorowany i zostaje usunięty przy następnym otwarciu strony głównej lub narzędzia;",
+                "kopia plików samej strony, aby otwierała się szybko i działała bez internetu."
+              ]
+            },
+            "Jest to potrzebne do funkcji, o które prosisz, i nic z tego Cię nie śledzi, dlatego strona nie wyświetla banera zgody. Aby to usunąć, wyczyść dane tej strony w ustawieniach przeglądarki."
+          ]
+        },
+        {
+          "heading": "Hosting i logi serwera",
+          "body": [
+            "Stronę dostarcza Cloudflare, Inc. Jak każdy serwer internetowy, Cloudflare przetwarza dane techniczne każdego żądania, takie jak adres IP, typ przeglądarki i żądana strona, aby dostarczyć stronę i chronić ją przed atakami. Nie korzystamy z analityki Cloudflare i nie przyglądamy się poszczególnym użytkownikom.",
+            "Podstawą prawną jest nasz prawnie uzasadniony interes, czyli prowadzenie bezpiecznej strony (art. 6 ust. 1 lit. f RODO). Cloudflare może przetwarzać te dane poza UE; sposób ich ochrony opisuje [polityka prywatności Cloudflare](https://www.cloudflare.com/privacypolicy/)."
+          ]
+        },
+        {
+          "heading": "Jeśli do nas napiszesz",
+          "body": [
+            "Jeśli do nas napiszesz, użyjemy Twojego adresu e-mail i wiadomości wyłącznie po to, by odpowiedzieć, i usuniemy je po zakończeniu rozmowy. Podstawą prawną jest Twoja prośba (art. 6 ust. 1 lit. b RODO)."
+          ]
+        },
+        {
+          "heading": "Twoje prawa",
+          "body": [
+            "Zgodnie z RODO możesz zapytać, jakie dane o Tobie mamy, poprosić o ich poprawienie lub usunięcie, sprzeciwić się ich używaniu oraz złożyć skargę do organu ochrony danych w swoim kraju. Ponieważ tiho nie zbiera danych osobowych, zwykle nie ma czego pokazać ani usunąć, ale zawsze możesz zapytać."
+          ]
+        },
+        {
+          "heading": "Zmiany",
+          "body": [
+            "Jeśli ta strona zmieni się w istotny sposób, zmieni się też data na górze."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Warunki korzystania",
+      "metaDescription": "Warunki korzystania z tiho: bezpłatne narzędzia działające na Twoim urządzeniu, udostępniane bez gwarancji, z wynikami w celach informacyjnych.",
+      "lead": "Korzystanie z tiho jest bezpłatne. Nie ma konta i nie trzeba się rejestrować. Korzystając ze strony, akceptujesz te warunki.",
+      "sections": [
+        {
+          "heading": "Narzędzia",
+          "body": [
+            "Narzędzia działają na Twoim urządzeniu i są udostępniane w takim stanie, w jakim są. Dbamy o to, aby były poprawne i niezawodne, ale nie możemy obiecać, że są wolne od błędów lub zawsze dostępne. Zachowaj oryginalne pliki, dopóki nie sprawdzisz wyników."
+          ]
+        },
+        {
+          "heading": "Wyniki mają charakter informacyjny",
+          "body": [
+            "Kalkulatory i narzędzia sprawdzające (VAT, IBAN, procenty, dni robocze i święta) podają wyniki w celach informacyjnych. Stawki VAT i święta są sprawdzone na dzień podany przy każdym narzędziu; przepisy się zmieniają, a święta regionalne nie są uwzględnione. Przy decyzjach podatkowych, płacowych, prawnych lub płatniczych potwierdź dane w oficjalnym źródle."
+          ]
+        },
+        {
+          "heading": "Podpisy",
+          "body": [
+            "Narzędzie Podpisz PDF umieszcza na dokumencie obraz Twojego podpisu. Nie jest to zaawansowany ani kwalifikowany podpis elektroniczny w rozumieniu unijnego rozporządzenia eIDAS. O przyjęciu podpisanego dokumentu decyduje osoba lub organizacja, która go otrzymuje."
+          ]
+        },
+        {
+          "heading": "Twoje pliki",
+          "body": [
+            "Odpowiadasz za pliki, na których pracujesz, i za to, że masz prawo je zmieniać. My nigdy ich nie widzimy."
+          ]
+        },
+        {
+          "heading": "Uczciwe korzystanie",
+          "body": [
+            "Nie próbuj atakować, przeciążać ani zakłócać działania strony i nie używaj jej, aby szkodzić innym."
+          ]
+        },
+        {
+          "heading": "Odpowiedzialność",
+          "body": [
+            "W zakresie dozwolonym przez prawo nie odpowiadamy za straty wynikające z korzystania z narzędzi, takie jak utracone lub uszkodzone pliki albo decyzje oparte na wynikach. Nic w tych warunkach nie ogranicza odpowiedzialności, której zgodnie z prawem nie można ograniczyć, a Twoje prawa jako konsumenta wynikające z prawa Twojego kraju pozostają w mocy."
+          ]
+        },
+        {
+          "heading": "Open source",
+          "body": [
+            "tiho powstało z użyciem oprogramowania open source. [Informacje o open source](/licenses/) wymieniają wszystkie biblioteki i czcionki wraz z licencjami."
+          ]
+        },
+        {
+          "heading": "Zmiany i kontakt",
+          "body": [
+            "Możemy aktualizować te warunki; data na górze wskazuje najnowszą wersję. Pytania: {email}."
+          ]
+        }
+      ]
+    },
+    "licenses": {
+      "title": "Informacje o open source",
+      "metaDescription": "Biblioteki i czcionki open source, z których zbudowano tiho, oraz ich licencje.",
+      "lead": "tiho powstało z użyciem tych bibliotek i czcionek open source. Dziękujemy wszystkim, którzy je tworzą.",
+      "tableName": "Składnik",
+      "tableUse": "Zastosowanie",
+      "tableLicense": "Licencja",
+      "fullTexts": "Pełne teksty licencji wszystkiego, co wchodzi w skład strony, są w pliku [third-party-licenses.txt](/third-party-licenses.txt) (po angielsku).",
+      "lgplHeading": "Dekoder HEIC (LGPL)",
+      "lgpl": [
+        "Narzędzie HEIC na JPG używa libheif-js, które zawiera libheif i libde265, na licencji GNU Lesser General Public License w wersji 3. Nie jest ono wbudowane we własny kod tiho: przeglądarka wczytuje je jako osobny, niezmieniony plik, [/vendor/libheif/libheif-bundle.mjs](/vendor/libheif/libheif-bundle.mjs), i tylko wtedy, gdy używasz HEIC na JPG.",
+        "Możesz zastąpić ten plik własną zgodną wersją. Teksty licencji (LGPL i GPL) są pod adresem [/vendor/libheif/LICENSE](/vendor/libheif/LICENSE), a kod źródłowy pod adresami [github.com/catdad-experiments/libheif-js](https://github.com/catdad-experiments/libheif-js) i [github.com/strukturag/libheif](https://github.com/strukturag/libheif)."
+      ],
+      "ownHeading": "Samo tiho",
+      "own": "Nazwa tiho, logo i teksty na stronie należą do {operator}."
+    }
+  },
+  "noticeUses": {
+    "Creating and editing PDFs": "Tworzenie i edycja PDF",
+    "Showing and rendering PDF pages": "Wyświetlanie i rysowanie stron PDF",
+    "ZIP files and compression": "Pliki ZIP i kompresja",
+    "QR codes": "Kody QR",
+    "Headings font": "Czcionka nagłówków",
+    "Text font": "Czcionka tekstu",
+    "Typed signatures": "Wpisywane podpisy",
+    "HEIC photos, loaded separately": "Zdjęcia HEIC, wczytywane osobno"
+  },
+  "holidays": {
+    "New Year's Day": "Nowy Rok",
+    "Epiphany": "Święto Trzech Króli",
+    "Easter Monday": "Poniedziałek Wielkanocny",
+    "National Holiday": "Święto Państwowe",
+    "Ascension Day": "Wniebowstąpienie Pańskie",
+    "Whit Monday": "Poniedziałek Zielonych Świątek",
+    "Corpus Christi": "Boże Ciało",
+    "Assumption Day": "Wniebowzięcie NMP",
+    "National Day": "Święto Narodowe",
+    "All Saints' Day": "Wszystkich Świętych",
+    "Immaculate Conception": "Niepokalane Poczęcie NMP",
+    "Christmas Day": "Boże Narodzenie",
+    "St Stephen's Day": "Dzień św. Szczepana",
+    "Labour Day": "Święto Pracy",
+    "Armistice Day": "Dzień Zawieszenia Broni",
+    "Liberation Day": "Dzień Wyzwolenia",
+    "Good Friday": "Wielki Piątek",
+    "Holy Saturday": "Wielka Sobota",
+    "Easter Sunday": "Niedziela Wielkanocna",
+    "St George's Day": "Dzień św. Jerzego",
+    "Education and Culture Day": "Dzień Oświaty i Kultury",
+    "Unification Day": "Dzień Zjednoczenia",
+    "Independence Day": "Święto Niepodległości",
+    "Christmas Eve": "Wigilia",
+    "Christmas (second day)": "Boże Narodzenie (drugi dzień)",
+    "Statehood Day": "Dzień Państwowości",
+    "Anti-Fascist Struggle Day": "Dzień Walki Antyfaszystowskiej",
+    "Victory and Homeland Thanksgiving Day": "Dzień Zwycięstwa i Wdzięczności Ojczyźnie",
+    "Remembrance Day": "Dzień Pamięci",
+    "Green Monday": "Zielony Poniedziałek",
+    "Greek Independence Day": "Dzień Niepodległości Grecji",
+    "Cyprus National Day": "Święto Narodowe Cypru",
+    "Easter Tuesday": "Wtorek Wielkanocny",
+    "Whit Monday (Kataklysmos)": "Poniedziałek Zielonych Świątek (Kataklysmos)",
+    "Ochi Day": "Dzień Ochi",
+    "Boxing Day": "Drugi dzień Bożego Narodzenia",
+    "Saints Cyril and Methodius Day": "Dzień Świętych Cyryla i Metodego",
+    "Jan Hus Day": "Dzień Jana Husa",
+    "Independent Czechoslovak State Day": "Dzień Powstania Niepodległej Czechosłowacji",
+    "Struggle for Freedom and Democracy Day": "Dzień Walki o Wolność i Demokrację",
+    "Maundy Thursday": "Wielki Czwartek",
+    "General Prayer Day": "Wielki Dzień Modlitwy",
+    "Constitution Day": "Święto Konstytucji",
+    "Second Day of Christmas": "Drugi dzień Bożego Narodzenia",
+    "New Year's Eve": "Sylwester",
+    "Spring Day": "Święto Wiosny",
+    "Pentecost": "Zesłanie Ducha Świętego",
+    "Victory Day": "Dzień Zwycięstwa",
+    "Midsummer Day": "Dzień św. Jana",
+    "Restoration of Independence Day": "Dzień Odzyskania Niepodległości",
+    "May Day": "1 Maja",
+    "Midsummer Eve": "Wigilia św. Jana",
+    "Victory in Europe Day": "Dzień Zwycięstwa w Europie",
+    "Bastille Day": "Święto Narodowe Francji",
+    "German Unity Day": "Dzień Jedności Niemiec",
+    "Clean Monday": "Czysty Poniedziałek",
+    "Synaxis of the Mother of God": "Synaksa Bogurodzicy",
+    "St Brigid's Day": "Dzień św. Brygidy",
+    "St Patrick's Day": "Dzień św. Patryka",
+    "May Bank Holiday": "Majowy dzień wolny",
+    "June Bank Holiday": "Czerwcowy dzień wolny",
+    "August Bank Holiday": "Sierpniowy dzień wolny",
+    "October Bank Holiday": "Październikowy dzień wolny",
+    "Republic Day": "Dzień Republiki",
+    "St Francis of Assisi": "Dzień św. Franciszka z Asyżu",
+    "Midsummer Eve (Līgo)": "Wigilia św. Jana (Līgo)",
+    "Midsummer Day (Jāņi)": "Dzień św. Jana (Jāņi)",
+    "Proclamation Day": "Dzień Proklamowania Republiki",
+    "Restoration of the State Day": "Dzień Odrodzenia Państwa",
+    "All Souls' Day": "Dzień Zaduszny",
+    "Europe Day": "Dzień Europy",
+    "St Paul's Shipwreck": "Święto Rozbicia Statku św. Pawła",
+    "St Joseph's Day": "Dzień św. Józefa",
+    "Freedom Day": "Dzień Wolności",
+    "Workers' Day": "Święto Pracowników",
+    "Sette Giugno": "Sette Giugno",
+    "St Peter and St Paul": "Świętych Piotra i Pawła",
+    "King's Day": "Dzień Króla",
+    "Portugal Day": "Dzień Portugalii",
+    "Restoration of Independence": "Przywrócenie Niepodległości",
+    "New Year's Day (second day)": "Nowy Rok (drugi dzień)",
+    "St John the Baptist": "Św. Jana Chrzciciela",
+    "Union Day": "Dzień Zjednoczenia",
+    "Children's Day": "Dzień Dziecka",
+    "St Andrew's Day": "Dzień św. Andrzeja",
+    "Victory over Fascism Day": "Dzień Zwycięstwa nad Faszyzmem",
+    "Slovak National Uprising Day": "Rocznica Słowackiego Powstania Narodowego",
+    "Our Lady of Sorrows": "Matki Bożej Bolesnej",
+    "Prešeren Day": "Dzień Prešerena",
+    "Day of Uprising Against Occupation": "Dzień Powstania przeciwko Okupantowi",
+    "Labour Day (second day)": "Święto Pracy (drugi dzień)",
+    "Reformation Day": "Dzień Reformacji",
+    "Independence and Unity Day": "Dzień Niepodległości i Jedności"
+  }
+}

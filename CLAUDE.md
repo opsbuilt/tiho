@@ -14,7 +14,7 @@
 ## Product
 **Tiho** (Slovene for "quietly"): a free, privacy-first browser toolbox. 20 everyday tools that run 100% on the user's device. No uploads, accounts, ads, tracking or cookies.
 Tagline: "Quiet tools. Your files stay with you."
-Positioning: fewer, better tools; the tasks people actually search for; European "life admin" tools (VAT, IBAN, public holidays). English at launch; Slovene and Polish later.
+Positioning: fewer, better tools; the tasks people actually search for; European "life admin" tools (VAT, IBAN, public holidays). Languages: English, Slovene, Polish, Romanian.
 Do not copy any existing site's branding, text, code or visual design.
 
 Brand: see `BRAND.md`. Decisions log: see `DECISIONS.md`.
@@ -36,8 +36,8 @@ Brand: see `BRAND.md`. Decisions log: see `DECISIONS.md`.
 ## Code layout
 - `src/core/`: registry.js (tool list), i18n.js (`t()`, `localPath()`, `tName()`, formatPercent; language set per page), country.js (first guess for country lists), search.js (fuzzy, pure), dom.js (`el()`, no innerHTML), files.js (file checks, pure), dropzone.js, header.js (search dialog, theme toggle), theme.js, numbers.js (parseDecimal: 12,5 / 1.234,56 / 1,234.56, pure), calc-ui.js (numberField, resultLine, calcCard), clipboard.js (copyText), download.js (downloadBlob), image-math.js (sizes, names, crop maths, pure), image-worker.js + image-client.js (OffscreenCanvas re-encode in a Web Worker, one job at a time), image-batch.js (shared multi-file image page), image-options.js, zip.js (fflate), pdf-ops.js (pdf-lib: merge, extract, split, rotate, images→PDF; runs in Node for tests), pdf-worker.js + pdf-client.js (`runPdf(op, args)`), pdf-preview.js (pdf.js thumbnails, print intent, no eval), page-grid.js (lazy thumbnails), pdf-single.js (shared one-PDF start), ordered-files.js (reorderable list), page-ranges.js ("1-3, 7" parser, pure), page-picker.js (ranges box + clickable thumbnails), pdf-compress.js + pdf-image-math.js (Compress PDF, runs in the PDF worker), heic-worker.js + heic-client.js (libheif from /vendor at runtime), suggest.js (home drop suggestions, pure), handoff.js (home → tool file hand-over, IndexedDB, read once), prefs.js (favourites + recent, tool ids only), pwa.js (service worker registration, production only)
 - `src/tools/<id>/`: logic.js (pure rules, unit-tested) + index.js (`mount(root, { tool, t })`)
-- `src/i18n/en.json`, `sl.json` (draft): every UI string. `languages.js`: language list, `published` switch, plural form order. `use-<lang>.js`: loads one language per page. Plurals in text: `{n} {n|page|pages}`. A new or changed text goes into every language file (tests/translations.test.js enforces it).
-- Draft languages: `npm run dev:drafts` (http://localhost:5173/sl/), `npm run check:drafts`. Never in a release build.
+- `src/i18n/en.json`, `sl.json`, `pl.json`, `ro.json`: every UI string. `languages.js`: language list, `published` switch, plural form order. `use-<lang>.js`: loads one language per page. Plurals in text: `{n} {n|page|pages}`. A new or changed text goes into every language file (tests/translations.test.js enforces it).
+- Draft languages (`published: false`; none now): `npm run dev:drafts`, `npm run check:drafts`. Never in a release build. A new language also needs its folder in .gitignore.
 - `src/styles/`: tokens.css (design tokens) → base → layout → components
 - `src/data/`: dated data files (vat-rates.json: update when a country changes rates, bump `checked`; holidays.js: 27 EU countries, rules not dates, bump `CHECKED`)
 - `scripts/copy-vendor.js`: copies libheif unchanged to `public/vendor/` (gitignored) before dev/build
@@ -143,13 +143,13 @@ Phase 7 (free address first, approved 2026-12-18; Cloudflare Worker with static 
 
 Phase 8 (v2):
 - [x] Stage 2 groundwork (2026-12-21): language addresses, plurals, switcher (header; footer on phones), hreflang, per-language manifest + offline copies, translation tests. English pages unchanged.
-- [x] Slovene draft: all texts + 93 holiday names. NOT published. Checked: 25 pages at 320 + 375 px, merge PDF and working days run, offline, 188–224 KB
-- [ ] Slovene proofread by the owner (decided 2026-12-22), legal texts with extra care. Page: `node scripts/proofread.js sl` → proofread/sl.html (gitignored); pasted corrections go in with `--apply file.json`, then `npm test` + `npm run check:drafts`
+- [x] Slovene draft: all texts + 93 holiday names. Checked before publishing: 25 pages at 320 + 375 px, merge PDF and working days run, offline, 188–224 KB
+- [ ] Proofreading of SL, PL and RO: published 2026-12-22 WITHOUT it, on the owner's decision. Legal texts first. Page: `node scripts/proofread.js <lang>` → proofread/<lang>.html (gitignored); pasted corrections go in with `--apply file.json`, then `npm test` + `npm run check`
 - [x] Stage 0: no domain, so nothing to buy. Trademark check is optional now
-- [ ] Publish Slovene once proofread: set sl `published: true` in languages.js, run all checks, push
+- [x] Slovene published (2026-12-22). Translated legal pages carry a note: the English version applies if they differ
 - [x] Stage 1 (done early, 2026-12-22): VAT matches the Commission's TEDB for all 27 countries, no changes. 2027 holidays match the EMA list; one new law: Hungary 24 December, from 2026
 - [ ] Short second look in the first week of January 2027, for laws passed at year end: Belgium (VAT reform to 22%/9% stalled), Bulgaria (extra days off), Slovenia (proposal to move weekend holidays)
 - [ ] July 2027 VAT check: Denmark zero-rates books from 1 July 2027; Latvia's 12% food rate ends 30 June
-- [ ] Stage 3: Polish
+- [x] Stage 3: Polish, plus Romanian (added by the owner), published 2026-12-22. Checked: 100 pages, 320/375/1280 px, merge PDF and working days run, offline
 
 Maintenance: VAT rates must be re-checked at least twice a year (January and July: most changes start then). Holidays: re-check every January (Slovakia 8 May + 15 Sep are suspended for 2026 only; Hungary/Bulgaria bridge days are not included).
